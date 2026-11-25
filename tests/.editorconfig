@@ -1,0 +1,4 @@
+﻿# Настройки анализаторов для тестовых проектов
+[*.cs]
+# Имена тестов в стиле Method_Scenario_Result допустимы
+dotnet_diagnostic.CA1707.severity = none

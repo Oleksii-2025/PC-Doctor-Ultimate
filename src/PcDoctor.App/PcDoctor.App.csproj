@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- WPF-оболочка: Views, ViewModels, темы, навигация, локализация. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>PcDoctorUltimate</AssemblyName>
+    <RootNamespace>PcDoctor.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PcDoctor.Application\PcDoctor.Application.csproj" />
+    <ProjectReference Include="..\PcDoctor.Infrastructure\PcDoctor.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

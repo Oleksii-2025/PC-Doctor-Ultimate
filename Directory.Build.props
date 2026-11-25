@@ -1,0 +1,22 @@
+<Project>
+
+  <!-- Общие настройки для всех проектов решения -->
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+
+    <!-- Поддерживаемые языки интерфейса: русский (основной), английский, французский -->
+    <NeutralLanguage>ru-RU</NeutralLanguage>
+    <SatelliteResourceLanguages>ru;en;fr</SatelliteResourceLanguages>
+
+    <Product>PC Doctor Ultimate</Product>
+    <Company>PC Doctor Ultimate</Company>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+
+</Project>
