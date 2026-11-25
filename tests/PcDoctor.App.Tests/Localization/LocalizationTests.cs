@@ -1,0 +1,143 @@
+using System.Text.RegularExpressions;
+using System.Xml.Linq;
+using PcDoctor.App.Localization;
+
+namespace PcDoctor.App.Tests.Localization;
+
+public partial class LocalizationTests
+{
+    private static readonly string ResourcesDirectory = Path.Combine(RepositoryFiles.AppProjectDirectory, "Resources");
+
+    public static TheoryData<string> TranslationFiles => new() { "Strings.en.resx", "Strings.fr.resx" };
+
+    [Theory]
+    [MemberData(nameof(TranslationFiles))]
+    public void Translation_HasExactlyTheSameKeys_AsRussian(string file)
+    {
+        var russian = ReadResx("Strings.resx");
+        var translation = ReadResx(file);
+
+        Assert.Empty(russian.Keys.Except(translation.Keys));
+        Assert.Empty(translation.Keys.Except(russian.Keys));
+    }
+
+    [Theory]
+    [MemberData(nameof(TranslationFiles))]
+    public void Translation_KeepsFormatPlaceholders(string file)
+    {
+        var russian = ReadResx("Strings.resx");
+        var translation = ReadResx(file);
+
+        foreach (var (key, value) in russian)
+        {
+            Assert.True(
+                Placeholders(value).SetEquals(Placeholders(translation[key])),
+                $"{file}: placeholders differ for key '{key}'");
+        }
+    }
+
+    [Fact]
+    public void AllValues_AreNotEmpty()
+    {
+        foreach (var file in new[] { "Strings.resx", "Strings.en.resx", "Strings.fr.resx" })
+        {
+            foreach (var (key, value) in ReadResx(file))
+            {
+                Assert.False(string.IsNullOrWhiteSpace(value), $"{file}: empty value for '{key}'");
+            }
+        }
+    }
+
+    [Fact]
+    public void AllKeysUsedInXaml_ExistInResources()
+    {
+        var keys = ReadResx("Strings.resx").Keys.ToHashSet();
+        var used = Directory
+            .EnumerateFiles(RepositoryFiles.AppProjectDirectory, "*.xaml", SearchOption.AllDirectories)
+            .SelectMany(f => LocKeyRegex().Matches(File.ReadAllText(f)).Select(m => (File: Path.GetFileName(f), Key: m.Groups[1].Value)));
+
+        foreach (var (file, key) in used)
+        {
+            Assert.True(keys.Contains(key), $"{file}: unknown localization key '{key}'");
+        }
+    }
+
+    [Fact]
+    public void AllKeysUsedInCode_ExistInResources()
+    {
+        var keys = ReadResx("Strings.resx").Keys.ToHashSet();
+        var used = Directory
+            .EnumerateFiles(RepositoryFiles.AppProjectDirectory, "*.cs", SearchOption.AllDirectories)
+            .Where(f => !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}", StringComparison.Ordinal))
+            .SelectMany(f => CodeKeyRegex().Matches(File.ReadAllText(f)).Select(m => (File: Path.GetFileName(f), Key: m.Groups[1].Value)))
+            .ToList();
+
+        Assert.NotEmpty(used);
+        foreach (var (file, key) in used)
+        {
+            Assert.True(keys.Contains(key), $"{file}: unknown localization key '{key}'");
+        }
+
+        // Ключи, собираемые динамически
+        foreach (var theme in Enum.GetNames<PcDoctor.App.Services.AppTheme>())
+        {
+            Assert.Contains($"Settings_Theme_{theme}", keys);
+        }
+    }
+
+    [Theory]
+    [InlineData("ru-RU", "Главная")]
+    [InlineData("en-US", "Home")]
+    [InlineData("fr-FR", "Accueil")]
+    public void Localizer_ReturnsCompiledTranslation(string language, string expected)
+    {
+        var localizer = Localizer.Instance;
+        try
+        {
+            localizer.SetLanguage(language);
+            Assert.Equal(expected, localizer["Nav_Dashboard"]);
+        }
+        finally
+        {
+            localizer.SetLanguage(Localizer.DefaultLanguage);
+        }
+    }
+
+    [Theory]
+    [InlineData("ru-RU", 1536L * 1024 * 1024, "1,5 ГБ")]
+    [InlineData("en-US", 1536L * 1024 * 1024, "1.5 GB")]
+    [InlineData("fr-FR", 512L * 1024 * 1024 * 1024, "512 Go")]
+    public void FormatBytes_UsesLocalizedUnits(string language, long bytes, string expected)
+    {
+        var localizer = Localizer.Instance;
+        try
+        {
+            localizer.SetLanguage(language);
+            Assert.Equal(expected, localizer.FormatBytes(bytes));
+        }
+        finally
+        {
+            localizer.SetLanguage(Localizer.DefaultLanguage);
+        }
+    }
+
+    private static Dictionary<string, string> ReadResx(string file) =>
+        XDocument.Load(Path.Combine(ResourcesDirectory, file))
+            .Root!
+            .Elements("data")
+            .ToDictionary(d => (string)d.Attribute("name")!, d => (string?)d.Element("value") ?? string.Empty);
+
+    private static HashSet<string> Placeholders(string value) =>
+        [.. PlaceholderRegex().Matches(value).Select(m => m.Value)];
+
+    [GeneratedRegex(@"\{\d+\}")]
+    private static partial Regex PlaceholderRegex();
+
+    [GeneratedRegex(@"\{l:Loc\s+([A-Za-z0-9_]+)\}")]
+    private static partial Regex LocKeyRegex();
+
+    // loc["Key"], _localizer["Key"], Localizer.Instance["Key"], loc.Format("Key", ...), а также ключи
+    // внутри switch-выражений индексатора: "Score_Good" и т.п. — по префиксам разделов.
+    [GeneratedRegex(@"(?:\[|Format\(|=>\s*|,\s*|\(\s*)""((?:App|Nav|Dashboard|Score|Uptime|Unit|Placeholder|Settings|Error)_[A-Za-z0-9_]+)""")]
+    private static partial Regex CodeKeyRegex();
+}

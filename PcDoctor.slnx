@@ -6,6 +6,7 @@
     <Project Path="src/PcDoctor.Infrastructure/PcDoctor.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/PcDoctor.App.Tests/PcDoctor.App.Tests.csproj" />
     <Project Path="tests/PcDoctor.Core.Tests/PcDoctor.Core.Tests.csproj" />
     <Project Path="tests/PcDoctor.Infrastructure.Tests/PcDoctor.Infrastructure.Tests.csproj" />
   </Folder>

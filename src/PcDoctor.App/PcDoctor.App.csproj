@@ -8,11 +8,25 @@
     <AssemblyName>PcDoctorUltimate</AssemblyName>
     <RootNamespace>PcDoctor.App</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- WPF0001: API Fluent-темы (ThemeMode) помечен как экспериментальный -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\PcDoctor.Application\PcDoctor.Application.csproj" />
     <ProjectReference Include="..\PcDoctor.Infrastructure\PcDoctor.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- WPF-проекты не подключают System.IO неявно -->
+    <Using Include="System.IO" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+    <PackageReference Include="Serilog.Extensions.Hosting" />
+    <PackageReference Include="Serilog.Sinks.File" />
   </ItemGroup>
 
 </Project>

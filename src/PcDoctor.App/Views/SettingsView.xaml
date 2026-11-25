@@ -1,0 +1,105 @@
+<UserControl x:Class="PcDoctor.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:l="clr-namespace:PcDoctor.App.Localization"
+             xmlns:vm="clr-namespace:PcDoctor.App.ViewModels"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:SettingsViewModel}"
+             d:DesignWidth="1000" d:DesignHeight="700">
+
+    <UserControl.Resources>
+        <!-- Строка настроек: иконка | заголовок + описание | элемент управления -->
+        <Style x:Key="SettingTitle" TargetType="TextBlock" BasedOn="{StaticResource BodyStyle}" />
+        <Style x:Key="SettingDescription" TargetType="TextBlock" BasedOn="{StaticResource CaptionStyle}">
+            <Setter Property="Margin" Value="0,2,0,0" />
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="36,28,36,36" MaxWidth="1000" HorizontalAlignment="Stretch">
+            <TextBlock Style="{StaticResource PageTitleStyle}" Text="{l:Loc Settings_Title}" />
+            <TextBlock Style="{StaticResource PageSubtitleStyle}" Margin="0,4,0,24" Text="{l:Loc Settings_Subtitle}" />
+
+            <!-- Язык -->
+            <Border Style="{StaticResource SettingsCardStyle}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource IconStyle}" FontSize="18" Text="&#xF2B7;" />
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{l:Loc Settings_Language}" />
+                        <TextBlock Style="{StaticResource SettingDescription}" Text="{l:Loc Settings_Language_Description}" />
+                    </StackPanel>
+                    <ComboBox Grid.Column="2" MinWidth="200" VerticalAlignment="Center"
+                              ItemsSource="{Binding Languages}"
+                              SelectedItem="{Binding SelectedLanguage}"
+                              DisplayMemberPath="NativeName"
+                              AutomationProperties.Name="{l:Loc Settings_Language}" />
+                </Grid>
+            </Border>
+
+            <!-- Тема -->
+            <Border Style="{StaticResource SettingsCardStyle}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource IconStyle}" FontSize="18" Text="&#xE790;" />
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{l:Loc Settings_Theme}" />
+                        <TextBlock Style="{StaticResource SettingDescription}" Text="{l:Loc Settings_Theme_Description}" />
+                    </StackPanel>
+                    <ComboBox Grid.Column="2" MinWidth="200" VerticalAlignment="Center"
+                              ItemsSource="{Binding Themes}"
+                              SelectedItem="{Binding SelectedTheme}"
+                              DisplayMemberPath="Title"
+                              AutomationProperties.Name="{l:Loc Settings_Theme}" />
+                </Grid>
+            </Border>
+
+            <!-- Папка данных -->
+            <Border Style="{StaticResource SettingsCardStyle}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource IconStyle}" FontSize="18" Text="&#xE8B7;" />
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{l:Loc Settings_DataFolder}" />
+                        <TextBlock Style="{StaticResource SettingDescription}" Text="{Binding DataDirectory}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                    </StackPanel>
+                    <Button Grid.Column="2" MinWidth="120" VerticalAlignment="Center"
+                            Tag="&#xE8A7;"
+                            Content="{l:Loc Settings_OpenFolder}"
+                            ContentTemplate="{StaticResource IconButtonContentTemplate}"
+                            Command="{Binding OpenDataFolderCommand}" />
+                </Grid>
+            </Border>
+
+            <!-- О программе -->
+            <TextBlock Style="{StaticResource BodyStrongStyle}" Margin="0,24,0,8" Text="{l:Loc Settings_About}" />
+            <Border Style="{StaticResource SettingsCardStyle}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource IconStyle}" FontSize="18" Text="&#xE946;" />
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{l:Loc App_Title}" />
+                        <TextBlock Style="{StaticResource SettingDescription}" Text="{Binding VersionText}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

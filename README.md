@@ -2,7 +2,9 @@
 
 Приложение для диагностики и обслуживания Windows 11.
 
-**Стек:** C# · .NET 10 · WPF · SQLite · Git
+**Стек:** C# · .NET 10 · WPF (Fluent-тема) · SQLite · Git
+
+![Главный экран](docs/screenshots/dashboard-ru-light.png)
 
 ## Структура
 
@@ -10,11 +12,18 @@
 src/
   PcDoctor.Core            — доменная модель, контракты, правила безопасности (без WPF/WinAPI)
   PcDoctor.Application     — сценарии: сканирование, планы действий, выполнение
-  PcDoctor.Infrastructure  — WMI, журналы событий, файловая система, SQLite
-  PcDoctor.App             — WPF-интерфейс (MVVM)
+  PcDoctor.Infrastructure  — Windows (реестр — только чтение, WMI, журналы событий), SQLite
+  PcDoctor.App             — WPF-интерфейс (MVVM, CommunityToolkit.Mvvm)
+    Controls/              — собственные элементы (круговой индикатор оценки)
+    Localization/          — переключение языка на лету, расширение {l:Loc Key}
+    Resources/             — строки: Strings.resx (ru), Strings.en.resx, Strings.fr.resx
+    Services/              — тема, пользовательские предпочтения
+    Themes/                — общие стили поверх Fluent-темы
+    ViewModels/, Views/    — страницы
 tests/
-  PcDoctor.Core.Tests
-  PcDoctor.Infrastructure.Tests
+  PcDoctor.Core.Tests            — модель и сервисы Application
+  PcDoctor.Infrastructure.Tests  — SQLite, миграции, сведения о системе
+  PcDoctor.App.Tests             — полнота переводов, ресурсы Fluent-темы
 ```
 
 ## Сборка и тесты
@@ -25,6 +34,19 @@ dotnet test PcDoctor.slnx
 dotnet run --project src/PcDoctor.App
 ```
 
+## Данные приложения
+
+`%LocalAppData%\PcDoctorUltimate\`
+
+- `Data\pcdoctor.db` — SQLite: настройки, журнал действий (схема версионируется миграциями)
+- `Logs\pcdoctor-ГГГГММДД.log` — журнал работы, хранится 14 дней
+
+## Локализация
+
+Основной язык — русский (`Strings.resx`), переводы — в `Strings.en.resx` и `Strings.fr.resx`.
+Тесты проверяют, что во всех языках одинаковый набор ключей и плейсхолдеров `{0}`,
+а все ключи, используемые в XAML и коде, существуют.
+
 ## Принципы
 
 - Диагностика выполняется только в режиме чтения.
@@ -33,3 +55,14 @@ dotnet run --project src/PcDoctor.App
 - Очистки реестра и сомнительных «оптимизаций» Windows нет.
 - Приложение запускается без прав администратора, повышение прав запрашивается только для конкретной операции.
 - Языки интерфейса: русский (основной), английский, французский.
+
+## Этапы
+
+- [x] 0. Каркас решения
+- [x] 1. Оболочка: навигация, Fluent-тема, DI, логирование, SQLite, каркас Dashboard, настройки языка и темы
+- [ ] 2. Диагностика (только чтение) и оценка состояния
+- [ ] 3. Мониторинг CPU, RAM и дисков в реальном времени
+- [ ] 4. Очистка с предпросмотром и подтверждением
+- [ ] 5. Автозагрузка
+- [ ] 6. История и отчёты (в т. ч. PDF)
+- [ ] 7. Сборка и установщик

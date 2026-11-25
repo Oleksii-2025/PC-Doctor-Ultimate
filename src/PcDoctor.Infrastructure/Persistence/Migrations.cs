@@ -1,0 +1,34 @@
+namespace PcDoctor.Infrastructure.Persistence;
+
+/// <summary>
+/// Версионированная миграция схемы. Применённые миграции никогда не изменяются —
+/// любое изменение схемы оформляется новой миграцией.
+/// </summary>
+internal sealed record Migration(int Version, string Name, string Sql);
+
+internal static class Migrations
+{
+    public static IReadOnlyList<Migration> All { get; } =
+    [
+        new(1, "Initial schema: settings and audit log", """
+            CREATE TABLE app_settings (
+                key          TEXT NOT NULL PRIMARY KEY,
+                value        TEXT NOT NULL,
+                updated_utc  TEXT NOT NULL
+            );
+
+            -- Журнал всех изменяющих действий: что сделано, над чем и с каким результатом.
+            CREATE TABLE audit_log (
+                id             INTEGER PRIMARY KEY AUTOINCREMENT,
+                timestamp_utc  TEXT NOT NULL,
+                category       TEXT NOT NULL,
+                action         TEXT NOT NULL,
+                target         TEXT NULL,
+                outcome        TEXT NOT NULL,
+                details        TEXT NULL
+            );
+
+            CREATE INDEX ix_audit_log_timestamp ON audit_log (timestamp_utc);
+            """),
+    ];
+}

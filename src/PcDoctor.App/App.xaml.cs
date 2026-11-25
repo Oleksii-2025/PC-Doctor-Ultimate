@@ -1,13 +1,159 @@
-﻿using System.Configuration;
-using System.Data;
+﻿using System.Globalization;
 using System.Windows;
+using System.Windows.Threading;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using PcDoctor.App.Localization;
+using PcDoctor.App.Services;
+using PcDoctor.App.ViewModels;
+using PcDoctor.Application;
+using PcDoctor.Core.Abstractions;
+using PcDoctor.Infrastructure;
+using Serilog;
 
 namespace PcDoctor.App;
 
 /// <summary>
-/// Interaction logic for App.xaml
+/// Точка входа: логирование → DI-контейнер → база данных → настройки → главное окно.
 /// </summary>
-public partial class App : Application
+public partial class App
 {
-}
+    private IHost? _host;
 
+    /// <summary>Логгер с контекстом App; берётся на момент вызова, т.к. Log.Logger настраивается в OnStartup.</summary>
+    private static Serilog.ILogger Logger => Log.ForContext<App>();
+
+    private AppPaths? _paths;
+
+    protected override async void OnStartup(StartupEventArgs e)
+    {
+        base.OnStartup(e);
+
+        _paths = AppPaths.CreateDefault();
+        _paths.EnsureCreated();
+        ConfigureLogging(_paths);
+        RegisterGlobalExceptionHandlers();
+
+        try
+        {
+            Logger.Information("PC Doctor Ultimate is starting. Data folder: {DataFolder}", _paths.RootDirectory);
+
+            _host = BuildHost(_paths);
+            await _host.StartAsync().ConfigureAwait(true);
+
+            var schemaVersion = await _host.Services.GetRequiredService<IDatabaseInitializer>()
+                .InitializeAsync().ConfigureAwait(true);
+            Logger.Information("Database ready, schema version {Version}", schemaVersion);
+
+            await _host.Services.GetRequiredService<PreferencesService>().LoadAndApplyAsync().ConfigureAwait(true);
+
+            var window = _host.Services.GetRequiredService<MainWindow>();
+            MainWindow = window;
+            window.Show();
+            _host.Services.GetRequiredService<MainViewModel>().Initialize();
+        }
+#pragma warning disable CA1031 // Любая ошибка запуска: сообщить пользователю и корректно завершиться.
+        catch (Exception ex)
+#pragma warning restore CA1031
+        {
+            Logger.Fatal(ex, "Startup failed");
+            ShowError(Localizer.Instance["Error_Startup"]);
+            Shutdown(1);
+        }
+    }
+
+    protected override async void OnExit(ExitEventArgs e)
+    {
+        if (_host is not null)
+        {
+            try
+            {
+                await _host.StopAsync(TimeSpan.FromSeconds(3)).ConfigureAwait(true);
+            }
+            finally
+            {
+                _host.Dispose();
+            }
+        }
+
+        Logger.Information("PC Doctor Ultimate exited with code {ExitCode}", e.ApplicationExitCode);
+        await Log.CloseAndFlushAsync().ConfigureAwait(true);
+        base.OnExit(e);
+    }
+
+    private static IHost BuildHost(AppPaths paths)
+    {
+        var builder = Host.CreateApplicationBuilder(new HostApplicationBuilderSettings
+        {
+            DisableDefaults = true,
+            ApplicationName = "PcDoctorUltimate",
+            ContentRootPath = AppContext.BaseDirectory,
+        });
+
+        builder.Services.AddSerilog();
+
+        builder.Services
+            .AddApplication()
+            .AddInfrastructure(paths);
+
+        // Оболочка WPF
+        builder.Services.AddSingleton(Localizer.Instance);
+        builder.Services.AddSingleton<ThemeService>();
+        builder.Services.AddSingleton<PreferencesService>();
+        builder.Services.AddSingleton<MainViewModel>();
+        builder.Services.AddSingleton<MainWindow>();
+
+        // Страницы
+        builder.Services.AddSingleton<DashboardViewModel>();
+        builder.Services.AddSingleton<SettingsViewModel>();
+
+        return builder.Build();
+    }
+
+    private static void ConfigureLogging(AppPaths paths)
+    {
+        Log.Logger = new LoggerConfiguration()
+#if DEBUG
+            .MinimumLevel.Debug()
+#else
+            .MinimumLevel.Information()
+#endif
+            .Enrich.FromLogContext()
+            .WriteTo.File(
+                Path.Combine(paths.LogsDirectory, "pcdoctor-.log"),
+                rollingInterval: RollingInterval.Day,
+                retainedFileCountLimit: 14,
+                formatProvider: CultureInfo.InvariantCulture,
+                outputTemplate: "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level:u3}] {SourceContext}: {Message:lj}{NewLine}{Exception}")
+            .CreateLogger();
+    }
+
+    private void RegisterGlobalExceptionHandlers()
+    {
+        DispatcherUnhandledException += OnDispatcherUnhandledException;
+        AppDomain.CurrentDomain.UnhandledException += (_, args) =>
+            Logger.Fatal(args.ExceptionObject as Exception, "Unhandled exception (terminating: {IsTerminating})", args.IsTerminating);
+        TaskScheduler.UnobservedTaskException += (_, args) =>
+        {
+            Logger.Error(args.Exception, "Unobserved task exception");
+            args.SetObserved();
+        };
+    }
+
+    private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
+    {
+        Logger.Error(e.Exception, "Unhandled UI exception");
+        ShowError(Localizer.Instance["Error_Unhandled"]);
+        e.Handled = true;
+    }
+
+    private void ShowError(string message)
+    {
+        var logs = _paths?.LogsDirectory ?? string.Empty;
+        MessageBox.Show(
+            $"{message}{Environment.NewLine}{logs}",
+            Localizer.Instance["Error_Title"],
+            MessageBoxButton.OK,
+            MessageBoxImage.Error);
+    }
+}

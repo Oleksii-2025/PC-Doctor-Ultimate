@@ -1,0 +1,212 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>  <data name="App_Title" xml:space="preserve">
+    <value>PC Doctor Ultimate</value>
+  </data>
+  <data name="App_Tagline" xml:space="preserve">
+    <value>Diagnostics &amp; maintenance</value>
+  </data>
+  <data name="Nav_Dashboard" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Nav_Diagnostics" xml:space="preserve">
+    <value>Diagnostics</value>
+  </data>
+  <data name="Nav_Monitoring" xml:space="preserve">
+    <value>Monitoring</value>
+  </data>
+  <data name="Nav_Cleanup" xml:space="preserve">
+    <value>Cleanup</value>
+  </data>
+  <data name="Nav_Startup" xml:space="preserve">
+    <value>Startup apps</value>
+  </data>
+  <data name="Nav_Reports" xml:space="preserve">
+    <value>Reports</value>
+  </data>
+  <data name="Nav_History" xml:space="preserve">
+    <value>Activity log</value>
+  </data>
+  <data name="Nav_Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Dashboard_Title" xml:space="preserve">
+    <value>PC health</value>
+  </data>
+  <data name="Dashboard_Subtitle" xml:space="preserve">
+    <value>System overview and key indicators</value>
+  </data>
+  <data name="Dashboard_Refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="Dashboard_Score_Title" xml:space="preserve">
+    <value>Health score</value>
+  </data>
+  <data name="Dashboard_Score_NotChecked" xml:space="preserve">
+    <value>No check has been run yet</value>
+  </data>
+  <data name="Dashboard_Score_Hint" xml:space="preserve">
+    <value>Run diagnostics to get a health score for this PC and recommendations.</value>
+  </data>
+  <data name="Dashboard_RunCheck" xml:space="preserve">
+    <value>Run check</value>
+  </data>
+  <data name="Dashboard_RunCheck_Unavailable" xml:space="preserve">
+    <value>Diagnostics will be added in the next stage</value>
+  </data>
+  <data name="Dashboard_Metric_Cpu" xml:space="preserve">
+    <value>Processor</value>
+  </data>
+  <data name="Dashboard_Metric_Memory" xml:space="preserve">
+    <value>Memory</value>
+  </data>
+  <data name="Dashboard_Metric_SystemDrive" xml:space="preserve">
+    <value>System drive</value>
+  </data>
+  <data name="Dashboard_Metric_Uptime" xml:space="preserve">
+    <value>Uptime</value>
+  </data>
+  <data name="Dashboard_Cpu_Value" xml:space="preserve">
+    <value>{0} threads</value>
+  </data>
+  <data name="Dashboard_Memory_Value" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="Dashboard_Memory_Caption" xml:space="preserve">
+    <value>Installed</value>
+  </data>
+  <data name="Dashboard_Drive_Caption" xml:space="preserve">
+    <value>{0} free of {1}</value>
+  </data>
+  <data name="Dashboard_Live_Pending" xml:space="preserve">
+    <value>Live usage — coming soon</value>
+  </data>
+  <data name="Dashboard_Uptime_Caption" xml:space="preserve">
+    <value>Since last boot</value>
+  </data>
+  <data name="Dashboard_System_Title" xml:space="preserve">
+    <value>System information</value>
+  </data>
+  <data name="Dashboard_System_Computer" xml:space="preserve">
+    <value>Computer name</value>
+  </data>
+  <data name="Dashboard_System_Os" xml:space="preserve">
+    <value>Operating system</value>
+  </data>
+  <data name="Dashboard_System_Build" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="Dashboard_System_Architecture" xml:space="preserve">
+    <value>Architecture</value>
+  </data>
+  <data name="Dashboard_Safety_Title" xml:space="preserve">
+    <value>Safety first</value>
+  </data>
+  <data name="Dashboard_Safety_Text" xml:space="preserve">
+    <value>Diagnostics only read data. Any change is made only after a preview and your confirmation, and files are moved to the Recycle Bin.</value>
+  </data>
+  <data name="Dashboard_Loading" xml:space="preserve">
+    <value>Collecting system information…</value>
+  </data>
+  <data name="Dashboard_LoadError" xml:space="preserve">
+    <value>Could not collect system information. Details were written to the log.</value>
+  </data>
+  <data name="Score_Good" xml:space="preserve">
+    <value>Good condition</value>
+  </data>
+  <data name="Score_Attention" xml:space="preserve">
+    <value>Needs attention</value>
+  </data>
+  <data name="Score_Critical" xml:space="preserve">
+    <value>Critical condition</value>
+  </data>
+  <data name="Uptime_DaysHours" xml:space="preserve">
+    <value>{0} d {1} h</value>
+  </data>
+  <data name="Uptime_HoursMinutes" xml:space="preserve">
+    <value>{0} h {1} min</value>
+  </data>
+  <data name="Unit_Byte" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="Unit_KB" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="Unit_MB" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="Unit_GB" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="Unit_TB" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="Placeholder_Title" xml:space="preserve">
+    <value>Coming soon</value>
+  </data>
+  <data name="Placeholder_Text" xml:space="preserve">
+    <value>This section will be available in an upcoming version of PC Doctor Ultimate.</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Settings_Subtitle" xml:space="preserve">
+    <value>Appearance, language and app data</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Display language</value>
+  </data>
+  <data name="Settings_Language_Description" xml:space="preserve">
+    <value>Language for menus, reports and messages</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>App theme</value>
+  </data>
+  <data name="Settings_Theme_Description" xml:space="preserve">
+    <value>Light, dark, or match Windows</value>
+  </data>
+  <data name="Settings_Theme_System" xml:space="preserve">
+    <value>Use system setting</value>
+  </data>
+  <data name="Settings_Theme_Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Settings_Theme_Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Settings_DataFolder" xml:space="preserve">
+    <value>Data folder</value>
+  </data>
+  <data name="Settings_DataFolder_Description" xml:space="preserve">
+    <value>Database, logs and reports</value>
+  </data>
+  <data name="Settings_OpenFolder" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Settings_About" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="Settings_Version" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="Error_Title" xml:space="preserve">
+    <value>PC Doctor Ultimate — error</value>
+  </data>
+  <data name="Error_Startup" xml:space="preserve">
+    <value>The app could not start. Details were written to the log:</value>
+  </data>
+  <data name="Error_Unhandled" xml:space="preserve">
+    <value>An unexpected error occurred. Details were written to the log:</value>
+  </data>
+</root>

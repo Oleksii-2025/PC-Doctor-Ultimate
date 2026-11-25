@@ -3,12 +3,60 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:PcDoctor.App"
+        xmlns:l="clr-namespace:PcDoctor.App.Localization"
+        xmlns:vm="clr-namespace:PcDoctor.App.ViewModels"
         mc:Ignorable="d"
-        Title="PC Doctor Ultimate" Height="720" Width="1200"
-        MinHeight="600" MinWidth="960"
-        WindowStartupLocation="CenterScreen">
-    <Grid>
+        d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
+        Title="{l:Loc App_Title}"
+        Width="1280" Height="820"
+        MinWidth="1000" MinHeight="640"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="{StaticResource TextFont}">
 
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="272" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Боковая навигация -->
+        <DockPanel Margin="8,8,8,12">
+            <!-- Логотип и название -->
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="10,8,0,20">
+                <Border Width="36" Height="36" CornerRadius="8"
+                        Background="{DynamicResource AccentFillColorDefaultBrush}">
+                    <TextBlock FontFamily="{StaticResource IconFont}" FontSize="18"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
+                               Text="&#xE95E;" />
+                </Border>
+                <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Style="{StaticResource BodyStrongStyle}" Text="{l:Loc App_Title}" />
+                    <TextBlock Style="{StaticResource CaptionStyle}" Text="{l:Loc App_Tagline}" />
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Нижний блок: настройки -->
+            <ListBox DockPanel.Dock="Bottom"
+                     Style="{StaticResource NavigationListStyle}"
+                     ItemContainerStyle="{StaticResource NavigationItemStyle}"
+                     ItemsSource="{Binding FooterItems}" />
+
+            <Separator DockPanel.Dock="Bottom" Margin="8,8" />
+
+            <!-- Основные разделы -->
+            <ListBox Style="{StaticResource NavigationListStyle}"
+                     ItemContainerStyle="{StaticResource NavigationItemStyle}"
+                     ItemsSource="{Binding MenuItems}" />
+        </DockPanel>
+
+        <!-- Область содержимого -->
+        <Border Grid.Column="1"
+                Background="{DynamicResource LayerFillColorDefaultBrush}"
+                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1,1,0,0"
+                CornerRadius="8,0,0,0">
+            <ContentControl Content="{Binding CurrentPage}" Focusable="False" />
+        </Border>
     </Grid>
 </Window>

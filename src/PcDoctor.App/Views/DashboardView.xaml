@@ -1,0 +1,187 @@
+<UserControl x:Class="PcDoctor.App.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:l="clr-namespace:PcDoctor.App.Localization"
+             xmlns:vm="clr-namespace:PcDoctor.App.ViewModels"
+             xmlns:controls="clr-namespace:PcDoctor.App.Controls"
+             xmlns:diag="clr-namespace:PcDoctor.Core.Diagnostics;assembly=PcDoctor.Core"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:DashboardViewModel}"
+             d:DesignWidth="1000" d:DesignHeight="760">
+
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="36,28,36,36" MaxWidth="1280">
+
+            <!-- Заголовок страницы -->
+            <Grid Margin="0,0,0,24">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource PageTitleStyle}" Text="{l:Loc Dashboard_Title}" />
+                    <TextBlock Style="{StaticResource PageSubtitleStyle}" Text="{l:Loc Dashboard_Subtitle}" />
+                </StackPanel>
+                <Button HorizontalAlignment="Right" VerticalAlignment="Center"
+                        Padding="12,6"
+                        Tag="&#xE72C;"
+                        Content="{l:Loc Dashboard_Refresh}"
+                        ContentTemplate="{StaticResource IconButtonContentTemplate}"
+                        Command="{Binding RefreshCommand}" />
+            </Grid>
+
+            <ProgressBar IsIndeterminate="True" Margin="0,0,0,16"
+                         Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibility}}" />
+
+            <!-- Сообщение об ошибке загрузки -->
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16" Padding="16,12"
+                    Background="{DynamicResource SystemFillColorCriticalBackgroundBrush}"
+                    Visibility="{Binding HasError, Converter={StaticResource BoolToVisibility}}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource IconStyle}" Text="&#xEA39;"
+                               Foreground="{DynamicResource SystemFillColorCriticalBrush}" />
+                    <TextBlock Style="{StaticResource BodyStyle}" Margin="12,0,0,0" Text="{l:Loc Dashboard_LoadError}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Оценка состояния -->
+            <Border Style="{StaticResource CardStyle}" Padding="28,24" Margin="0,0,0,16">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <Grid Width="132" Height="132">
+                        <controls:ScoreGauge Value="{Binding ScoreValue}"
+                                             StrokeThickness="10"
+                                             TrackBrush="{DynamicResource ControlStrokeColorDefaultBrush}">
+                            <!-- Цвет дуги зависит от уровня оценки -->
+                            <controls:ScoreGauge.Style>
+                                <Style TargetType="controls:ScoreGauge">
+                                    <Setter Property="IndicatorBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ScoreSeverity}" Value="{x:Static diag:Severity.Ok}">
+                                            <Setter Property="IndicatorBrush" Value="{DynamicResource SystemFillColorSuccessBrush}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding ScoreSeverity}" Value="{x:Static diag:Severity.Warning}">
+                                            <Setter Property="IndicatorBrush" Value="{DynamicResource SystemFillColorCautionBrush}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding ScoreSeverity}" Value="{x:Static diag:Severity.Critical}">
+                                            <Setter Property="IndicatorBrush" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </controls:ScoreGauge.Style>
+                        </controls:ScoreGauge>
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <TextBlock HorizontalAlignment="Center"
+                                       FontFamily="{StaticResource DisplayFont}" FontSize="40" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                       Text="{Binding ScoreText}" />
+                            <TextBlock HorizontalAlignment="Center" Style="{StaticResource CaptionStyle}" Text="/ 100" />
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Grid.Column="1" Margin="28,0,24,0" VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource CaptionStyle}" FontSize="13" Text="{l:Loc Dashboard_Score_Title}" />
+                        <TextBlock Margin="0,4,0,0"
+                                   FontFamily="{StaticResource DisplayFont}" FontSize="22" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                   Text="{Binding ScoreStatus}" />
+                        <TextBlock Style="{StaticResource CaptionStyle}" FontSize="13" Margin="0,8,0,0" MaxWidth="560"
+                                   HorizontalAlignment="Left"
+                                   Text="{l:Loc Dashboard_Score_Hint}" />
+                    </StackPanel>
+
+                    <Button Grid.Column="2" VerticalAlignment="Center"
+                            Padding="20,8"
+                            Style="{DynamicResource AccentButtonStyle}"
+                            Tag="&#xE768;"
+                            Content="{l:Loc Dashboard_RunCheck}"
+                            ContentTemplate="{StaticResource IconButtonContentTemplate}"
+                            Command="{Binding RunCheckCommand}"
+                            ToolTipService.ShowOnDisabled="True"
+                            ToolTip="{l:Loc Dashboard_RunCheck_Unavailable}" />
+                </Grid>
+            </Border>
+
+            <!-- Ключевые показатели -->
+            <ItemsControl ItemsSource="{Binding Metrics}" Margin="-6,0,-6,10">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="4" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type vm:MetricTile}">
+                        <Border Style="{StaticResource CardStyle}" Margin="6" Padding="18,16">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Style="{StaticResource IconBadgeStyle}" Width="32" Height="32">
+                                        <TextBlock Style="{StaticResource IconStyle}" HorizontalAlignment="Center"
+                                                   Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                                                   Text="{Binding Glyph}" />
+                                    </Border>
+                                    <TextBlock Margin="10,0,0,0" VerticalAlignment="Center"
+                                               Style="{StaticResource CaptionStyle}" FontSize="13"
+                                               TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"
+                                               Text="{Binding Title}" />
+                                </StackPanel>
+                                <TextBlock Margin="0,14,0,0" Style="{StaticResource MetricValueStyle}" Text="{Binding Value}" />
+                                <ProgressBar Margin="0,10,0,0" Height="4" Minimum="0" Maximum="100"
+                                             Value="{Binding Progress, Mode=OneWay, TargetNullValue=0}"
+                                             Visibility="{Binding HasProgress, Converter={StaticResource BoolToVisibility}}" />
+                                <TextBlock Margin="0,8,0,0" Style="{StaticResource CaptionStyle}" Text="{Binding Caption}" />
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- Сведения о системе и безопасность -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource SectionTitleStyle}" Margin="0,0,0,12" Text="{l:Loc Dashboard_System_Title}" />
+                        <ItemsControl ItemsSource="{Binding SystemInfo}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type vm:InfoRow}">
+                                    <Grid Margin="0,6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="200" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Style="{StaticResource CaptionStyle}" FontSize="14" Text="{Binding Label}" />
+                                        <TextBlock Grid.Column="1" Style="{StaticResource BodyStyle}" Text="{Binding Value}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Style="{StaticResource IconStyle}" FontSize="18"
+                                       Foreground="{DynamicResource SystemFillColorSuccessBrush}"
+                                       Text="&#xEA18;" />
+                            <TextBlock Margin="10,0,0,0" Style="{StaticResource SectionTitleStyle}" Text="{l:Loc Dashboard_Safety_Title}" />
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource CaptionStyle}" FontSize="13" LineHeight="20" Text="{l:Loc Dashboard_Safety_Text}" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

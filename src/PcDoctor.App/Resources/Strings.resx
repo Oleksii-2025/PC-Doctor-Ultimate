@@ -1,0 +1,212 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>  <data name="App_Title" xml:space="preserve">
+    <value>PC Doctor Ultimate</value>
+  </data>
+  <data name="App_Tagline" xml:space="preserve">
+    <value>Диагностика и обслуживание</value>
+  </data>
+  <data name="Nav_Dashboard" xml:space="preserve">
+    <value>Главная</value>
+  </data>
+  <data name="Nav_Diagnostics" xml:space="preserve">
+    <value>Диагностика</value>
+  </data>
+  <data name="Nav_Monitoring" xml:space="preserve">
+    <value>Мониторинг</value>
+  </data>
+  <data name="Nav_Cleanup" xml:space="preserve">
+    <value>Очистка</value>
+  </data>
+  <data name="Nav_Startup" xml:space="preserve">
+    <value>Автозагрузка</value>
+  </data>
+  <data name="Nav_Reports" xml:space="preserve">
+    <value>Отчёты</value>
+  </data>
+  <data name="Nav_History" xml:space="preserve">
+    <value>Журнал действий</value>
+  </data>
+  <data name="Nav_Settings" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="Dashboard_Title" xml:space="preserve">
+    <value>Состояние компьютера</value>
+  </data>
+  <data name="Dashboard_Subtitle" xml:space="preserve">
+    <value>Обзор системы и ключевые показатели</value>
+  </data>
+  <data name="Dashboard_Refresh" xml:space="preserve">
+    <value>Обновить</value>
+  </data>
+  <data name="Dashboard_Score_Title" xml:space="preserve">
+    <value>Оценка состояния</value>
+  </data>
+  <data name="Dashboard_Score_NotChecked" xml:space="preserve">
+    <value>Проверка ещё не выполнялась</value>
+  </data>
+  <data name="Dashboard_Score_Hint" xml:space="preserve">
+    <value>Запустите диагностику, чтобы получить оценку состояния компьютера и рекомендации.</value>
+  </data>
+  <data name="Dashboard_RunCheck" xml:space="preserve">
+    <value>Запустить проверку</value>
+  </data>
+  <data name="Dashboard_RunCheck_Unavailable" xml:space="preserve">
+    <value>Диагностика будет добавлена на следующем этапе</value>
+  </data>
+  <data name="Dashboard_Metric_Cpu" xml:space="preserve">
+    <value>Процессор</value>
+  </data>
+  <data name="Dashboard_Metric_Memory" xml:space="preserve">
+    <value>Память</value>
+  </data>
+  <data name="Dashboard_Metric_SystemDrive" xml:space="preserve">
+    <value>Системный диск</value>
+  </data>
+  <data name="Dashboard_Metric_Uptime" xml:space="preserve">
+    <value>Время работы</value>
+  </data>
+  <data name="Dashboard_Cpu_Value" xml:space="preserve">
+    <value>{0} потоков</value>
+  </data>
+  <data name="Dashboard_Memory_Value" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="Dashboard_Memory_Caption" xml:space="preserve">
+    <value>Установлено</value>
+  </data>
+  <data name="Dashboard_Drive_Caption" xml:space="preserve">
+    <value>Свободно {0} из {1}</value>
+  </data>
+  <data name="Dashboard_Live_Pending" xml:space="preserve">
+    <value>Нагрузка в реальном времени — скоро</value>
+  </data>
+  <data name="Dashboard_Uptime_Caption" xml:space="preserve">
+    <value>С момента последнего запуска</value>
+  </data>
+  <data name="Dashboard_System_Title" xml:space="preserve">
+    <value>Сведения о системе</value>
+  </data>
+  <data name="Dashboard_System_Computer" xml:space="preserve">
+    <value>Имя компьютера</value>
+  </data>
+  <data name="Dashboard_System_Os" xml:space="preserve">
+    <value>Операционная система</value>
+  </data>
+  <data name="Dashboard_System_Build" xml:space="preserve">
+    <value>Версия</value>
+  </data>
+  <data name="Dashboard_System_Architecture" xml:space="preserve">
+    <value>Архитектура</value>
+  </data>
+  <data name="Dashboard_Safety_Title" xml:space="preserve">
+    <value>Безопасность прежде всего</value>
+  </data>
+  <data name="Dashboard_Safety_Text" xml:space="preserve">
+    <value>Диагностика только читает данные. Любые изменения выполняются лишь после предварительного просмотра и вашего подтверждения, а файлы удаляются в Корзину.</value>
+  </data>
+  <data name="Dashboard_Loading" xml:space="preserve">
+    <value>Сбор сведений о системе…</value>
+  </data>
+  <data name="Dashboard_LoadError" xml:space="preserve">
+    <value>Не удалось получить сведения о системе. Подробности записаны в журнал.</value>
+  </data>
+  <data name="Score_Good" xml:space="preserve">
+    <value>Хорошее состояние</value>
+  </data>
+  <data name="Score_Attention" xml:space="preserve">
+    <value>Требует внимания</value>
+  </data>
+  <data name="Score_Critical" xml:space="preserve">
+    <value>Критическое состояние</value>
+  </data>
+  <data name="Uptime_DaysHours" xml:space="preserve">
+    <value>{0} д {1} ч</value>
+  </data>
+  <data name="Uptime_HoursMinutes" xml:space="preserve">
+    <value>{0} ч {1} мин</value>
+  </data>
+  <data name="Unit_Byte" xml:space="preserve">
+    <value>Б</value>
+  </data>
+  <data name="Unit_KB" xml:space="preserve">
+    <value>КБ</value>
+  </data>
+  <data name="Unit_MB" xml:space="preserve">
+    <value>МБ</value>
+  </data>
+  <data name="Unit_GB" xml:space="preserve">
+    <value>ГБ</value>
+  </data>
+  <data name="Unit_TB" xml:space="preserve">
+    <value>ТБ</value>
+  </data>
+  <data name="Placeholder_Title" xml:space="preserve">
+    <value>Раздел в разработке</value>
+  </data>
+  <data name="Placeholder_Text" xml:space="preserve">
+    <value>Этот раздел появится в одной из следующих версий PC Doctor Ultimate.</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="Settings_Subtitle" xml:space="preserve">
+    <value>Внешний вид, язык и данные приложения</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Язык интерфейса</value>
+  </data>
+  <data name="Settings_Language_Description" xml:space="preserve">
+    <value>Язык меню, отчётов и сообщений</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>Тема оформления</value>
+  </data>
+  <data name="Settings_Theme_Description" xml:space="preserve">
+    <value>Светлая, тёмная или как в Windows</value>
+  </data>
+  <data name="Settings_Theme_System" xml:space="preserve">
+    <value>Как в системе</value>
+  </data>
+  <data name="Settings_Theme_Light" xml:space="preserve">
+    <value>Светлая</value>
+  </data>
+  <data name="Settings_Theme_Dark" xml:space="preserve">
+    <value>Тёмная</value>
+  </data>
+  <data name="Settings_DataFolder" xml:space="preserve">
+    <value>Папка данных</value>
+  </data>
+  <data name="Settings_DataFolder_Description" xml:space="preserve">
+    <value>База данных, журналы и отчёты</value>
+  </data>
+  <data name="Settings_OpenFolder" xml:space="preserve">
+    <value>Открыть</value>
+  </data>
+  <data name="Settings_About" xml:space="preserve">
+    <value>О программе</value>
+  </data>
+  <data name="Settings_Version" xml:space="preserve">
+    <value>Версия {0}</value>
+  </data>
+  <data name="Error_Title" xml:space="preserve">
+    <value>PC Doctor Ultimate — ошибка</value>
+  </data>
+  <data name="Error_Startup" xml:space="preserve">
+    <value>Не удалось запустить приложение. Подробности записаны в журнал:</value>
+  </data>
+  <data name="Error_Unhandled" xml:space="preserve">
+    <value>Произошла непредвиденная ошибка. Подробности записаны в журнал:</value>
+  </data>
+</root>
