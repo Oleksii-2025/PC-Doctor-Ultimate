@@ -112,6 +112,7 @@ public partial class App
         builder.Services.AddSingleton<DashboardViewModel>();
         builder.Services.AddSingleton<DiagnosticsViewModel>();
         builder.Services.AddSingleton<CleanupViewModel>();
+        builder.Services.AddSingleton<StartupViewModel>();
         builder.Services.AddSingleton<SettingsViewModel>();
 
         return builder.Build();

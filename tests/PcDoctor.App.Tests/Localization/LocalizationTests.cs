@@ -95,6 +95,26 @@ public partial class LocalizationTests
         {
             Assert.Contains($"Skip_{reason}", keys);
         }
+
+        foreach (var name in Enum.GetNames<PcDoctor.Core.Startup.StartupSource>())
+        {
+            Assert.Contains($"StartupSource_{name}", keys);
+        }
+
+        foreach (var name in Enum.GetNames<PcDoctor.Core.Startup.StartupWarning>())
+        {
+            Assert.Contains($"StartupWarning_{name}", keys);
+        }
+
+        foreach (var name in Enum.GetNames<PcDoctor.Core.Startup.StartupProtection>())
+        {
+            Assert.Contains($"StartupProtection_{name}", keys);
+        }
+
+        foreach (var name in Enum.GetNames<PcDoctor.Core.Startup.StartupChangeStatus>())
+        {
+            Assert.Contains($"StartupChangeStatus_{name}", keys);
+        }
     }
 
     [Theory]
@@ -150,6 +170,6 @@ public partial class LocalizationTests
 
     // loc["Key"], _localizer["Key"], Localizer.Instance["Key"], loc.Format("Key", ...), а также ключи
     // внутри switch-выражений индексатора: "Score_Good" и т.п. — по префиксам разделов.
-    [GeneratedRegex(@"(?:\[|Format\(|=>\s*|,\s*|\(\s*|\?\s*|:\s*)""((?:App|Nav|Dashboard|Score|Uptime|Unit|Placeholder|Settings|Error|Common|Cleanup|Diagnostics)_[A-Za-z0-9_]+)""")]
+    [GeneratedRegex(@"(?:\[|Format\(|=>\s*|,\s*|\(\s*|\?\s*|:\s*)""((?:App|Nav|Dashboard|Score|Uptime|Unit|Placeholder|Settings|Error|Common|Cleanup|Diagnostics|Startup|StartupResult)_[A-Za-z0-9_]+)""")]
     private static partial Regex CodeKeyRegex();
 }

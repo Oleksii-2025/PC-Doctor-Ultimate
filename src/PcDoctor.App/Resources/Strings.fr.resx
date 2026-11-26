@@ -722,4 +722,214 @@
   <data name="Dashboard_Cleanup_Open" xml:space="preserve">
     <value>Ouvrir le nettoyage</value>
   </data>
+  <data name="Startup_Title" xml:space="preserve">
+    <value>Applications au démarrage</value>
+  </data>
+  <data name="Startup_Subtitle" xml:space="preserve">
+    <value>Programmes qui démarrent à l&apos;ouverture de session Windows. La désactivation est réversible : l&apos;entrée n&apos;est pas supprimée — Windows cesse simplement de la lancer.</value>
+  </data>
+  <data name="Startup_Refresh" xml:space="preserve">
+    <value>Actualiser</value>
+  </data>
+  <data name="Startup_Search" xml:space="preserve">
+    <value>Rechercher par nom, éditeur ou chemin</value>
+  </data>
+  <data name="Startup_Filter_All" xml:space="preserve">
+    <value>Toutes</value>
+  </data>
+  <data name="Startup_Filter_Enabled" xml:space="preserve">
+    <value>Activées</value>
+  </data>
+  <data name="Startup_Filter_Disabled" xml:space="preserve">
+    <value>Désactivées</value>
+  </data>
+  <data name="Startup_Sort_Name" xml:space="preserve">
+    <value>Par nom</value>
+  </data>
+  <data name="Startup_Sort_Source" xml:space="preserve">
+    <value>Par source</value>
+  </data>
+  <data name="Startup_Group_Enabled" xml:space="preserve">
+    <value>Activées</value>
+  </data>
+  <data name="Startup_Group_Disabled" xml:space="preserve">
+    <value>Désactivées</value>
+  </data>
+  <data name="Startup_Group_ViewOnly" xml:space="preserve">
+    <value>Lecture seule</value>
+  </data>
+  <data name="Startup_Summary" xml:space="preserve">
+    <value>Activées : {0} · Désactivées : {1} · Lecture seule : {2}</value>
+  </data>
+  <data name="Startup_Scanning" xml:space="preserve">
+    <value>Lecture des entrées de démarrage…</value>
+  </data>
+  <data name="Startup_Empty" xml:space="preserve">
+    <value>Aucune entrée de démarrage trouvée.</value>
+  </data>
+  <data name="Startup_NoMatches" xml:space="preserve">
+    <value>Aucun résultat. Modifiez la recherche ou le filtre.</value>
+  </data>
+  <data name="Startup_Unavailable" xml:space="preserve">
+    <value>Lecture impossible : {0}. Les autres sources sont affichées.</value>
+  </data>
+  <data name="Startup_Error" xml:space="preserve">
+    <value>Impossible de lire les entrées de démarrage. Les détails ont été consignés dans le journal.</value>
+  </data>
+  <data name="Startup_Publisher" xml:space="preserve">
+    <value>Éditeur</value>
+  </data>
+  <data name="Startup_Publisher_Signed" xml:space="preserve">
+    <value>{0} · signature vérifiée</value>
+  </data>
+  <data name="Startup_Publisher_Unknown" xml:space="preserve">
+    <value>Éditeur inconnu</value>
+  </data>
+  <data name="Startup_Publisher_FileClaims" xml:space="preserve">
+    <value>Éditeur inconnu (le fichier indique : {0})</value>
+  </data>
+  <data name="Startup_Description" xml:space="preserve">
+    <value>Description fournie par le fichier : {0}</value>
+  </data>
+  <data name="Startup_Path" xml:space="preserve">
+    <value>Chemin</value>
+  </data>
+  <data name="Startup_Source" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="Startup_Status" xml:space="preserve">
+    <value>État</value>
+  </data>
+  <data name="Startup_Disable" xml:space="preserve">
+    <value>Désactiver</value>
+  </data>
+  <data name="Startup_Enable" xml:space="preserve">
+    <value>Activer</value>
+  </data>
+  <data name="Startup_State_Enabled" xml:space="preserve">
+    <value>Activée</value>
+  </data>
+  <data name="Startup_State_Disabled" xml:space="preserve">
+    <value>Désactivée</value>
+  </data>
+  <data name="Startup_State_Unknown" xml:space="preserve">
+    <value>État inconnu</value>
+  </data>
+  <data name="Startup_DisabledSince" xml:space="preserve">
+    <value>Désactivée le {0}</value>
+  </data>
+  <data name="Startup_ViewOnly" xml:space="preserve">
+    <value>Lecture seule</value>
+  </data>
+  <data name="Startup_RunOnce_Note" xml:space="preserve">
+    <value>S&apos;exécute une seule fois à la prochaine ouverture de session, puis Windows supprime l&apos;entrée. La modification n&apos;est pas prise en charge.</value>
+  </data>
+  <data name="StartupSource_RunUser" xml:space="preserve">
+    <value>Registre : Run (utilisateur actuel)</value>
+  </data>
+  <data name="StartupSource_RunMachine" xml:space="preserve">
+    <value>Registre : Run (tous les utilisateurs)</value>
+  </data>
+  <data name="StartupSource_RunMachine32" xml:space="preserve">
+    <value>Registre : Run, applications 32 bits (tous les utilisateurs)</value>
+  </data>
+  <data name="StartupSource_StartupFolderUser" xml:space="preserve">
+    <value>Dossier Démarrage (utilisateur actuel)</value>
+  </data>
+  <data name="StartupSource_StartupFolderCommon" xml:space="preserve">
+    <value>Dossier Démarrage (tous les utilisateurs)</value>
+  </data>
+  <data name="StartupSource_RunOnceUser" xml:space="preserve">
+    <value>Registre : RunOnce (utilisateur actuel)</value>
+  </data>
+  <data name="StartupSource_RunOnceMachine" xml:space="preserve">
+    <value>Registre : RunOnce (tous les utilisateurs)</value>
+  </data>
+  <data name="StartupProtection_None" xml:space="preserve">
+    <value>Aucune restriction</value>
+  </data>
+  <data name="StartupProtection_SystemComponent" xml:space="preserve">
+    <value>Composant Windows — désactivation impossible</value>
+  </data>
+  <data name="StartupProtection_SecurityProduct" xml:space="preserve">
+    <value>Logiciel de sécurité — désactivation impossible</value>
+  </data>
+  <data name="StartupWarning_UnknownPublisher" xml:space="preserve">
+    <value>Le fichier n&apos;a pas de signature numérique valide — l&apos;éditeur est inconnu.</value>
+  </data>
+  <data name="StartupWarning_InvalidSignature" xml:space="preserve">
+    <value>La signature numérique du fichier n&apos;est pas valide — le fichier a pu être modifié.</value>
+  </data>
+  <data name="StartupWarning_FileNotFound" xml:space="preserve">
+    <value>Le fichier visé par cette entrée est introuvable.</value>
+  </data>
+  <data name="StartupWarning_SuspiciousLocation" xml:space="preserve">
+    <value>Le fichier se trouve dans un emplacement inhabituel : dossier temporaire, Téléchargements, Corbeille ou racine du profil.</value>
+  </data>
+  <data name="StartupWarning_ScriptHost" xml:space="preserve">
+    <value>Lancé via un hôte système (invite de commandes, PowerShell, scripts). Assurez-vous de reconnaître cette entrée.</value>
+  </data>
+  <data name="StartupWarning_CorruptedEntry" xml:space="preserve">
+    <value>L&apos;entrée est endommagée — aucune modification possible.</value>
+  </data>
+  <data name="StartupWarning_UnknownState" xml:space="preserve">
+    <value>L&apos;état de l&apos;entrée n&apos;a pas pu être déterminé — aucune modification possible.</value>
+  </data>
+  <data name="Startup_Confirm_DisableTitle" xml:space="preserve">
+    <value>Désactiver « {0} » ?</value>
+  </data>
+  <data name="Startup_Confirm_EnableTitle" xml:space="preserve">
+    <value>Activer « {0} » ?</value>
+  </data>
+  <data name="Startup_Confirm_DisableText" xml:space="preserve">
+    <value>Le programme ne démarrera plus à l&apos;ouverture de session Windows. L&apos;entrée de démarrage n&apos;est pas supprimée — vous pouvez la réactiver à tout moment ici ou dans le Gestionnaire des tâches.</value>
+  </data>
+  <data name="Startup_Confirm_EnableText" xml:space="preserve">
+    <value>Le programme démarrera de nouveau à l&apos;ouverture de session Windows.</value>
+  </data>
+  <data name="Startup_Confirm_MachineNote" xml:space="preserve">
+    <value>Cette entrée s&apos;applique à tous les utilisateurs du PC. Sa modification peut nécessiter des droits d&apos;administrateur — PC Doctor ne les demande pas automatiquement.</value>
+  </data>
+  <data name="Startup_Confirm_Location" xml:space="preserve">
+    <value>Emplacement</value>
+  </data>
+  <data name="Startup_Confirm_Command" xml:space="preserve">
+    <value>Commande</value>
+  </data>
+  <data name="StartupResult_Disabled" xml:space="preserve">
+    <value>« {0} » est désactivée. La modification prendra effet à la prochaine ouverture de session Windows.</value>
+  </data>
+  <data name="StartupResult_Enabled" xml:space="preserve">
+    <value>« {0} » est activée. Le programme démarrera à la prochaine ouverture de session Windows.</value>
+  </data>
+  <data name="StartupChangeStatus_Success" xml:space="preserve">
+    <value>Terminé.</value>
+  </data>
+  <data name="StartupChangeStatus_EntryMissing" xml:space="preserve">
+    <value>L&apos;entrée n&apos;existe plus. La liste a été actualisée ; rien n&apos;a été modifié.</value>
+  </data>
+  <data name="StartupChangeStatus_EntryChanged" xml:space="preserve">
+    <value>L&apos;entrée a changé depuis l&apos;actualisation. La liste a été actualisée et rien n&apos;a été modifié — vérifiez l&apos;entrée et réessayez.</value>
+  </data>
+  <data name="StartupChangeStatus_Protected" xml:space="preserve">
+    <value>Les composants Windows et logiciels de sécurité ne peuvent pas être désactivés. Rien n&apos;a été modifié.</value>
+  </data>
+  <data name="StartupChangeStatus_NotSupported" xml:space="preserve">
+    <value>Cette entrée ne peut pas être modifiée : elle est en lecture seule ou endommagée.</value>
+  </data>
+  <data name="StartupChangeStatus_AlreadyInState" xml:space="preserve">
+    <value>L&apos;entrée est déjà dans cet état.</value>
+  </data>
+  <data name="StartupChangeStatus_RequiresElevation" xml:space="preserve">
+    <value>La modification des entrées de tous les utilisateurs nécessite des droits d&apos;administrateur. PC Doctor ne les demande pas automatiquement — rien n&apos;a été modifié. Pour modifier cette entrée, exécutez l&apos;application en tant qu&apos;administrateur.</value>
+  </data>
+  <data name="StartupChangeStatus_AccessDenied" xml:space="preserve">
+    <value>Accès à l&apos;entrée refusé. Rien n&apos;a été modifié.</value>
+  </data>
+  <data name="StartupChangeStatus_BackupFailed" xml:space="preserve">
+    <value>Les données de restauration n&apos;ont pas pu être enregistrées ; aucune modification n&apos;a été effectuée.</value>
+  </data>
+  <data name="StartupChangeStatus_Failed" xml:space="preserve">
+    <value>L&apos;entrée n&apos;a pas pu être modifiée. Les détails ont été consignés dans le journal.</value>
+  </data>
 </root>

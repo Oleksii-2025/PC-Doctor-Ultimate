@@ -42,5 +42,23 @@ internal static class Migrations
 
             CREATE INDEX ix_diagnostic_runs_completed ON diagnostic_runs (completed_utc);
             """),
+
+        new(3, "Startup changes journal", """
+            -- Каждое изменение автозагрузки: прежнее и новое значение отметки StartupApproved.
+            -- Сами записи автозагрузки не изменяются; этих данных достаточно для восстановления.
+            CREATE TABLE startup_changes (
+                id                 INTEGER PRIMARY KEY AUTOINCREMENT,
+                timestamp_utc      TEXT NOT NULL,
+                entry_id           TEXT NOT NULL,
+                source             TEXT NOT NULL,
+                name               TEXT NOT NULL,
+                command            TEXT NOT NULL,
+                action             TEXT NOT NULL,
+                previous_approval  BLOB NULL,
+                new_approval       BLOB NOT NULL
+            );
+
+            CREATE INDEX ix_startup_changes_entry ON startup_changes (entry_id, id);
+            """),
     ];
 }

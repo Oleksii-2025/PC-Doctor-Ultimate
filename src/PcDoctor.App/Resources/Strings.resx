@@ -722,4 +722,214 @@
   <data name="Dashboard_Cleanup_Open" xml:space="preserve">
     <value>Открыть очистку</value>
   </data>
+  <data name="Startup_Title" xml:space="preserve">
+    <value>Автозагрузка</value>
+  </data>
+  <data name="Startup_Subtitle" xml:space="preserve">
+    <value>Программы, которые запускаются при входе в Windows. Отключение обратимо: запись не удаляется — Windows просто перестаёт её запускать.</value>
+  </data>
+  <data name="Startup_Refresh" xml:space="preserve">
+    <value>Обновить</value>
+  </data>
+  <data name="Startup_Search" xml:space="preserve">
+    <value>Поиск по названию, издателю или пути</value>
+  </data>
+  <data name="Startup_Filter_All" xml:space="preserve">
+    <value>Все</value>
+  </data>
+  <data name="Startup_Filter_Enabled" xml:space="preserve">
+    <value>Включённые</value>
+  </data>
+  <data name="Startup_Filter_Disabled" xml:space="preserve">
+    <value>Отключённые</value>
+  </data>
+  <data name="Startup_Sort_Name" xml:space="preserve">
+    <value>По названию</value>
+  </data>
+  <data name="Startup_Sort_Source" xml:space="preserve">
+    <value>По источнику</value>
+  </data>
+  <data name="Startup_Group_Enabled" xml:space="preserve">
+    <value>Включены</value>
+  </data>
+  <data name="Startup_Group_Disabled" xml:space="preserve">
+    <value>Отключены</value>
+  </data>
+  <data name="Startup_Group_ViewOnly" xml:space="preserve">
+    <value>Только просмотр</value>
+  </data>
+  <data name="Startup_Summary" xml:space="preserve">
+    <value>Включено: {0} · Отключено: {1} · Только просмотр: {2}</value>
+  </data>
+  <data name="Startup_Scanning" xml:space="preserve">
+    <value>Чтение автозагрузки…</value>
+  </data>
+  <data name="Startup_Empty" xml:space="preserve">
+    <value>Записи автозагрузки не найдены.</value>
+  </data>
+  <data name="Startup_NoMatches" xml:space="preserve">
+    <value>Ничего не найдено. Измените запрос или фильтр.</value>
+  </data>
+  <data name="Startup_Unavailable" xml:space="preserve">
+    <value>Не удалось прочитать: {0}. Остальные источники показаны.</value>
+  </data>
+  <data name="Startup_Error" xml:space="preserve">
+    <value>Не удалось прочитать автозагрузку. Подробности записаны в журнал.</value>
+  </data>
+  <data name="Startup_Publisher" xml:space="preserve">
+    <value>Издатель</value>
+  </data>
+  <data name="Startup_Publisher_Signed" xml:space="preserve">
+    <value>{0} · подпись проверена</value>
+  </data>
+  <data name="Startup_Publisher_Unknown" xml:space="preserve">
+    <value>Неизвестный издатель</value>
+  </data>
+  <data name="Startup_Publisher_FileClaims" xml:space="preserve">
+    <value>Неизвестный издатель (в файле указано: {0})</value>
+  </data>
+  <data name="Startup_Description" xml:space="preserve">
+    <value>Описание из файла: {0}</value>
+  </data>
+  <data name="Startup_Path" xml:space="preserve">
+    <value>Путь</value>
+  </data>
+  <data name="Startup_Source" xml:space="preserve">
+    <value>Источник</value>
+  </data>
+  <data name="Startup_Status" xml:space="preserve">
+    <value>Состояние</value>
+  </data>
+  <data name="Startup_Disable" xml:space="preserve">
+    <value>Отключить</value>
+  </data>
+  <data name="Startup_Enable" xml:space="preserve">
+    <value>Включить</value>
+  </data>
+  <data name="Startup_State_Enabled" xml:space="preserve">
+    <value>Включено</value>
+  </data>
+  <data name="Startup_State_Disabled" xml:space="preserve">
+    <value>Отключено</value>
+  </data>
+  <data name="Startup_State_Unknown" xml:space="preserve">
+    <value>Состояние неизвестно</value>
+  </data>
+  <data name="Startup_DisabledSince" xml:space="preserve">
+    <value>Отключено {0}</value>
+  </data>
+  <data name="Startup_ViewOnly" xml:space="preserve">
+    <value>Только просмотр</value>
+  </data>
+  <data name="Startup_RunOnce_Note" xml:space="preserve">
+    <value>Выполняется один раз при следующем входе, после чего Windows удаляет запись сама. Изменение не поддерживается.</value>
+  </data>
+  <data name="StartupSource_RunUser" xml:space="preserve">
+    <value>Реестр: Run (текущий пользователь)</value>
+  </data>
+  <data name="StartupSource_RunMachine" xml:space="preserve">
+    <value>Реестр: Run (все пользователи)</value>
+  </data>
+  <data name="StartupSource_RunMachine32" xml:space="preserve">
+    <value>Реестр: Run, 32-разрядные программы (все пользователи)</value>
+  </data>
+  <data name="StartupSource_StartupFolderUser" xml:space="preserve">
+    <value>Папка «Автозагрузка» (текущий пользователь)</value>
+  </data>
+  <data name="StartupSource_StartupFolderCommon" xml:space="preserve">
+    <value>Папка «Автозагрузка» (все пользователи)</value>
+  </data>
+  <data name="StartupSource_RunOnceUser" xml:space="preserve">
+    <value>Реестр: RunOnce (текущий пользователь)</value>
+  </data>
+  <data name="StartupSource_RunOnceMachine" xml:space="preserve">
+    <value>Реестр: RunOnce (все пользователи)</value>
+  </data>
+  <data name="StartupProtection_None" xml:space="preserve">
+    <value>Без ограничений</value>
+  </data>
+  <data name="StartupProtection_SystemComponent" xml:space="preserve">
+    <value>Компонент Windows — отключение недоступно</value>
+  </data>
+  <data name="StartupProtection_SecurityProduct" xml:space="preserve">
+    <value>Средство безопасности — отключение недоступно</value>
+  </data>
+  <data name="StartupWarning_UnknownPublisher" xml:space="preserve">
+    <value>У файла нет действительной цифровой подписи — издатель неизвестен.</value>
+  </data>
+  <data name="StartupWarning_InvalidSignature" xml:space="preserve">
+    <value>Цифровая подпись файла недействительна — файл мог быть изменён.</value>
+  </data>
+  <data name="StartupWarning_FileNotFound" xml:space="preserve">
+    <value>Файл, на который указывает запись, не найден.</value>
+  </data>
+  <data name="StartupWarning_SuspiciousLocation" xml:space="preserve">
+    <value>Файл находится в необычном месте: временная папка, «Загрузки», Корзина или корень профиля.</value>
+  </data>
+  <data name="StartupWarning_ScriptHost" xml:space="preserve">
+    <value>Запуск через системного посредника (командная строка, PowerShell, сценарии). Убедитесь, что вы знаете эту запись.</value>
+  </data>
+  <data name="StartupWarning_CorruptedEntry" xml:space="preserve">
+    <value>Запись повреждена — изменение недоступно.</value>
+  </data>
+  <data name="StartupWarning_UnknownState" xml:space="preserve">
+    <value>Не удалось определить состояние записи — изменение недоступно.</value>
+  </data>
+  <data name="Startup_Confirm_DisableTitle" xml:space="preserve">
+    <value>Отключить «{0}»?</value>
+  </data>
+  <data name="Startup_Confirm_EnableTitle" xml:space="preserve">
+    <value>Включить «{0}»?</value>
+  </data>
+  <data name="Startup_Confirm_DisableText" xml:space="preserve">
+    <value>Программа перестанет запускаться при входе в Windows. Запись автозагрузки не удаляется — включить её обратно можно в любой момент здесь же или в Диспетчере задач.</value>
+  </data>
+  <data name="Startup_Confirm_EnableText" xml:space="preserve">
+    <value>Программа снова будет запускаться при входе в Windows.</value>
+  </data>
+  <data name="Startup_Confirm_MachineNote" xml:space="preserve">
+    <value>Это запись для всех пользователей компьютера. Для её изменения могут понадобиться права администратора — PC Doctor не запрашивает их автоматически.</value>
+  </data>
+  <data name="Startup_Confirm_Location" xml:space="preserve">
+    <value>Расположение</value>
+  </data>
+  <data name="Startup_Confirm_Command" xml:space="preserve">
+    <value>Команда</value>
+  </data>
+  <data name="StartupResult_Disabled" xml:space="preserve">
+    <value>«{0}» отключена. Изменение вступит в силу при следующем входе в Windows.</value>
+  </data>
+  <data name="StartupResult_Enabled" xml:space="preserve">
+    <value>«{0}» включена. Программа запустится при следующем входе в Windows.</value>
+  </data>
+  <data name="StartupChangeStatus_Success" xml:space="preserve">
+    <value>Готово.</value>
+  </data>
+  <data name="StartupChangeStatus_EntryMissing" xml:space="preserve">
+    <value>Запись больше не существует. Список обновлён, ничего не изменено.</value>
+  </data>
+  <data name="StartupChangeStatus_EntryChanged" xml:space="preserve">
+    <value>Запись изменилась после обновления списка. Список обновлён, ничего не изменено — проверьте запись и повторите.</value>
+  </data>
+  <data name="StartupChangeStatus_Protected" xml:space="preserve">
+    <value>Системные компоненты и средства безопасности отключать нельзя. Ничего не изменено.</value>
+  </data>
+  <data name="StartupChangeStatus_NotSupported" xml:space="preserve">
+    <value>Эту запись нельзя изменить: она только для просмотра или повреждена.</value>
+  </data>
+  <data name="StartupChangeStatus_AlreadyInState" xml:space="preserve">
+    <value>Запись уже находится в нужном состоянии.</value>
+  </data>
+  <data name="StartupChangeStatus_RequiresElevation" xml:space="preserve">
+    <value>Для изменения записей всех пользователей нужны права администратора. PC Doctor не запрашивает их автоматически — ничего не изменено. Чтобы изменить эту запись, запустите приложение от имени администратора.</value>
+  </data>
+  <data name="StartupChangeStatus_AccessDenied" xml:space="preserve">
+    <value>Нет доступа к записи. Ничего не изменено.</value>
+  </data>
+  <data name="StartupChangeStatus_BackupFailed" xml:space="preserve">
+    <value>Не удалось сохранить данные для восстановления, поэтому изменение не выполнялось.</value>
+  </data>
+  <data name="StartupChangeStatus_Failed" xml:space="preserve">
+    <value>Не удалось изменить запись. Подробности записаны в журнал.</value>
+  </data>
 </root>

@@ -75,6 +75,38 @@ public static partial class KnownFolders
         return new PathSafetyPolicy(containers, strict.Where(p => !string.IsNullOrWhiteSpace(p)));
     }
 
+    /// <summary>
+    /// Папки для правил автозагрузки: системные папки Windows, подозрительные места запуска
+    /// (временные папки, «Загрузки», Корзина, общая папка пользователей) и корни профиля.
+    /// </summary>
+    public static PcDoctor.Core.Startup.StartupFolders CreateStartupFolders()
+    {
+        var systemRoot = Path.GetPathRoot(WindowsDirectory) ?? @"C:\";
+        var suspicious = new List<string>
+        {
+            UserTemp,
+            Path.Combine(WindowsDirectory, "Temp"),
+            Path.Combine(systemRoot, "$Recycle.Bin"),
+            Path.Combine(Path.GetDirectoryName(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)) ?? systemRoot, "Public"),
+        };
+
+        if (GetDownloadsFolder() is { } downloads)
+        {
+            suspicious.Add(downloads);
+        }
+
+        return new PcDoctor.Core.Startup.StartupFolders(
+            WindowsDirectory,
+            Environment.SystemDirectory,
+            suspicious,
+            [
+                Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
+                RoamingAppData,
+                LocalAppData,
+                Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
+            ]);
+    }
+
     private static string? GetDownloadsFolder()
     {
         var id = DownloadsFolderId;

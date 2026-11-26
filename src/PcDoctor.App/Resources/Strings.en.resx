@@ -722,4 +722,214 @@
   <data name="Dashboard_Cleanup_Open" xml:space="preserve">
     <value>Open cleanup</value>
   </data>
+  <data name="Startup_Title" xml:space="preserve">
+    <value>Startup apps</value>
+  </data>
+  <data name="Startup_Subtitle" xml:space="preserve">
+    <value>Programs that start when you sign in to Windows. Disabling is reversible: the entry is not deleted — Windows simply stops starting it.</value>
+  </data>
+  <data name="Startup_Refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="Startup_Search" xml:space="preserve">
+    <value>Search by name, publisher or path</value>
+  </data>
+  <data name="Startup_Filter_All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Startup_Filter_Enabled" xml:space="preserve">
+    <value>Enabled</value>
+  </data>
+  <data name="Startup_Filter_Disabled" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="Startup_Sort_Name" xml:space="preserve">
+    <value>By name</value>
+  </data>
+  <data name="Startup_Sort_Source" xml:space="preserve">
+    <value>By source</value>
+  </data>
+  <data name="Startup_Group_Enabled" xml:space="preserve">
+    <value>Enabled</value>
+  </data>
+  <data name="Startup_Group_Disabled" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="Startup_Group_ViewOnly" xml:space="preserve">
+    <value>View only</value>
+  </data>
+  <data name="Startup_Summary" xml:space="preserve">
+    <value>Enabled: {0} · Disabled: {1} · View only: {2}</value>
+  </data>
+  <data name="Startup_Scanning" xml:space="preserve">
+    <value>Reading startup entries…</value>
+  </data>
+  <data name="Startup_Empty" xml:space="preserve">
+    <value>No startup entries found.</value>
+  </data>
+  <data name="Startup_NoMatches" xml:space="preserve">
+    <value>Nothing found. Change the search or filter.</value>
+  </data>
+  <data name="Startup_Unavailable" xml:space="preserve">
+    <value>Could not read: {0}. Other sources are shown.</value>
+  </data>
+  <data name="Startup_Error" xml:space="preserve">
+    <value>Could not read startup entries. Details were written to the log.</value>
+  </data>
+  <data name="Startup_Publisher" xml:space="preserve">
+    <value>Publisher</value>
+  </data>
+  <data name="Startup_Publisher_Signed" xml:space="preserve">
+    <value>{0} · signature verified</value>
+  </data>
+  <data name="Startup_Publisher_Unknown" xml:space="preserve">
+    <value>Unknown publisher</value>
+  </data>
+  <data name="Startup_Publisher_FileClaims" xml:space="preserve">
+    <value>Unknown publisher (the file claims: {0})</value>
+  </data>
+  <data name="Startup_Description" xml:space="preserve">
+    <value>Description from the file: {0}</value>
+  </data>
+  <data name="Startup_Path" xml:space="preserve">
+    <value>Path</value>
+  </data>
+  <data name="Startup_Source" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="Startup_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Startup_Disable" xml:space="preserve">
+    <value>Disable</value>
+  </data>
+  <data name="Startup_Enable" xml:space="preserve">
+    <value>Enable</value>
+  </data>
+  <data name="Startup_State_Enabled" xml:space="preserve">
+    <value>Enabled</value>
+  </data>
+  <data name="Startup_State_Disabled" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="Startup_State_Unknown" xml:space="preserve">
+    <value>Unknown state</value>
+  </data>
+  <data name="Startup_DisabledSince" xml:space="preserve">
+    <value>Disabled on {0}</value>
+  </data>
+  <data name="Startup_ViewOnly" xml:space="preserve">
+    <value>View only</value>
+  </data>
+  <data name="Startup_RunOnce_Note" xml:space="preserve">
+    <value>Runs once at the next sign-in, after which Windows removes the entry itself. Changing it is not supported.</value>
+  </data>
+  <data name="StartupSource_RunUser" xml:space="preserve">
+    <value>Registry: Run (current user)</value>
+  </data>
+  <data name="StartupSource_RunMachine" xml:space="preserve">
+    <value>Registry: Run (all users)</value>
+  </data>
+  <data name="StartupSource_RunMachine32" xml:space="preserve">
+    <value>Registry: Run, 32-bit apps (all users)</value>
+  </data>
+  <data name="StartupSource_StartupFolderUser" xml:space="preserve">
+    <value>Startup folder (current user)</value>
+  </data>
+  <data name="StartupSource_StartupFolderCommon" xml:space="preserve">
+    <value>Startup folder (all users)</value>
+  </data>
+  <data name="StartupSource_RunOnceUser" xml:space="preserve">
+    <value>Registry: RunOnce (current user)</value>
+  </data>
+  <data name="StartupSource_RunOnceMachine" xml:space="preserve">
+    <value>Registry: RunOnce (all users)</value>
+  </data>
+  <data name="StartupProtection_None" xml:space="preserve">
+    <value>No restrictions</value>
+  </data>
+  <data name="StartupProtection_SystemComponent" xml:space="preserve">
+    <value>Windows component — cannot be disabled</value>
+  </data>
+  <data name="StartupProtection_SecurityProduct" xml:space="preserve">
+    <value>Security software — cannot be disabled</value>
+  </data>
+  <data name="StartupWarning_UnknownPublisher" xml:space="preserve">
+    <value>The file has no valid digital signature — the publisher is unknown.</value>
+  </data>
+  <data name="StartupWarning_InvalidSignature" xml:space="preserve">
+    <value>The file&apos;s digital signature is invalid — the file may have been modified.</value>
+  </data>
+  <data name="StartupWarning_FileNotFound" xml:space="preserve">
+    <value>The file this entry points to was not found.</value>
+  </data>
+  <data name="StartupWarning_SuspiciousLocation" xml:space="preserve">
+    <value>The file is in an unusual location: a temporary folder, Downloads, the Recycle Bin or the profile root.</value>
+  </data>
+  <data name="StartupWarning_ScriptHost" xml:space="preserve">
+    <value>Started through a system host (command prompt, PowerShell, scripts). Make sure you recognize this entry.</value>
+  </data>
+  <data name="StartupWarning_CorruptedEntry" xml:space="preserve">
+    <value>The entry is corrupted — changes are not available.</value>
+  </data>
+  <data name="StartupWarning_UnknownState" xml:space="preserve">
+    <value>The entry state could not be determined — changes are not available.</value>
+  </data>
+  <data name="Startup_Confirm_DisableTitle" xml:space="preserve">
+    <value>Disable “{0}”?</value>
+  </data>
+  <data name="Startup_Confirm_EnableTitle" xml:space="preserve">
+    <value>Enable “{0}”?</value>
+  </data>
+  <data name="Startup_Confirm_DisableText" xml:space="preserve">
+    <value>The program will stop starting when you sign in to Windows. The startup entry is not deleted — you can enable it again at any time here or in Task Manager.</value>
+  </data>
+  <data name="Startup_Confirm_EnableText" xml:space="preserve">
+    <value>The program will start again when you sign in to Windows.</value>
+  </data>
+  <data name="Startup_Confirm_MachineNote" xml:space="preserve">
+    <value>This entry applies to all users of this PC. Changing it may require administrator rights — PC Doctor does not request them automatically.</value>
+  </data>
+  <data name="Startup_Confirm_Location" xml:space="preserve">
+    <value>Location</value>
+  </data>
+  <data name="Startup_Confirm_Command" xml:space="preserve">
+    <value>Command</value>
+  </data>
+  <data name="StartupResult_Disabled" xml:space="preserve">
+    <value>“{0}” is disabled. The change takes effect the next time you sign in to Windows.</value>
+  </data>
+  <data name="StartupResult_Enabled" xml:space="preserve">
+    <value>“{0}” is enabled. The program will start the next time you sign in to Windows.</value>
+  </data>
+  <data name="StartupChangeStatus_Success" xml:space="preserve">
+    <value>Done.</value>
+  </data>
+  <data name="StartupChangeStatus_EntryMissing" xml:space="preserve">
+    <value>The entry no longer exists. The list was refreshed; nothing was changed.</value>
+  </data>
+  <data name="StartupChangeStatus_EntryChanged" xml:space="preserve">
+    <value>The entry changed since the list was refreshed. The list was refreshed and nothing was changed — review the entry and try again.</value>
+  </data>
+  <data name="StartupChangeStatus_Protected" xml:space="preserve">
+    <value>Windows components and security software cannot be disabled. Nothing was changed.</value>
+  </data>
+  <data name="StartupChangeStatus_NotSupported" xml:space="preserve">
+    <value>This entry cannot be changed: it is view-only or corrupted.</value>
+  </data>
+  <data name="StartupChangeStatus_AlreadyInState" xml:space="preserve">
+    <value>The entry is already in that state.</value>
+  </data>
+  <data name="StartupChangeStatus_RequiresElevation" xml:space="preserve">
+    <value>Changing entries for all users requires administrator rights. PC Doctor does not request them automatically — nothing was changed. To change this entry, run the app as administrator.</value>
+  </data>
+  <data name="StartupChangeStatus_AccessDenied" xml:space="preserve">
+    <value>Access to the entry was denied. Nothing was changed.</value>
+  </data>
+  <data name="StartupChangeStatus_BackupFailed" xml:space="preserve">
+    <value>Restore data could not be saved, so no change was made.</value>
+  </data>
+  <data name="StartupChangeStatus_Failed" xml:space="preserve">
+    <value>The entry could not be changed. Details were written to the log.</value>
+  </data>
 </root>

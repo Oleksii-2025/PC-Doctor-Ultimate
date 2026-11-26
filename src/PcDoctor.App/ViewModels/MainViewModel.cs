@@ -31,7 +31,7 @@ public sealed partial class MainViewModel : ObservableObject, INavigator
             Page<DiagnosticsViewModel>("Nav_Diagnostics", ""),
             Placeholder("Nav_Monitoring", ""),
             Page<CleanupViewModel>("Nav_Cleanup", ""),
-            Placeholder("Nav_Startup", ""),
+            Page<StartupViewModel>("Nav_Startup", ""),
             Placeholder("Nav_Reports", ""),
             Placeholder("Nav_History", ""),
         ];

@@ -1,6 +1,8 @@
 using Microsoft.Extensions.DependencyInjection;
 using PcDoctor.Core.Abstractions;
 using PcDoctor.Core.Cleanup;
+using PcDoctor.Core.Startup;
+using PcDoctor.Infrastructure.Startup;
 using PcDoctor.Infrastructure.Cleanup;
 using PcDoctor.Core.Diagnostics;
 using PcDoctor.Infrastructure.Diagnostics;
@@ -41,6 +43,13 @@ public static class DependencyInjection
         services.AddSingleton<IFileRemover, PermanentFileRemover>();
         services.AddSingleton<IRecycleBin, WindowsRecycleBin>();
         services.AddSingleton<IAuditLog, SqliteAuditLog>();
+
+        // Автозагрузка: реестр (64-разрядное представление), папки «Автозагрузка», подписи файлов, журнал изменений.
+        services.AddSingleton(_ => KnownFolders.CreateStartupFolders());
+        services.AddSingleton<IStartupRegistry, WindowsStartupRegistry>();
+        services.AddSingleton<IStartupFolderReader, WindowsStartupFolderReader>();
+        services.AddSingleton<IExecutableInspector, AuthenticodeInspector>();
+        services.AddSingleton<IStartupChangeLog, SqliteStartupChangeLog>();
         return services;
     }
 }

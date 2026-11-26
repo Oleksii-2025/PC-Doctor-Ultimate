@@ -1,0 +1,241 @@
+<UserControl x:Class="PcDoctor.App.Views.StartupView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:l="clr-namespace:PcDoctor.App.Localization"
+             xmlns:vm="clr-namespace:PcDoctor.App.ViewModels"
+             xmlns:views="clr-namespace:PcDoctor.App.Views"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:StartupViewModel}"
+             d:DesignWidth="1000" d:DesignHeight="760"
+             x:Name="Root">
+
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+
+        <!-- Метка состояния записи -->
+        <Style x:Key="StateBadgeStyle" TargetType="Border">
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="Padding" Value="8,2" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsEnabled}" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource SystemFillColorSuccessBackgroundBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="36,28,36,36" MaxWidth="1280">
+
+                <!-- Заголовок -->
+                <Grid Margin="0,0,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,24,0">
+                        <TextBlock Style="{StaticResource PageTitleStyle}" Text="{l:Loc Startup_Title}" />
+                        <TextBlock Style="{StaticResource PageSubtitleStyle}" TextWrapping="Wrap" Text="{l:Loc Startup_Subtitle}" />
+                    </StackPanel>
+                    <Button Grid.Column="1" VerticalAlignment="Center" Padding="16,7"
+                            Tag="&#xE72C;"
+                            Content="{l:Loc Startup_Refresh}"
+                            ContentTemplate="{StaticResource IconButtonContentTemplate}"
+                            Command="{Binding RefreshCommand}" />
+                </Grid>
+
+                <!-- Результат последнего действия -->
+                <Border Margin="0,0,0,16" Padding="16,12" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                        Visibility="{Binding HasMessage, Converter={StaticResource BoolToVisibility}}">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Background" Value="{DynamicResource SystemFillColorCautionBackgroundBrush}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding MessageIsSuccess}" Value="True">
+                                    <Setter Property="Background" Value="{DynamicResource SystemFillColorSuccessBackgroundBrush}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <TextBlock Style="{StaticResource BodyStyle}" Text="{Binding MessageText}" />
+                </Border>
+
+                <!-- Поиск, фильтр, сортировка -->
+                <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid>
+                        <TextBox x:Name="SearchBox" Padding="34,6,8,6" VerticalContentAlignment="Center"
+                                 Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.Name="{l:Loc Startup_Search}" />
+                        <TextBlock Style="{StaticResource IconStyle}" FontSize="14" Margin="12,0,0,0" IsHitTestVisible="False"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="&#xE721;" />
+                        <TextBlock Margin="35,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"
+                                   Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{l:Loc Startup_Search}">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Text, ElementName=SearchBox}" Value="">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+                    <ComboBox Grid.Column="1" Margin="12,0,0,0" MinWidth="160"
+                              ItemsSource="{Binding Filters}" SelectedItem="{Binding SelectedFilter}"
+                              DisplayMemberPath="Title" AutomationProperties.Name="{l:Loc Startup_Status}" />
+                    <ComboBox Grid.Column="2" Margin="12,0,0,0" MinWidth="170"
+                              ItemsSource="{Binding Sorts}" SelectedItem="{Binding SelectedSort}"
+                              DisplayMemberPath="Title" AutomationProperties.Name="{l:Loc Startup_Sort_Name}" />
+                </Grid>
+
+                <TextBlock Style="{StaticResource CaptionStyle}" FontSize="13" Margin="2,0,0,4" Text="{Binding SummaryText}" />
+                <TextBlock Style="{StaticResource CaptionStyle}" FontSize="13" Margin="2,0,0,4"
+                           Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                           Text="{Binding UnavailableText}"
+                           Visibility="{Binding HasUnavailable, Converter={StaticResource BoolToVisibility}}" />
+                <ProgressBar Margin="0,8,0,0" Height="3" IsIndeterminate="True"
+                             Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}" />
+                <TextBlock Style="{StaticResource BodyStyle}" Margin="2,16,0,0"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                           Text="{Binding EmptyText}"
+                           Visibility="{Binding HasEmptyText, Converter={StaticResource BoolToVisibility}}" />
+
+                <!-- Записи, сгруппированные по состоянию -->
+                <ItemsControl ItemsSource="{Binding View}" Margin="0,8,0,0">
+                    <ItemsControl.GroupStyle>
+                        <GroupStyle>
+                            <GroupStyle.HeaderTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" Margin="2,16,0,8">
+                                        <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{Binding Name}" />
+                                        <TextBlock Style="{StaticResource CaptionStyle}" FontSize="14" Margin="8,0,0,0" VerticalAlignment="Bottom"
+                                                   Text="{Binding ItemCount}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GroupStyle.HeaderTemplate>
+                        </GroupStyle>
+                    </ItemsControl.GroupStyle>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type vm:StartupEntryViewModel}">
+                            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,8" Padding="18,14">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Style="{StaticResource IconBadgeStyle}" VerticalAlignment="Top">
+                                        <TextBlock Style="{StaticResource IconStyle}" HorizontalAlignment="Center"
+                                                   Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" Text="&#xE7E8;" />
+                                    </Border>
+
+                                    <StackPanel Grid.Column="1" Margin="14,0,16,0">
+                                        <WrapPanel>
+                                            <TextBlock Style="{StaticResource BodyStrongStyle}" Margin="0,0,10,0" VerticalAlignment="Center"
+                                                       TextTrimming="CharacterEllipsis" MaxWidth="560" Text="{Binding Title}" ToolTip="{Binding Title}" />
+                                            <Border Style="{StaticResource StateBadgeStyle}">
+                                                <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding StateText}" />
+                                            </Border>
+                                        </WrapPanel>
+
+                                        <!-- Издатель: подпись проверена или неизвестный издатель -->
+                                        <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                            <TextBlock FontSize="13" Margin="0,1,6,0" VerticalAlignment="Center">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock" BasedOn="{StaticResource IconStyle}">
+                                                        <Setter Property="Text" Value="&#xE7BA;" />
+                                                        <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsSigned}" Value="True">
+                                                                <Setter Property="Text" Value="&#xEA18;" />
+                                                                <Setter Property="Foreground" Value="{DynamicResource SystemFillColorSuccessBrush}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                            <TextBlock Style="{StaticResource CaptionStyle}" FontSize="13" Text="{Binding PublisherText}" />
+                                        </StackPanel>
+
+                                        <TextBlock Style="{StaticResource CaptionStyle}" FontSize="13" Margin="0,4,0,0" Text="{Binding Description}"
+                                                   Visibility="{Binding HasDescription, Converter={StaticResource BoolToVisibility}}" />
+
+                                        <Grid Margin="0,6,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+                                            <TextBlock Style="{StaticResource CaptionStyle}" Margin="0,0,12,0" Text="{l:Loc Startup_Path}" />
+                                            <TextBlock Grid.Column="1" Style="{StaticResource CaptionStyle}" TextWrapping="NoWrap"
+                                                       TextTrimming="CharacterEllipsis" Text="{Binding PathText}" ToolTip="{Binding PathText}" />
+                                            <TextBlock Grid.Row="1" Style="{StaticResource CaptionStyle}" Margin="0,2,12,0" Text="{l:Loc Startup_Source}" />
+                                            <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource CaptionStyle}" Margin="0,2,0,0"
+                                                       Text="{Binding SourceText}" ToolTip="{Binding Location}" />
+                                        </Grid>
+
+                                        <!-- Предупреждения -->
+                                        <ItemsControl ItemsSource="{Binding Warnings}" Margin="0,6,0,0"
+                                                      Visibility="{Binding HasWarnings, Converter={StaticResource BoolToVisibility}}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Margin="0,2">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="Auto" />
+                                                            <ColumnDefinition Width="*" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Style="{StaticResource IconStyle}" FontSize="12" Margin="0,2,6,0" VerticalAlignment="Top"
+                                                                   Foreground="{DynamicResource SystemFillColorCautionBrush}" Text="&#xE7BA;" />
+                                                        <TextBlock Grid.Column="1" Style="{StaticResource CaptionStyle}" FontSize="13"
+                                                                   Foreground="{DynamicResource SystemFillColorCautionBrush}" Text="{Binding}" />
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+
+                                        <!-- Защита системных компонентов и средств безопасности -->
+                                        <StackPanel Orientation="Horizontal" Margin="0,6,0,0"
+                                                    Visibility="{Binding IsProtected, Converter={StaticResource BoolToVisibility}}">
+                                            <TextBlock Style="{StaticResource IconStyle}" FontSize="13" Margin="0,1,6,0" Text="&#xE72E;" />
+                                            <TextBlock Style="{StaticResource CaptionStyle}" FontSize="13" Text="{Binding ProtectionText}" />
+                                        </StackPanel>
+
+                                        <TextBlock Style="{StaticResource CaptionStyle}" Margin="0,6,0,0" Text="{Binding Note}"
+                                                   Visibility="{Binding HasNote, Converter={StaticResource BoolToVisibility}}" />
+                                    </StackPanel>
+
+                                    <Button Grid.Column="2" VerticalAlignment="Top" MinWidth="110" Padding="14,6"
+                                            Content="{Binding ActionText}"
+                                            AutomationProperties.Name="{Binding ActionText}"
+                                            Command="{Binding DataContext.RequestChangeCommand, ElementName=Root}"
+                                            CommandParameter="{Binding}"
+                                            Visibility="{Binding CanAct, Converter={StaticResource BoolToVisibility}}" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Подтверждение изменения -->
+        <views:StartupConfirmationOverlay Visibility="{Binding IsConfirming, Converter={StaticResource BoolToVisibility}}" />
+    </Grid>
+</UserControl>

@@ -1,0 +1,95 @@
+<UserControl x:Class="PcDoctor.App.Views.StartupConfirmationOverlay"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:l="clr-namespace:PcDoctor.App.Localization"
+             xmlns:vm="clr-namespace:PcDoctor.App.ViewModels"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:StartupViewModel}"
+             d:DesignWidth="1000" d:DesignHeight="760">
+
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+    </UserControl.Resources>
+
+    <!-- Затемнение страницы и диалог в стиле Windows 11 -->
+    <Grid Background="{DynamicResource SmokeFillColorDefaultBrush}">
+        <Border MaxWidth="600" Margin="24" HorizontalAlignment="Center" VerticalAlignment="Center"
+                Background="{DynamicResource SolidBackgroundFillColorBaseBrush}"
+                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1" CornerRadius="8">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="32" ShadowDepth="8" Opacity="0.25" />
+            </Border.Effect>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <StackPanel Margin="24,22,24,20" DataContext="{Binding PendingEntry}">
+                    <TextBlock Style="{StaticResource SectionTitleStyle}" FontSize="20" TextWrapping="Wrap"
+                               Text="{Binding DataContext.ConfirmTitle, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+                    <TextBlock Style="{StaticResource BodyStyle}" Margin="0,12,0,0"
+                               Text="{Binding DataContext.ConfirmText, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+
+                    <!-- Что именно будет изменено -->
+                    <Grid Margin="0,16,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <TextBlock Style="{StaticResource CaptionStyle}" FontSize="13" Margin="0,0,14,6" Text="{l:Loc Startup_Publisher}" />
+                        <TextBlock Grid.Column="1" Style="{StaticResource BodyStyle}" FontSize="13" Margin="0,0,0,6" Text="{Binding PublisherText}" />
+                        <TextBlock Grid.Row="1" Style="{StaticResource CaptionStyle}" FontSize="13" Margin="0,0,14,6" Text="{l:Loc Startup_Source}" />
+                        <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource BodyStyle}" FontSize="13" Margin="0,0,0,6" Text="{Binding SourceText}" />
+                        <TextBlock Grid.Row="2" Style="{StaticResource CaptionStyle}" FontSize="13" Margin="0,0,14,6" Text="{l:Loc Startup_Confirm_Location}" />
+                        <TextBlock Grid.Row="2" Grid.Column="1" Style="{StaticResource BodyStyle}" FontSize="13" Margin="0,0,0,6" Text="{Binding Location}" />
+                        <TextBlock Grid.Row="3" Style="{StaticResource CaptionStyle}" FontSize="13" Margin="0,0,14,0" Text="{l:Loc Startup_Confirm_Command}" />
+                        <TextBlock Grid.Row="3" Grid.Column="1" Style="{StaticResource BodyStyle}" FontSize="13" Text="{Binding Entry.Command}" />
+                    </Grid>
+
+                    <!-- Предупреждения по записи -->
+                    <ItemsControl ItemsSource="{Binding Warnings}" Margin="0,12,0,0"
+                                  Visibility="{Binding HasWarnings, Converter={StaticResource BoolToVisibility}}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Style="{StaticResource CaptionStyle}" FontSize="13" Margin="0,2"
+                                           Foreground="{DynamicResource SystemFillColorCautionBrush}" Text="{Binding}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <Border Margin="0,14,0,0" Padding="12,10" CornerRadius="4"
+                            Background="{DynamicResource SystemFillColorCautionBackgroundBrush}"
+                            Visibility="{Binding DataContext.ConfirmIsMachineWide, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Style="{StaticResource BodyStyle}" FontSize="13" Text="{l:Loc Startup_Confirm_MachineNote}" />
+                    </Border>
+                </StackPanel>
+
+                <!-- Кнопки: «Отмена» — действие по умолчанию (Enter и Esc) -->
+                <Border Grid.Row="1" Padding="24,20" CornerRadius="0,0,8,8"
+                        Background="{DynamicResource LayerFillColorDefaultBrush}"
+                        BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="0,1,0,0">
+                    <UniformGrid Columns="2">
+                        <Button Margin="0,0,4,0" Padding="12,7" HorizontalAlignment="Stretch"
+                                Style="{DynamicResource AccentButtonStyle}"
+                                Content="{Binding PendingEntry.ActionText}"
+                                Command="{Binding ConfirmChangeCommand}" />
+                        <Button Margin="4,0,0,0" Padding="12,7" HorizontalAlignment="Stretch"
+                                IsDefault="True" IsCancel="True"
+                                Content="{l:Loc Common_Cancel}"
+                                Command="{Binding CancelChangeCommand}" />
+                    </UniformGrid>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
