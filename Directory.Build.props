@@ -15,8 +15,20 @@
     <SatelliteResourceLanguages>ru;en;fr</SatelliteResourceLanguages>
 
     <Product>PC Doctor Ultimate</Product>
-    <Company>PC Doctor Ultimate</Company>
-    <Version>0.1.0</Version>
+    <Authors>Oleksii Ovchynnykov</Authors>
+    <Company>Oleksii Ovchynnykov</Company>
+    <Copyright>Copyright © 2026 Oleksii Ovchynnykov</Copyright>
+    <Version>1.0.0</Version>
+    <!-- Версия без хеша коммита: «1.0.0», а не «1.0.0+a89d0a2…» -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <RepositoryUrl>https://github.com/Oleksii-2025/PC-Doctor-Ultimate</RepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+  </PropertyGroup>
+
+  <!-- Release-сборка программы — без отладочных файлов (.pdb) в дистрибутиве. Тесты сохраняют символы для понятных ошибок. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release' and !$(MSBuildProjectName.EndsWith('.Tests'))">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
   </PropertyGroup>
 
 </Project>

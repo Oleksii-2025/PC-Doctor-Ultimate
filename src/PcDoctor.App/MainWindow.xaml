@@ -8,6 +8,7 @@
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
         Title="{l:Loc App_Title}"
+        Icon="pack://application:,,,/Assets/PcDoctorUltimate.ico"
         Width="1280" Height="820"
         MinWidth="1000" MinHeight="640"
         WindowStartupLocation="CenterScreen"

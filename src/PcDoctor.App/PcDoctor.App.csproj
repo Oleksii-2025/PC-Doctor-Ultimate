@@ -8,6 +8,7 @@
     <AssemblyName>PcDoctorUltimate</AssemblyName>
     <RootNamespace>PcDoctor.App</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\PcDoctorUltimate.ico</ApplicationIcon>
     <!-- WPF0001: API Fluent-темы (ThemeMode) помечен как экспериментальный -->
     <NoWarn>$(NoWarn);WPF0001</NoWarn>
   </PropertyGroup>
@@ -15,6 +16,14 @@
   <ItemGroup>
     <ProjectReference Include="..\PcDoctor.Application\PcDoctor.Application.csproj" />
     <ProjectReference Include="..\PcDoctor.Infrastructure\PcDoctor.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Иконка окна и панели задач (та же, что у EXE) -->
+    <Resource Include="Assets\PcDoctorUltimate.ico" />
+    <!-- Лицензии: рядом с программой, открываются из раздела «О программе» -->
+    <None Include="..\..\LICENSE" Link="LICENSE.txt" Visible="false" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\THIRD-PARTY-NOTICES.txt" Link="THIRD-PARTY-NOTICES.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

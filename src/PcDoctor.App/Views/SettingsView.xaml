@@ -92,11 +92,26 @@
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="40" />
                         <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Style="{StaticResource IconStyle}" FontSize="18" Text="&#xE946;" />
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Style="{StaticResource IconStyle}" FontSize="18" Text="&#xE946;" VerticalAlignment="Top" Margin="0,2,0,0" />
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
                         <TextBlock Style="{StaticResource SettingTitle}" Text="{l:Loc App_Title}" />
-                        <TextBlock Style="{StaticResource SettingDescription}" Text="{Binding VersionText}" />
+                        <TextBlock Style="{StaticResource SettingDescription}" Text="{Binding VersionText}" TextWrapping="Wrap" />
+                        <TextBlock Style="{StaticResource SettingDescription}" Text="{Binding Copyright}" TextWrapping="Wrap" />
+                        <TextBlock Style="{StaticResource SettingDescription}" Text="{l:Loc Settings_License}" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button MinWidth="120" Margin="0,0,8,0"
+                                Tag="&#xE8A7;"
+                                Content="{l:Loc Settings_SourceCode}"
+                                ContentTemplate="{StaticResource IconButtonContentTemplate}"
+                                Command="{Binding OpenSourceCodeCommand}" />
+                        <Button MinWidth="120"
+                                Tag="&#xE8A5;"
+                                Content="{l:Loc Settings_ThirdParty}"
+                                ContentTemplate="{StaticResource IconButtonContentTemplate}"
+                                Command="{Binding OpenLicensesCommand}" />
                     </StackPanel>
                 </Grid>
             </Border>

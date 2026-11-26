@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using System.Reflection;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
@@ -46,16 +45,38 @@ public sealed partial class SettingsViewModel : ObservableObject
 
         Themes = [.. Enum.GetValues<AppTheme>().Select(t => new ThemeOption(t, localizer))];
         DataDirectory = paths.RootDirectory;
-        Version = typeof(SettingsViewModel).Assembly
-            .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0]
-            ?? "0.0.0";
+        Version = AppInfo.Version;
+        Copyright = AppInfo.Copyright;
 
         // Начальные значения задаются напрямую в поля свойств, без повторного сохранения.
         SelectedLanguage = Localizer.SupportedLanguages.First(l => l.Code == localizer.Culture.Name);
         SelectedTheme = Themes.First(t => t.Theme == themeService.Current);
-        VersionText = localizer.Format("Settings_Version", Version);
-        localizer.CultureChanged += (_, _) => VersionText = localizer.Format("Settings_Version", Version);
+        VersionText = FormatVersion(localizer);
+        localizer.CultureChanged += (_, _) => VersionText = FormatVersion(localizer);
         _initialized = true;
+    }
+
+    private string FormatVersion(Localizer localizer) =>
+        $"{localizer.Format("Settings_Version", Version)} · {localizer.Format("Settings_Author", AppInfo.Author)}";
+
+    public string Copyright { get; }
+
+    /// <summary>Открывает страницу исходного кода в браузере — только по нажатию пользователя.</summary>
+    [RelayCommand]
+    private static void OpenSourceCode()
+    {
+        using var browser = Process.Start(new ProcessStartInfo(AppInfo.RepositoryUrl) { UseShellExecute = true });
+    }
+
+    /// <summary>Открывает файл с лицензиями сторонних компонентов, поставляемый рядом с программой.</summary>
+    [RelayCommand]
+    private static void OpenLicenses()
+    {
+        var notices = Path.Combine(AppContext.BaseDirectory, AppInfo.ThirdPartyNoticesFile);
+        if (File.Exists(notices))
+        {
+            using var viewer = Process.Start(new ProcessStartInfo(notices) { UseShellExecute = true });
+        }
     }
 
     private readonly bool _initialized;

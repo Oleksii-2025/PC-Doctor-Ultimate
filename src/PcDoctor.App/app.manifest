@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
-  <assemblyIdentity version="0.1.0.0" name="PcDoctorUltimate.app" />
+  <assemblyIdentity version="1.0.0.0" name="PcDoctorUltimate.app" />
 
-  <!-- Запуск БЕЗ прав администратора. Повышение прав запрашивается только для конкретных операций. -->
+  <!-- Запуск БЕЗ прав администратора. Программа никогда не запрашивает повышение прав:
+       операции, которым нужны права администратора, не выполняются, пользователь получает сообщение. -->
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v2">
     <security>
       <requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3">

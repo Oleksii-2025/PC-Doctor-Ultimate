@@ -197,6 +197,18 @@
   <data name="Settings_Version" xml:space="preserve">
     <value>Версия {0}</value>
   </data>
+  <data name="Settings_Author" xml:space="preserve">
+    <value>Автор: {0}</value>
+  </data>
+  <data name="Settings_License" xml:space="preserve">
+    <value>Распространяется по лицензии MIT</value>
+  </data>
+  <data name="Settings_SourceCode" xml:space="preserve">
+    <value>Исходный код</value>
+  </data>
+  <data name="Settings_ThirdParty" xml:space="preserve">
+    <value>Лицензии компонентов</value>
+  </data>
   <data name="Error_Title" xml:space="preserve">
     <value>PC Doctor Ultimate — ошибка</value>
   </data>
