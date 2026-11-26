@@ -491,4 +491,235 @@
   <data name="Events_Unavailable_Detail" xml:space="preserve">
     <value>Не удалось прочитать журнал «{0}». Остальные проверки выполнены.</value>
   </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="Cleanup_Title" xml:space="preserve">
+    <value>Очистка</value>
+  </data>
+  <data name="Cleanup_Subtitle" xml:space="preserve">
+    <value>Временные файлы и кэш только из безопасных папок. Сначала анализ и просмотр — без вашего подтверждения ничего не удаляется.</value>
+  </data>
+  <data name="Cleanup_Analyze" xml:space="preserve">
+    <value>Анализировать</value>
+  </data>
+  <data name="Cleanup_AnalyzeAgain" xml:space="preserve">
+    <value>Повторить анализ</value>
+  </data>
+  <data name="Cleanup_Analyzing" xml:space="preserve">
+    <value>Анализ: {0}…</value>
+  </data>
+  <data name="Cleanup_NotAnalyzed_Title" xml:space="preserve">
+    <value>Анализ ещё не выполнялся</value>
+  </data>
+  <data name="Cleanup_NotAnalyzed_Text" xml:space="preserve">
+    <value>Анализ только читает данные и ничего не удаляет. Файлы моложе 24 часов не учитываются — их могут использовать программы.</value>
+  </data>
+  <data name="Cleanup_RecycleBin_Title" xml:space="preserve">
+    <value>Корзина</value>
+  </data>
+  <data name="Cleanup_RecycleBin_Text" xml:space="preserve">
+    <value>{0} · объектов: {1}</value>
+  </data>
+  <data name="Cleanup_RecycleBin_Note" xml:space="preserve">
+    <value>PC Doctor не очищает Корзину. Место на диске освободится, когда вы очистите её сами.</value>
+  </data>
+  <data name="Cleanup_RecycleBin_Open" xml:space="preserve">
+    <value>Открыть Корзину</value>
+  </data>
+  <data name="Cleanup_RecycleBin_Unknown" xml:space="preserve">
+    <value>Не удалось получить сведения о Корзине</value>
+  </data>
+  <data name="Cleanup_Files" xml:space="preserve">
+    <value>Файлов: {0} · {1}</value>
+  </data>
+  <data name="Cleanup_ShowFiles" xml:space="preserve">
+    <value>Показать файлы</value>
+  </data>
+  <data name="Cleanup_FilesLimited" xml:space="preserve">
+    <value>Показаны {0} самых крупных из {1}.</value>
+  </data>
+  <data name="Cleanup_OpenFolder" xml:space="preserve">
+    <value>Открыть папку</value>
+  </data>
+  <data name="Cleanup_ScanNotes" xml:space="preserve">
+    <value>Не предлагаются к удалению: новых файлов (моложе 24 ч) — {0}, ссылок — {1}, недоступных — {2}.</value>
+  </data>
+  <data name="Cleanup_Status_NotFound" xml:space="preserve">
+    <value>Не найдено на этом компьютере</value>
+  </data>
+  <data name="Cleanup_Status_AppRunning" xml:space="preserve">
+    <value>Закройте {0}, чтобы очистить его кэш</value>
+  </data>
+  <data name="Cleanup_Status_AccessDenied" xml:space="preserve">
+    <value>Нет доступа без прав администратора — категория пропущена</value>
+  </data>
+  <data name="Cleanup_Status_Unsafe" xml:space="preserve">
+    <value>Папка не прошла проверку безопасности — категория пропущена</value>
+  </data>
+  <data name="Cleanup_Status_Empty" xml:space="preserve">
+    <value>Нечего удалять</value>
+  </data>
+  <data name="Cleanup_Selected" xml:space="preserve">
+    <value>Выбрано: категорий — {0}, файлов — {1}, объём — {2}</value>
+  </data>
+  <data name="Cleanup_PermanentOption" xml:space="preserve">
+    <value>Удалить безвозвратно, не перемещая в Корзину</value>
+  </data>
+  <data name="Cleanup_MoveToRecycleBin" xml:space="preserve">
+    <value>Переместить в Корзину</value>
+  </data>
+  <data name="Cleanup_DeletePermanently" xml:space="preserve">
+    <value>Удалить безвозвратно</value>
+  </data>
+  <data name="Cleanup_Confirm_Title" xml:space="preserve">
+    <value>Подтвердите очистку</value>
+  </data>
+  <data name="Cleanup_Confirm_RecycleText" xml:space="preserve">
+    <value>Файлы будут перемещены в Корзину. Их можно восстановить, пока Корзина не очищена. Место на диске освободится только после очистки Корзины.</value>
+  </data>
+  <data name="Cleanup_Confirm_PermanentText" xml:space="preserve">
+    <value>Файлы будут удалены безвозвратно. Восстановить их будет нельзя.</value>
+  </data>
+  <data name="Cleanup_Confirm_PermanentCheck" xml:space="preserve">
+    <value>Я понимаю, что удалённые файлы нельзя будет восстановить</value>
+  </data>
+  <data name="Cleanup_Confirm_Total" xml:space="preserve">
+    <value>Всего: файлов — {0}, объём — {1}</value>
+  </data>
+  <data name="Cleanup_Confirm_Safety" xml:space="preserve">
+    <value>Непосредственно перед удалением каждый файл проверяется ещё раз: изменённые, подменённые, занятые файлы и ссылки будут пропущены.</value>
+  </data>
+  <data name="Cleanup_Running" xml:space="preserve">
+    <value>Очистка: {0} из {1}</value>
+  </data>
+  <data name="Cleanup_Stop" xml:space="preserve">
+    <value>Остановить</value>
+  </data>
+  <data name="Cleanup_Result_Title" xml:space="preserve">
+    <value>Очистка завершена</value>
+  </data>
+  <data name="Cleanup_Result_CancelledTitle" xml:space="preserve">
+    <value>Очистка остановлена</value>
+  </data>
+  <data name="Cleanup_Result_Recycled" xml:space="preserve">
+    <value>Перемещено в Корзину: {0} файлов ({1}). Место освободится после очистки Корзины.</value>
+  </data>
+  <data name="Cleanup_Result_Deleted" xml:space="preserve">
+    <value>Удалено безвозвратно: {0} файлов ({1}).</value>
+  </data>
+  <data name="Cleanup_Result_Skipped" xml:space="preserve">
+    <value>Пропущено: {0}. Причины: {1}.</value>
+  </data>
+  <data name="Cleanup_Result_NoneSkipped" xml:space="preserve">
+    <value>Пропущенных файлов нет.</value>
+  </data>
+  <data name="Cleanup_Result_ShowSkipped" xml:space="preserve">
+    <value>Показать пропущенные файлы</value>
+  </data>
+  <data name="Cleanup_Result_Done" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="Cleanup_Expired" xml:space="preserve">
+    <value>План очистки устарел (прошло больше 15 минут) или изменился. Выполните анализ заново — ничего не удалено.</value>
+  </data>
+  <data name="Cleanup_Error" xml:space="preserve">
+    <value>Не удалось выполнить операцию. Подробности записаны в журнал.</value>
+  </data>
+  <data name="Skip_Changed" xml:space="preserve">
+    <value>изменился или заменён после анализа</value>
+  </data>
+  <data name="Skip_Missing" xml:space="preserve">
+    <value>уже удалён</value>
+  </data>
+  <data name="Skip_InUse" xml:space="preserve">
+    <value>используется программой</value>
+  </data>
+  <data name="Skip_Link" xml:space="preserve">
+    <value>ссылка или junction-точка</value>
+  </data>
+  <data name="Skip_Unsafe" xml:space="preserve">
+    <value>не прошёл проверку безопасности</value>
+  </data>
+  <data name="Skip_AccessDenied" xml:space="preserve">
+    <value>нет доступа</value>
+  </data>
+  <data name="Skip_MultipleLinks" xml:space="preserve">
+    <value>имеет жёсткие ссылки</value>
+  </data>
+  <data name="Skip_RecycleBinUnavailable" xml:space="preserve">
+    <value>Корзина на этом диске отключена</value>
+  </data>
+  <data name="Skip_TooLargeForRecycleBin" xml:space="preserve">
+    <value>слишком велик для Корзины</value>
+  </data>
+  <data name="Skip_Failed" xml:space="preserve">
+    <value>ошибка</value>
+  </data>
+  <data name="CleanupCategory_UserTemp" xml:space="preserve">
+    <value>Временные файлы пользователя</value>
+  </data>
+  <data name="CleanupCategory_UserTemp_Description" xml:space="preserve">
+    <value>Файлы, которые программы оставили в папке TEMP. Обычно они больше не нужны.</value>
+  </data>
+  <data name="CleanupCategory_WindowsTemp" xml:space="preserve">
+    <value>Временные файлы Windows</value>
+  </data>
+  <data name="CleanupCategory_WindowsTemp_Description" xml:space="preserve">
+    <value>Папка Windows\Temp. Без прав администратора доступна не всегда.</value>
+  </data>
+  <data name="CleanupCategory_ShaderCache" xml:space="preserve">
+    <value>Кэш шейдеров видеокарты</value>
+  </data>
+  <data name="CleanupCategory_ShaderCache_Description" xml:space="preserve">
+    <value>Кэш DirectX и драйверов видеокарты. Создаётся заново автоматически; первые запуски игр могут быть немного медленнее.</value>
+  </data>
+  <data name="CleanupCategory_ErrorReports" xml:space="preserve">
+    <value>Отчёты об ошибках Windows</value>
+  </data>
+  <data name="CleanupCategory_ErrorReports_Description" xml:space="preserve">
+    <value>Архив и очередь отчётов службы Windows Error Reporting.</value>
+  </data>
+  <data name="CleanupCategory_EdgeCache" xml:space="preserve">
+    <value>Кэш Microsoft Edge</value>
+  </data>
+  <data name="CleanupCategory_EdgeCache_Description" xml:space="preserve">
+    <value>Только кэш страниц всех профилей. Пароли, история, закладки и cookies не затрагиваются.</value>
+  </data>
+  <data name="CleanupCategory_ChromeCache" xml:space="preserve">
+    <value>Кэш Google Chrome</value>
+  </data>
+  <data name="CleanupCategory_ChromeCache_Description" xml:space="preserve">
+    <value>Только кэш страниц всех профилей. Пароли, история, закладки и cookies не затрагиваются.</value>
+  </data>
+  <data name="CleanupCategory_FirefoxCache" xml:space="preserve">
+    <value>Кэш Mozilla Firefox</value>
+  </data>
+  <data name="CleanupCategory_FirefoxCache_Description" xml:space="preserve">
+    <value>Только кэш страниц всех профилей. Пароли, история, закладки и cookies не затрагиваются.</value>
+  </data>
+  <data name="CleanupCategory_CrashDumps" xml:space="preserve">
+    <value>Аварийные дампы программ</value>
+  </data>
+  <data name="CleanupCategory_CrashDumps_Description" xml:space="preserve">
+    <value>Файлы, которые программы создают при сбое. Могут понадобиться разработчикам для анализа ошибки.</value>
+  </data>
+  <data name="Dashboard_Cleanup_Title" xml:space="preserve">
+    <value>Очистка</value>
+  </data>
+  <data name="Dashboard_Cleanup_Available" xml:space="preserve">
+    <value>Можно переместить в Корзину: {0}</value>
+  </data>
+  <data name="Dashboard_Cleanup_Note" xml:space="preserve">
+    <value>Временные файлы и кэш старше 24 часов. Перемещение в Корзину само по себе не освобождает место — оно освободится после очистки Корзины.</value>
+  </data>
+  <data name="Dashboard_Cleanup_Analyzing" xml:space="preserve">
+    <value>Анализ временных файлов…</value>
+  </data>
+  <data name="Dashboard_Cleanup_Nothing" xml:space="preserve">
+    <value>Временных файлов для очистки не найдено.</value>
+  </data>
+  <data name="Dashboard_Cleanup_Open" xml:space="preserve">
+    <value>Открыть очистку</value>
+  </data>
 </root>

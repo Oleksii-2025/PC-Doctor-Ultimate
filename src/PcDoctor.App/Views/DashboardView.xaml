@@ -124,6 +124,33 @@
                 </Grid>
             </Border>
 
+            <!-- Очистка: сколько можно переместить в Корзину (по результатам анализа, только чтение) -->
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16" Padding="20,16">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Border Style="{StaticResource IconBadgeStyle}" VerticalAlignment="Top">
+                        <TextBlock Style="{StaticResource IconStyle}" HorizontalAlignment="Center"
+                                   Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" Text="&#xEA99;" />
+                    </Border>
+                    <StackPanel Grid.Column="1" Margin="14,0,16,0" VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource BodyStrongStyle}" Text="{Binding CleanupText}"
+                                   Visibility="{Binding HasCleanupPlan, Converter={StaticResource BoolToVisibility}}" />
+                        <TextBlock Style="{StaticResource BodyStrongStyle}" Text="{l:Loc Dashboard_Cleanup_Analyzing}"
+                                   Visibility="{Binding IsCleanupAnalyzing, Converter={StaticResource BoolToVisibility}}" />
+                        <TextBlock Style="{StaticResource CaptionStyle}" FontSize="13" Margin="0,4,0,0" Text="{l:Loc Dashboard_Cleanup_Note}" />
+                    </StackPanel>
+                    <Button Grid.Column="2" VerticalAlignment="Center" Padding="12,5"
+                            Tag="&#xE8A7;"
+                            Content="{l:Loc Dashboard_Cleanup_Open}"
+                            ContentTemplate="{StaticResource IconButtonContentTemplate}"
+                            Command="{Binding OpenCleanupCommand}" />
+                </Grid>
+            </Border>
+
             <!-- Главные проблемы после проверки -->
             <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16"
                     Visibility="{Binding HasScore, Converter={StaticResource BoolToVisibility}}">

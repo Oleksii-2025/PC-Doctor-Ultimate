@@ -20,6 +20,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\PcDoctor.Infrastructure\PcDoctor.Infrastructure.csproj" />
+    <!-- Для сквозных тестов очистки (CleanupService + реальная файловая система) -->
+    <ProjectReference Include="..\..\src\PcDoctor.Application\PcDoctor.Application.csproj" />
   </ItemGroup>
 
 </Project>

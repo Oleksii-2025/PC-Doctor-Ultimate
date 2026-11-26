@@ -19,6 +19,9 @@
             <DataTemplate DataType="{x:Type vm:DiagnosticsViewModel}">
                 <views:DiagnosticsView />
             </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:CleanupViewModel}">
+                <views:CleanupView />
+            </DataTemplate>
             <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
                 <views:SettingsView />
             </DataTemplate>

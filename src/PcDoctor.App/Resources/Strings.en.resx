@@ -491,4 +491,235 @@
   <data name="Events_Unavailable_Detail" xml:space="preserve">
     <value>Could not read the “{0}” log. Other checks were completed.</value>
   </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Cleanup_Title" xml:space="preserve">
+    <value>Cleanup</value>
+  </data>
+  <data name="Cleanup_Subtitle" xml:space="preserve">
+    <value>Temporary files and caches from safe folders only. Analysis and preview come first — nothing is removed without your confirmation.</value>
+  </data>
+  <data name="Cleanup_Analyze" xml:space="preserve">
+    <value>Analyze</value>
+  </data>
+  <data name="Cleanup_AnalyzeAgain" xml:space="preserve">
+    <value>Analyze again</value>
+  </data>
+  <data name="Cleanup_Analyzing" xml:space="preserve">
+    <value>Analyzing: {0}…</value>
+  </data>
+  <data name="Cleanup_NotAnalyzed_Title" xml:space="preserve">
+    <value>No analysis yet</value>
+  </data>
+  <data name="Cleanup_NotAnalyzed_Text" xml:space="preserve">
+    <value>The analysis only reads data and removes nothing. Files newer than 24 hours are ignored — programs may still be using them.</value>
+  </data>
+  <data name="Cleanup_RecycleBin_Title" xml:space="preserve">
+    <value>Recycle Bin</value>
+  </data>
+  <data name="Cleanup_RecycleBin_Text" xml:space="preserve">
+    <value>{0} · items: {1}</value>
+  </data>
+  <data name="Cleanup_RecycleBin_Note" xml:space="preserve">
+    <value>PC Doctor does not empty the Recycle Bin. Disk space is freed when you empty it yourself.</value>
+  </data>
+  <data name="Cleanup_RecycleBin_Open" xml:space="preserve">
+    <value>Open Recycle Bin</value>
+  </data>
+  <data name="Cleanup_RecycleBin_Unknown" xml:space="preserve">
+    <value>Recycle Bin information is unavailable</value>
+  </data>
+  <data name="Cleanup_Files" xml:space="preserve">
+    <value>Files: {0} · {1}</value>
+  </data>
+  <data name="Cleanup_ShowFiles" xml:space="preserve">
+    <value>Show files</value>
+  </data>
+  <data name="Cleanup_FilesLimited" xml:space="preserve">
+    <value>Showing the {0} largest of {1}.</value>
+  </data>
+  <data name="Cleanup_OpenFolder" xml:space="preserve">
+    <value>Open folder</value>
+  </data>
+  <data name="Cleanup_ScanNotes" xml:space="preserve">
+    <value>Not offered for removal: recent files (under 24 h) — {0}, links — {1}, inaccessible — {2}.</value>
+  </data>
+  <data name="Cleanup_Status_NotFound" xml:space="preserve">
+    <value>Not found on this PC</value>
+  </data>
+  <data name="Cleanup_Status_AppRunning" xml:space="preserve">
+    <value>Close {0} to clean its cache</value>
+  </data>
+  <data name="Cleanup_Status_AccessDenied" xml:space="preserve">
+    <value>Not accessible without administrator rights — skipped</value>
+  </data>
+  <data name="Cleanup_Status_Unsafe" xml:space="preserve">
+    <value>The folder failed the safety check — skipped</value>
+  </data>
+  <data name="Cleanup_Status_Empty" xml:space="preserve">
+    <value>Nothing to remove</value>
+  </data>
+  <data name="Cleanup_Selected" xml:space="preserve">
+    <value>Selected: {0} categories, {1} files, {2}</value>
+  </data>
+  <data name="Cleanup_PermanentOption" xml:space="preserve">
+    <value>Delete permanently instead of moving to the Recycle Bin</value>
+  </data>
+  <data name="Cleanup_MoveToRecycleBin" xml:space="preserve">
+    <value>Move to Recycle Bin</value>
+  </data>
+  <data name="Cleanup_DeletePermanently" xml:space="preserve">
+    <value>Delete permanently</value>
+  </data>
+  <data name="Cleanup_Confirm_Title" xml:space="preserve">
+    <value>Confirm cleanup</value>
+  </data>
+  <data name="Cleanup_Confirm_RecycleText" xml:space="preserve">
+    <value>Files will be moved to the Recycle Bin. You can restore them until the Recycle Bin is emptied. Disk space is freed only after emptying the Recycle Bin.</value>
+  </data>
+  <data name="Cleanup_Confirm_PermanentText" xml:space="preserve">
+    <value>Files will be deleted permanently. They cannot be restored.</value>
+  </data>
+  <data name="Cleanup_Confirm_PermanentCheck" xml:space="preserve">
+    <value>I understand that deleted files cannot be restored</value>
+  </data>
+  <data name="Cleanup_Confirm_Total" xml:space="preserve">
+    <value>Total: {0} files, {1}</value>
+  </data>
+  <data name="Cleanup_Confirm_Safety" xml:space="preserve">
+    <value>Each file is checked again right before removal: changed, replaced or in-use files and links are skipped.</value>
+  </data>
+  <data name="Cleanup_Running" xml:space="preserve">
+    <value>Cleaning: {0} of {1}</value>
+  </data>
+  <data name="Cleanup_Stop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="Cleanup_Result_Title" xml:space="preserve">
+    <value>Cleanup completed</value>
+  </data>
+  <data name="Cleanup_Result_CancelledTitle" xml:space="preserve">
+    <value>Cleanup stopped</value>
+  </data>
+  <data name="Cleanup_Result_Recycled" xml:space="preserve">
+    <value>Moved to the Recycle Bin: {0} files ({1}). Space is freed after emptying the Recycle Bin.</value>
+  </data>
+  <data name="Cleanup_Result_Deleted" xml:space="preserve">
+    <value>Permanently deleted: {0} files ({1}).</value>
+  </data>
+  <data name="Cleanup_Result_Skipped" xml:space="preserve">
+    <value>Skipped: {0}. Reasons: {1}.</value>
+  </data>
+  <data name="Cleanup_Result_NoneSkipped" xml:space="preserve">
+    <value>No files were skipped.</value>
+  </data>
+  <data name="Cleanup_Result_ShowSkipped" xml:space="preserve">
+    <value>Show skipped files</value>
+  </data>
+  <data name="Cleanup_Result_Done" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="Cleanup_Expired" xml:space="preserve">
+    <value>The cleanup plan has expired (over 15 minutes) or changed. Run the analysis again — nothing was removed.</value>
+  </data>
+  <data name="Cleanup_Error" xml:space="preserve">
+    <value>The operation could not be completed. Details were written to the log.</value>
+  </data>
+  <data name="Skip_Changed" xml:space="preserve">
+    <value>changed or replaced after analysis</value>
+  </data>
+  <data name="Skip_Missing" xml:space="preserve">
+    <value>already removed</value>
+  </data>
+  <data name="Skip_InUse" xml:space="preserve">
+    <value>in use by a program</value>
+  </data>
+  <data name="Skip_Link" xml:space="preserve">
+    <value>link or junction</value>
+  </data>
+  <data name="Skip_Unsafe" xml:space="preserve">
+    <value>failed the safety check</value>
+  </data>
+  <data name="Skip_AccessDenied" xml:space="preserve">
+    <value>access denied</value>
+  </data>
+  <data name="Skip_MultipleLinks" xml:space="preserve">
+    <value>has hard links</value>
+  </data>
+  <data name="Skip_RecycleBinUnavailable" xml:space="preserve">
+    <value>Recycle Bin is disabled on this drive</value>
+  </data>
+  <data name="Skip_TooLargeForRecycleBin" xml:space="preserve">
+    <value>too large for the Recycle Bin</value>
+  </data>
+  <data name="Skip_Failed" xml:space="preserve">
+    <value>error</value>
+  </data>
+  <data name="CleanupCategory_UserTemp" xml:space="preserve">
+    <value>User temporary files</value>
+  </data>
+  <data name="CleanupCategory_UserTemp_Description" xml:space="preserve">
+    <value>Files that programs left in the TEMP folder. They are usually no longer needed.</value>
+  </data>
+  <data name="CleanupCategory_WindowsTemp" xml:space="preserve">
+    <value>Windows temporary files</value>
+  </data>
+  <data name="CleanupCategory_WindowsTemp_Description" xml:space="preserve">
+    <value>The Windows\Temp folder. It is not always accessible without administrator rights.</value>
+  </data>
+  <data name="CleanupCategory_ShaderCache" xml:space="preserve">
+    <value>Graphics shader cache</value>
+  </data>
+  <data name="CleanupCategory_ShaderCache_Description" xml:space="preserve">
+    <value>DirectX and graphics driver cache. It is rebuilt automatically; the first game launches may be slightly slower.</value>
+  </data>
+  <data name="CleanupCategory_ErrorReports" xml:space="preserve">
+    <value>Windows error reports</value>
+  </data>
+  <data name="CleanupCategory_ErrorReports_Description" xml:space="preserve">
+    <value>Archive and queue of Windows Error Reporting.</value>
+  </data>
+  <data name="CleanupCategory_EdgeCache" xml:space="preserve">
+    <value>Microsoft Edge cache</value>
+  </data>
+  <data name="CleanupCategory_EdgeCache_Description" xml:space="preserve">
+    <value>Page cache of all profiles only. Passwords, history, bookmarks and cookies are not affected.</value>
+  </data>
+  <data name="CleanupCategory_ChromeCache" xml:space="preserve">
+    <value>Google Chrome cache</value>
+  </data>
+  <data name="CleanupCategory_ChromeCache_Description" xml:space="preserve">
+    <value>Page cache of all profiles only. Passwords, history, bookmarks and cookies are not affected.</value>
+  </data>
+  <data name="CleanupCategory_FirefoxCache" xml:space="preserve">
+    <value>Mozilla Firefox cache</value>
+  </data>
+  <data name="CleanupCategory_FirefoxCache_Description" xml:space="preserve">
+    <value>Page cache of all profiles only. Passwords, history, bookmarks and cookies are not affected.</value>
+  </data>
+  <data name="CleanupCategory_CrashDumps" xml:space="preserve">
+    <value>Application crash dumps</value>
+  </data>
+  <data name="CleanupCategory_CrashDumps_Description" xml:space="preserve">
+    <value>Files created by programs when they crash. Developers may need them to analyze the error.</value>
+  </data>
+  <data name="Dashboard_Cleanup_Title" xml:space="preserve">
+    <value>Cleanup</value>
+  </data>
+  <data name="Dashboard_Cleanup_Available" xml:space="preserve">
+    <value>Can be moved to the Recycle Bin: {0}</value>
+  </data>
+  <data name="Dashboard_Cleanup_Note" xml:space="preserve">
+    <value>Temporary files and caches older than 24 hours. Moving to the Recycle Bin does not free space by itself — space is freed after emptying the Recycle Bin.</value>
+  </data>
+  <data name="Dashboard_Cleanup_Analyzing" xml:space="preserve">
+    <value>Analyzing temporary files…</value>
+  </data>
+  <data name="Dashboard_Cleanup_Nothing" xml:space="preserve">
+    <value>No temporary files to clean up.</value>
+  </data>
+  <data name="Dashboard_Cleanup_Open" xml:space="preserve">
+    <value>Open cleanup</value>
+  </data>
 </root>

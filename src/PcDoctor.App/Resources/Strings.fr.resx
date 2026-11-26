@@ -491,4 +491,235 @@
   <data name="Events_Unavailable_Detail" xml:space="preserve">
     <value>Impossible de lire le journal « {0} ». Les autres vérifications ont été effectuées.</value>
   </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="Cleanup_Title" xml:space="preserve">
+    <value>Nettoyage</value>
+  </data>
+  <data name="Cleanup_Subtitle" xml:space="preserve">
+    <value>Fichiers temporaires et caches uniquement dans des dossiers sûrs. Analyse et aperçu d&apos;abord — rien n&apos;est supprimé sans votre confirmation.</value>
+  </data>
+  <data name="Cleanup_Analyze" xml:space="preserve">
+    <value>Analyser</value>
+  </data>
+  <data name="Cleanup_AnalyzeAgain" xml:space="preserve">
+    <value>Analyser à nouveau</value>
+  </data>
+  <data name="Cleanup_Analyzing" xml:space="preserve">
+    <value>Analyse : {0}…</value>
+  </data>
+  <data name="Cleanup_NotAnalyzed_Title" xml:space="preserve">
+    <value>Aucune analyse effectuée</value>
+  </data>
+  <data name="Cleanup_NotAnalyzed_Text" xml:space="preserve">
+    <value>L&apos;analyse ne fait que lire les données et ne supprime rien. Les fichiers de moins de 24 heures sont ignorés — des programmes peuvent encore les utiliser.</value>
+  </data>
+  <data name="Cleanup_RecycleBin_Title" xml:space="preserve">
+    <value>Corbeille</value>
+  </data>
+  <data name="Cleanup_RecycleBin_Text" xml:space="preserve">
+    <value>{0} · éléments : {1}</value>
+  </data>
+  <data name="Cleanup_RecycleBin_Note" xml:space="preserve">
+    <value>PC Doctor ne vide pas la Corbeille. L&apos;espace disque est libéré lorsque vous la videz vous-même.</value>
+  </data>
+  <data name="Cleanup_RecycleBin_Open" xml:space="preserve">
+    <value>Ouvrir la Corbeille</value>
+  </data>
+  <data name="Cleanup_RecycleBin_Unknown" xml:space="preserve">
+    <value>Informations sur la Corbeille indisponibles</value>
+  </data>
+  <data name="Cleanup_Files" xml:space="preserve">
+    <value>Fichiers : {0} · {1}</value>
+  </data>
+  <data name="Cleanup_ShowFiles" xml:space="preserve">
+    <value>Afficher les fichiers</value>
+  </data>
+  <data name="Cleanup_FilesLimited" xml:space="preserve">
+    <value>Affichage des {0} plus volumineux sur {1}.</value>
+  </data>
+  <data name="Cleanup_OpenFolder" xml:space="preserve">
+    <value>Ouvrir le dossier</value>
+  </data>
+  <data name="Cleanup_ScanNotes" xml:space="preserve">
+    <value>Non proposés à la suppression : fichiers récents (moins de 24 h) — {0}, liens — {1}, inaccessibles — {2}.</value>
+  </data>
+  <data name="Cleanup_Status_NotFound" xml:space="preserve">
+    <value>Introuvable sur ce PC</value>
+  </data>
+  <data name="Cleanup_Status_AppRunning" xml:space="preserve">
+    <value>Fermez {0} pour nettoyer son cache</value>
+  </data>
+  <data name="Cleanup_Status_AccessDenied" xml:space="preserve">
+    <value>Inaccessible sans droits d&apos;administrateur — ignoré</value>
+  </data>
+  <data name="Cleanup_Status_Unsafe" xml:space="preserve">
+    <value>Le dossier n&apos;a pas passé la vérification de sécurité — ignoré</value>
+  </data>
+  <data name="Cleanup_Status_Empty" xml:space="preserve">
+    <value>Rien à supprimer</value>
+  </data>
+  <data name="Cleanup_Selected" xml:space="preserve">
+    <value>Sélection : {0} catégories, {1} fichiers, {2}</value>
+  </data>
+  <data name="Cleanup_PermanentOption" xml:space="preserve">
+    <value>Supprimer définitivement au lieu de placer dans la Corbeille</value>
+  </data>
+  <data name="Cleanup_MoveToRecycleBin" xml:space="preserve">
+    <value>Placer dans la Corbeille</value>
+  </data>
+  <data name="Cleanup_DeletePermanently" xml:space="preserve">
+    <value>Supprimer définitivement</value>
+  </data>
+  <data name="Cleanup_Confirm_Title" xml:space="preserve">
+    <value>Confirmer le nettoyage</value>
+  </data>
+  <data name="Cleanup_Confirm_RecycleText" xml:space="preserve">
+    <value>Les fichiers seront placés dans la Corbeille. Vous pourrez les restaurer tant qu&apos;elle n&apos;est pas vidée. L&apos;espace disque n&apos;est libéré qu&apos;après avoir vidé la Corbeille.</value>
+  </data>
+  <data name="Cleanup_Confirm_PermanentText" xml:space="preserve">
+    <value>Les fichiers seront supprimés définitivement. Ils ne pourront pas être restaurés.</value>
+  </data>
+  <data name="Cleanup_Confirm_PermanentCheck" xml:space="preserve">
+    <value>Je comprends que les fichiers supprimés ne pourront pas être restaurés</value>
+  </data>
+  <data name="Cleanup_Confirm_Total" xml:space="preserve">
+    <value>Total : {0} fichiers, {1}</value>
+  </data>
+  <data name="Cleanup_Confirm_Safety" xml:space="preserve">
+    <value>Chaque fichier est revérifié juste avant la suppression : les fichiers modifiés, remplacés, en cours d&apos;utilisation et les liens sont ignorés.</value>
+  </data>
+  <data name="Cleanup_Running" xml:space="preserve">
+    <value>Nettoyage : {0} sur {1}</value>
+  </data>
+  <data name="Cleanup_Stop" xml:space="preserve">
+    <value>Arrêter</value>
+  </data>
+  <data name="Cleanup_Result_Title" xml:space="preserve">
+    <value>Nettoyage terminé</value>
+  </data>
+  <data name="Cleanup_Result_CancelledTitle" xml:space="preserve">
+    <value>Nettoyage arrêté</value>
+  </data>
+  <data name="Cleanup_Result_Recycled" xml:space="preserve">
+    <value>Placés dans la Corbeille : {0} fichiers ({1}). L&apos;espace sera libéré après avoir vidé la Corbeille.</value>
+  </data>
+  <data name="Cleanup_Result_Deleted" xml:space="preserve">
+    <value>Supprimés définitivement : {0} fichiers ({1}).</value>
+  </data>
+  <data name="Cleanup_Result_Skipped" xml:space="preserve">
+    <value>Ignorés : {0}. Raisons : {1}.</value>
+  </data>
+  <data name="Cleanup_Result_NoneSkipped" xml:space="preserve">
+    <value>Aucun fichier ignoré.</value>
+  </data>
+  <data name="Cleanup_Result_ShowSkipped" xml:space="preserve">
+    <value>Afficher les fichiers ignorés</value>
+  </data>
+  <data name="Cleanup_Result_Done" xml:space="preserve">
+    <value>Terminé</value>
+  </data>
+  <data name="Cleanup_Expired" xml:space="preserve">
+    <value>Le plan de nettoyage a expiré (plus de 15 minutes) ou a changé. Relancez l&apos;analyse — rien n&apos;a été supprimé.</value>
+  </data>
+  <data name="Cleanup_Error" xml:space="preserve">
+    <value>L&apos;opération n&apos;a pas pu être effectuée. Les détails ont été consignés dans le journal.</value>
+  </data>
+  <data name="Skip_Changed" xml:space="preserve">
+    <value>modifié ou remplacé après l&apos;analyse</value>
+  </data>
+  <data name="Skip_Missing" xml:space="preserve">
+    <value>déjà supprimé</value>
+  </data>
+  <data name="Skip_InUse" xml:space="preserve">
+    <value>utilisé par un programme</value>
+  </data>
+  <data name="Skip_Link" xml:space="preserve">
+    <value>lien ou jonction</value>
+  </data>
+  <data name="Skip_Unsafe" xml:space="preserve">
+    <value>échec de la vérification de sécurité</value>
+  </data>
+  <data name="Skip_AccessDenied" xml:space="preserve">
+    <value>accès refusé</value>
+  </data>
+  <data name="Skip_MultipleLinks" xml:space="preserve">
+    <value>possède des liens physiques</value>
+  </data>
+  <data name="Skip_RecycleBinUnavailable" xml:space="preserve">
+    <value>la Corbeille est désactivée sur ce disque</value>
+  </data>
+  <data name="Skip_TooLargeForRecycleBin" xml:space="preserve">
+    <value>trop volumineux pour la Corbeille</value>
+  </data>
+  <data name="Skip_Failed" xml:space="preserve">
+    <value>erreur</value>
+  </data>
+  <data name="CleanupCategory_UserTemp" xml:space="preserve">
+    <value>Fichiers temporaires de l&apos;utilisateur</value>
+  </data>
+  <data name="CleanupCategory_UserTemp_Description" xml:space="preserve">
+    <value>Fichiers laissés par les programmes dans le dossier TEMP. Ils ne sont généralement plus nécessaires.</value>
+  </data>
+  <data name="CleanupCategory_WindowsTemp" xml:space="preserve">
+    <value>Fichiers temporaires de Windows</value>
+  </data>
+  <data name="CleanupCategory_WindowsTemp_Description" xml:space="preserve">
+    <value>Le dossier Windows\Temp. Il n&apos;est pas toujours accessible sans droits d&apos;administrateur.</value>
+  </data>
+  <data name="CleanupCategory_ShaderCache" xml:space="preserve">
+    <value>Cache des shaders graphiques</value>
+  </data>
+  <data name="CleanupCategory_ShaderCache_Description" xml:space="preserve">
+    <value>Cache DirectX et des pilotes graphiques. Il est recréé automatiquement ; les premiers lancements de jeux peuvent être un peu plus lents.</value>
+  </data>
+  <data name="CleanupCategory_ErrorReports" xml:space="preserve">
+    <value>Rapports d&apos;erreurs Windows</value>
+  </data>
+  <data name="CleanupCategory_ErrorReports_Description" xml:space="preserve">
+    <value>Archive et file d&apos;attente de Windows Error Reporting.</value>
+  </data>
+  <data name="CleanupCategory_EdgeCache" xml:space="preserve">
+    <value>Cache de Microsoft Edge</value>
+  </data>
+  <data name="CleanupCategory_EdgeCache_Description" xml:space="preserve">
+    <value>Uniquement le cache des pages de tous les profils. Mots de passe, historique, favoris et cookies ne sont pas touchés.</value>
+  </data>
+  <data name="CleanupCategory_ChromeCache" xml:space="preserve">
+    <value>Cache de Google Chrome</value>
+  </data>
+  <data name="CleanupCategory_ChromeCache_Description" xml:space="preserve">
+    <value>Uniquement le cache des pages de tous les profils. Mots de passe, historique, favoris et cookies ne sont pas touchés.</value>
+  </data>
+  <data name="CleanupCategory_FirefoxCache" xml:space="preserve">
+    <value>Cache de Mozilla Firefox</value>
+  </data>
+  <data name="CleanupCategory_FirefoxCache_Description" xml:space="preserve">
+    <value>Uniquement le cache des pages de tous les profils. Mots de passe, historique, favoris et cookies ne sont pas touchés.</value>
+  </data>
+  <data name="CleanupCategory_CrashDumps" xml:space="preserve">
+    <value>Vidages sur incident des applications</value>
+  </data>
+  <data name="CleanupCategory_CrashDumps_Description" xml:space="preserve">
+    <value>Fichiers créés par les programmes lors d&apos;un plantage. Les développeurs peuvent en avoir besoin pour analyser l&apos;erreur.</value>
+  </data>
+  <data name="Dashboard_Cleanup_Title" xml:space="preserve">
+    <value>Nettoyage</value>
+  </data>
+  <data name="Dashboard_Cleanup_Available" xml:space="preserve">
+    <value>Peut être placé dans la Corbeille : {0}</value>
+  </data>
+  <data name="Dashboard_Cleanup_Note" xml:space="preserve">
+    <value>Fichiers temporaires et caches de plus de 24 heures. Placer dans la Corbeille ne libère pas d&apos;espace en soi — l&apos;espace est libéré après avoir vidé la Corbeille.</value>
+  </data>
+  <data name="Dashboard_Cleanup_Analyzing" xml:space="preserve">
+    <value>Analyse des fichiers temporaires…</value>
+  </data>
+  <data name="Dashboard_Cleanup_Nothing" xml:space="preserve">
+    <value>Aucun fichier temporaire à nettoyer.</value>
+  </data>
+  <data name="Dashboard_Cleanup_Open" xml:space="preserve">
+    <value>Ouvrir le nettoyage</value>
+  </data>
 </root>

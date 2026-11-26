@@ -1,5 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using PcDoctor.Core.Abstractions;
+using PcDoctor.Core.Cleanup;
+using PcDoctor.Infrastructure.Cleanup;
 using PcDoctor.Core.Diagnostics;
 using PcDoctor.Infrastructure.Diagnostics;
 using PcDoctor.Infrastructure.Persistence;
@@ -28,6 +30,17 @@ public static class DependencyInjection
         services.AddSingleton<IDiagnosticCheck, DiskSpaceCheck>();
         services.AddSingleton<IDiagnosticCheck, DriveHealthCheck>();
         services.AddSingleton<IDiagnosticCheck, EventLogCheck>();
+
+        // Очистка: разрешённый каталог мест, политика путей, проверка и удаление файлов.
+        services.AddSingleton(sp => KnownFolders.CreatePolicy(sp.GetRequiredService<IAppPaths>()));
+        services.AddSingleton<ICleanupTargetCatalog, CleanupTargetCatalog>();
+        services.AddSingleton<IFileSystemInspector, WindowsFileSystemInspector>();
+        services.AddSingleton<IProcessDetector, RunningProcessDetector>();
+        services.AddSingleton<ICleanupScanner, FileSystemCleanupScanner>();
+        services.AddSingleton<IFileRemover, RecycleBinFileRemover>();
+        services.AddSingleton<IFileRemover, PermanentFileRemover>();
+        services.AddSingleton<IRecycleBin, WindowsRecycleBin>();
+        services.AddSingleton<IAuditLog, SqliteAuditLog>();
         return services;
     }
 }

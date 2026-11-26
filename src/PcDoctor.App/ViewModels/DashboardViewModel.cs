@@ -6,6 +6,7 @@ using Microsoft.Extensions.Logging;
 using PcDoctor.App.Diagnostics;
 using PcDoctor.App.Localization;
 using PcDoctor.App.Services;
+using PcDoctor.Application.Cleanup;
 using PcDoctor.Application.Dashboard;
 using PcDoctor.Core.Diagnostics;
 using PcDoctor.Core.SystemInfo;
@@ -38,23 +39,83 @@ public sealed partial class DashboardViewModel : ObservableObject, INavigationAw
     public DashboardViewModel(
         IDashboardService dashboardService,
         DiagnosticsSessionViewModel session,
+        ICleanupService cleanupService,
         Localizer localizer,
         INavigator navigator,
+        IUiDispatcher ui,
         ILogger<DashboardViewModel> logger)
     {
         _dashboardService = dashboardService;
+        _cleanupService = cleanupService;
         _localizer = localizer;
         _navigator = navigator;
         _logger = logger;
         Session = session;
 
         session.PropertyChanged += OnSessionChanged;
+        cleanupService.PlanChanged += (_, _) => ui.Post(ApplyCleanup);
         localizer.CultureChanged += (_, _) =>
         {
             ApplyOverview();
             ApplyReport();
+            ApplyCleanup();
         };
         ApplyReport();
+        ApplyCleanup();
+    }
+
+    private readonly ICleanupService _cleanupService;
+
+    /// <summary>Идёт анализ временных файлов.</summary>
+    [ObservableProperty]
+    public partial bool IsCleanupAnalyzing { get; private set; }
+
+    /// <summary>Есть результат анализа (показывать объём).</summary>
+    [ObservableProperty]
+    public partial bool HasCleanupPlan { get; private set; }
+
+    /// <summary>«Можно переместить в Корзину: N ГБ» или «Нечего очищать».</summary>
+    [ObservableProperty]
+    public partial string CleanupText { get; private set; } = string.Empty;
+
+    [RelayCommand]
+    private void OpenCleanup() => _navigator.NavigateTo<CleanupViewModel>();
+
+    private void ApplyCleanup()
+    {
+        var plan = _cleanupService.LastPlan;
+        HasCleanupPlan = plan is not null;
+        IsCleanupAnalyzing = plan is null && _cleanupService.IsBusy;
+        CleanupText = plan is null
+            ? string.Empty
+            : plan.DefaultSelectionBytes > 0
+                ? _localizer.Format("Dashboard_Cleanup_Available", _localizer.FormatBytes(plan.DefaultSelectionBytes))
+                : _localizer["Dashboard_Cleanup_Nothing"];
+    }
+
+    /// <summary>Фоновый анализ временных файлов для карточки «Очистка» — только чтение.</summary>
+    private async Task EnsureCleanupScannedAsync()
+    {
+        if (_cleanupService.LastPlan is not null || _cleanupService.IsBusy)
+        {
+            return;
+        }
+
+        IsCleanupAnalyzing = true;
+        try
+        {
+            await _cleanupService.ScanAsync().ConfigureAwait(true);
+        }
+#pragma warning disable CA1031 // Фоновый анализ: ошибку только пишем в журнал.
+        catch (Exception ex)
+#pragma warning restore CA1031
+        {
+            LogRefreshFailed(_logger, ex);
+        }
+        finally
+        {
+            ApplyCleanup();
+        }
     }
 
     public DiagnosticsSessionViewModel Session { get; }
@@ -96,6 +157,8 @@ public sealed partial class DashboardViewModel : ObservableObject, INavigationAw
         {
             await RefreshAsync().ConfigureAwait(true);
         }
+
+        _ = EnsureCleanupScannedAsync();
     }
 
     [RelayCommand]

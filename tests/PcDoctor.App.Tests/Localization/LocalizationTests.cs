@@ -84,6 +84,17 @@ public partial class LocalizationTests
         {
             Assert.Contains($"Settings_Theme_{theme}", keys);
         }
+
+        foreach (var category in Enum.GetNames<PcDoctor.Core.Cleanup.CleanupCategory>())
+        {
+            Assert.Contains($"CleanupCategory_{category}", keys);
+            Assert.Contains($"CleanupCategory_{category}_Description", keys);
+        }
+
+        foreach (var reason in Enum.GetNames<PcDoctor.Core.Cleanup.SkipReason>())
+        {
+            Assert.Contains($"Skip_{reason}", keys);
+        }
     }
 
     [Theory]
@@ -139,6 +150,6 @@ public partial class LocalizationTests
 
     // loc["Key"], _localizer["Key"], Localizer.Instance["Key"], loc.Format("Key", ...), а также ключи
     // внутри switch-выражений индексатора: "Score_Good" и т.п. — по префиксам разделов.
-    [GeneratedRegex(@"(?:\[|Format\(|=>\s*|,\s*|\(\s*)""((?:App|Nav|Dashboard|Score|Uptime|Unit|Placeholder|Settings|Error)_[A-Za-z0-9_]+)""")]
+    [GeneratedRegex(@"(?:\[|Format\(|=>\s*|,\s*|\(\s*|\?\s*|:\s*)""((?:App|Nav|Dashboard|Score|Uptime|Unit|Placeholder|Settings|Error|Common|Cleanup|Diagnostics)_[A-Za-z0-9_]+)""")]
     private static partial Regex CodeKeyRegex();
 }
