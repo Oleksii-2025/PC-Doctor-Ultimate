@@ -113,6 +113,12 @@ public partial class App
         builder.Services.AddSingleton<DiagnosticsViewModel>();
         builder.Services.AddSingleton<CleanupViewModel>();
         builder.Services.AddSingleton<StartupViewModel>();
+        builder.Services.AddSingleton<HistoryViewModel>();
+
+        // История и PDF-отчёты
+        builder.Services.AddSingleton<PcDoctor.Core.Reports.IReportContentBuilder, PcDoctor.App.Reports.ReportContentBuilder>();
+        builder.Services.AddSingleton<IFileDialogService, WpfFileDialogService>();
+        builder.Services.AddSingleton<IFileLauncher, ShellFileLauncher>();
         builder.Services.AddSingleton<SettingsViewModel>();
 
         return builder.Build();

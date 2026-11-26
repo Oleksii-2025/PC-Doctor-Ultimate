@@ -27,6 +27,12 @@ public interface IDiagnosticsService
 
     Task<DiagnosticReport?> LoadLatestAsync(CancellationToken cancellationToken = default);
 
+    /// <summary>Последний отчёт изменился без новой проверки (например, запись удалена из истории).</summary>
+    event EventHandler<DiagnosticReport?>? LatestReportChanged;
+
+    /// <summary>Перечитывает последний отчёт из истории.</summary>
+    Task<DiagnosticReport?> ReloadLatestAsync(CancellationToken cancellationToken = default);
+
     /// <summary>
     /// Запускает все проверки. Если проверка уже идёт — возвращает её же задачу,
     /// а не запускает вторую параллельно.
@@ -70,9 +76,18 @@ public sealed partial class DiagnosticsService(
 
     public event EventHandler<DiagnosticReport?>? RunCompleted;
 
+    public event EventHandler<DiagnosticReport?>? LatestReportChanged;
+
     public async Task<DiagnosticReport?> LoadLatestAsync(CancellationToken cancellationToken = default)
     {
         LatestReport ??= await repository.GetLatestAsync(cancellationToken).ConfigureAwait(false);
+        return LatestReport;
+    }
+
+    public async Task<DiagnosticReport?> ReloadLatestAsync(CancellationToken cancellationToken = default)
+    {
+        LatestReport = await repository.GetLatestAsync(cancellationToken).ConfigureAwait(false);
+        LatestReportChanged?.Invoke(this, LatestReport);
         return LatestReport;
     }
 

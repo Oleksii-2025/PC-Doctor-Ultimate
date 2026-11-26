@@ -5,23 +5,55 @@ namespace PcDoctor.Core.Tests.Fakes;
 
 internal sealed class InMemoryReportRepository : IDiagnosticReportRepository
 {
-    public List<DiagnosticReport> Saved { get; } = [];
+    private readonly List<StoredDiagnosticRun> _runs = [];
+    private long _nextId = 1;
+
+    /// <summary>Сохранённые отчёты в порядке сохранения.</summary>
+    public List<DiagnosticReport> Saved => [.. _runs.Select(r => r.Report)];
 
     public bool FailOnSave { get; set; }
 
-    public Task SaveAsync(DiagnosticReport report, CancellationToken cancellationToken = default)
+    public bool FailOnSetPath { get; set; }
+
+    public Task<long> SaveAsync(DiagnosticReport report, CancellationToken cancellationToken = default)
     {
         if (FailOnSave)
         {
             throw new InvalidOperationException("Disk is full");
         }
 
-        Saved.Add(report);
-        return Task.CompletedTask;
+        var id = _nextId++;
+        _runs.Add(new StoredDiagnosticRun(id, report, null));
+        return Task.FromResult(id);
     }
 
     public Task<DiagnosticReport?> GetLatestAsync(CancellationToken cancellationToken = default) =>
-        Task.FromResult(Saved.LastOrDefault());
+        Task.FromResult(_runs.LastOrDefault()?.Report);
+
+    public Task<IReadOnlyList<StoredDiagnosticRun>> ListAsync(CancellationToken cancellationToken = default) =>
+        Task.FromResult<IReadOnlyList<StoredDiagnosticRun>>([.. _runs.OrderByDescending(r => r.Report.CompletedUtc).ThenByDescending(r => r.Id)]);
+
+    public Task<StoredDiagnosticRun?> GetAsync(long id, CancellationToken cancellationToken = default) =>
+        Task.FromResult(_runs.FirstOrDefault(r => r.Id == id));
+
+    public Task<bool> DeleteAsync(long id, CancellationToken cancellationToken = default) =>
+        Task.FromResult(_runs.RemoveAll(r => r.Id == id) > 0);
+
+    public Task SetReportPathAsync(long id, string path, CancellationToken cancellationToken = default)
+    {
+        if (FailOnSetPath)
+        {
+            throw new IOException("database is locked");
+        }
+
+        var index = _runs.FindIndex(r => r.Id == id);
+        if (index >= 0)
+        {
+            _runs[index] = _runs[index] with { ReportPath = path };
+        }
+
+        return Task.CompletedTask;
+    }
 }
 
 /// <summary>Проверка с заданным результатом, задержкой или исключением.</summary>

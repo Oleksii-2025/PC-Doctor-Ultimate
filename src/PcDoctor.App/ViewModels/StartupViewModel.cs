@@ -24,7 +24,7 @@ public enum StartupSort
 }
 
 /// <summary>Пункт выпадающего списка с локализованным названием.</summary>
-public sealed record StartupOption<T>(T Value, string Title)
+public sealed record ListOption<T>(T Value, string Title)
 {
     public override string ToString() => Title;
 }
@@ -55,13 +55,25 @@ public sealed partial class StartupViewModel : ObservableObject, INavigationAwar
 
         localizer.CultureChanged += (_, _) =>
         {
+            // Список привязан к потоку интерфейса — обновляем его только там.
+            if (!View.Dispatcher.CheckAccess())
+            {
+                View.Dispatcher.BeginInvoke(ApplyCulture);
+                return;
+            }
+
+            ApplyCulture();
+        };
+
+        void ApplyCulture()
+        {
             var filter = SelectedFilter.Value;
             var sort = SelectedSort.Value;
             BuildOptions();
             SelectedFilter = Filters.First(f => f.Value == filter);
             SelectedSort = Sorts.First(s => s.Value == sort);
             Rebuild();
-        };
+        }
     }
 
     public ObservableCollection<StartupEntryViewModel> Entries { get; } = [];
@@ -70,16 +82,16 @@ public sealed partial class StartupViewModel : ObservableObject, INavigationAwar
     public ListCollectionView View { get; }
 
     [ObservableProperty]
-    public partial IReadOnlyList<StartupOption<StartupFilter>> Filters { get; private set; } = [];
+    public partial IReadOnlyList<ListOption<StartupFilter>> Filters { get; private set; } = [];
 
     [ObservableProperty]
-    public partial IReadOnlyList<StartupOption<StartupSort>> Sorts { get; private set; } = [];
+    public partial IReadOnlyList<ListOption<StartupSort>> Sorts { get; private set; } = [];
 
     [ObservableProperty]
-    public partial StartupOption<StartupFilter> SelectedFilter { get; set; }
+    public partial ListOption<StartupFilter> SelectedFilter { get; set; }
 
     [ObservableProperty]
-    public partial StartupOption<StartupSort> SelectedSort { get; set; }
+    public partial ListOption<StartupSort> SelectedSort { get; set; }
 
     [ObservableProperty]
     public partial string SearchText { get; set; } = string.Empty;
@@ -134,9 +146,9 @@ public sealed partial class StartupViewModel : ObservableObject, INavigationAwar
 
     partial void OnSearchTextChanged(string value) => RefreshView();
 
-    partial void OnSelectedFilterChanged(StartupOption<StartupFilter> value) => RefreshView();
+    partial void OnSelectedFilterChanged(ListOption<StartupFilter> value) => RefreshView();
 
-    partial void OnSelectedSortChanged(StartupOption<StartupSort> value) => ApplySort();
+    partial void OnSelectedSortChanged(ListOption<StartupSort> value) => ApplySort();
 
     public async Task OnNavigatedToAsync()
     {

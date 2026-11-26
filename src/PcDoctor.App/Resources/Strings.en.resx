@@ -32,8 +32,8 @@
   <data name="Nav_Startup" xml:space="preserve">
     <value>Startup apps</value>
   </data>
-  <data name="Nav_Reports" xml:space="preserve">
-    <value>Reports</value>
+  <data name="Nav_CheckHistory" xml:space="preserve">
+    <value>History</value>
   </data>
   <data name="Nav_History" xml:space="preserve">
     <value>Activity log</value>
@@ -931,5 +931,188 @@
   </data>
   <data name="StartupChangeStatus_Failed" xml:space="preserve">
     <value>The entry could not be changed. Details were written to the log.</value>
+  </data>
+  <data name="History_Title" xml:space="preserve">
+    <value>Check history</value>
+  </data>
+  <data name="History_Subtitle" xml:space="preserve">
+    <value>All saved checks — with the data as it was at the time of each check, not recalculated.</value>
+  </data>
+  <data name="History_Refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="History_Search" xml:space="preserve">
+    <value>Search by date or problem</value>
+  </data>
+  <data name="History_Filter_All" xml:space="preserve">
+    <value>All results</value>
+  </data>
+  <data name="History_Filter_Good" xml:space="preserve">
+    <value>Good condition</value>
+  </data>
+  <data name="History_Filter_Attention" xml:space="preserve">
+    <value>Needs attention</value>
+  </data>
+  <data name="History_Filter_Critical" xml:space="preserve">
+    <value>Critical condition</value>
+  </data>
+  <data name="History_Sort_Newest" xml:space="preserve">
+    <value>Newest first</value>
+  </data>
+  <data name="History_Sort_Oldest" xml:space="preserve">
+    <value>Oldest first</value>
+  </data>
+  <data name="History_Sort_Worst" xml:space="preserve">
+    <value>Worst score first</value>
+  </data>
+  <data name="History_Sort_Best" xml:space="preserve">
+    <value>Best score first</value>
+  </data>
+  <data name="History_Count" xml:space="preserve">
+    <value>Checks: {0}</value>
+  </data>
+  <data name="History_Empty" xml:space="preserve">
+    <value>No checks yet. Run diagnostics — the result will appear here.</value>
+  </data>
+  <data name="History_NoMatches" xml:space="preserve">
+    <value>Nothing found. Change the search or filter.</value>
+  </data>
+  <data name="History_Issues" xml:space="preserve">
+    <value>Problems: {0}</value>
+  </data>
+  <data name="History_IssuesNone" xml:space="preserve">
+    <value>No problems</value>
+  </data>
+  <data name="History_Duration" xml:space="preserve">
+    <value>Duration: {0}</value>
+  </data>
+  <data name="Duration_Seconds" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="Duration_Minutes" xml:space="preserve">
+    <value>{0} min {1} s</value>
+  </data>
+  <data name="History_HasReport" xml:space="preserve">
+    <value>PDF created</value>
+  </data>
+  <data name="History_Open" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="History_Back" xml:space="preserve">
+    <value>Back to list</value>
+  </data>
+  <data name="History_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="History_CreatePdf" xml:space="preserve">
+    <value>Create PDF</value>
+  </data>
+  <data name="History_OpenPdf" xml:space="preserve">
+    <value>Open report</value>
+  </data>
+  <data name="History_Detail_Title" xml:space="preserve">
+    <value>Check of {0}</value>
+  </data>
+  <data name="History_Detail_Note" xml:space="preserve">
+    <value>Data as of the time of the check. The current state of the PC may have changed.</value>
+  </data>
+  <data name="History_ReportPath" xml:space="preserve">
+    <value>Latest report: {0}</value>
+  </data>
+  <data name="History_Delete_Title" xml:space="preserve">
+    <value>Delete this history entry?</value>
+  </data>
+  <data name="History_Delete_Text" xml:space="preserve">
+    <value>The check of {0} (score {1}) will be deleted. PDF reports already saved on disk are not deleted. This cannot be undone.</value>
+  </data>
+  <data name="History_Deleted" xml:space="preserve">
+    <value>The history entry was deleted. PDF reports on disk were kept.</value>
+  </data>
+  <data name="History_Delete_NotFound" xml:space="preserve">
+    <value>The entry has already been deleted.</value>
+  </data>
+  <data name="History_Error" xml:space="preserve">
+    <value>The history operation failed. Details were written to the log.</value>
+  </data>
+  <data name="Report_Saved" xml:space="preserve">
+    <value>Report saved: {0}</value>
+  </data>
+  <data name="ReportExportStatus_Success" xml:space="preserve">
+    <value>Report created.</value>
+  </data>
+  <data name="ReportExportStatus_NotFound" xml:space="preserve">
+    <value>The check was not found in the history — no report was created.</value>
+  </data>
+  <data name="ReportExportStatus_OverwriteNotConfirmed" xml:space="preserve">
+    <value>The file already exists and replacing it was not confirmed — nothing was changed.</value>
+  </data>
+  <data name="ReportExportStatus_InvalidPath" xml:space="preserve">
+    <value>The report cannot be saved to this path. Choose an existing folder and a .pdf file name.</value>
+  </data>
+  <data name="ReportExportStatus_AccessDenied" xml:space="preserve">
+    <value>Access to the selected folder was denied. Choose another folder — the history was not changed.</value>
+  </data>
+  <data name="ReportExportStatus_Failed" xml:space="preserve">
+    <value>The PDF could not be created. The history was not changed — you can try again.</value>
+  </data>
+  <data name="Report_OpenFailed" xml:space="preserve">
+    <value>The report could not be opened: the file was not found. Create the PDF again.</value>
+  </data>
+  <data name="Report_SaveDialogTitle" xml:space="preserve">
+    <value>Save PDF report</value>
+  </data>
+  <data name="Report_FileFilter" xml:space="preserve">
+    <value>PDF documents (*.pdf)|*.pdf</value>
+  </data>
+  <data name="Report_Title" xml:space="preserve">
+    <value>PC diagnostic report</value>
+  </data>
+  <data name="Report_Subtitle" xml:space="preserve">
+    <value>Check of {0}</value>
+  </data>
+  <data name="Report_Label" xml:space="preserve">
+    <value>{0}:</value>
+  </data>
+  <data name="Report_Field_CheckedAt" xml:space="preserve">
+    <value>Check date and time</value>
+  </data>
+  <data name="Report_Field_Duration" xml:space="preserve">
+    <value>Duration</value>
+  </data>
+  <data name="Report_Field_Results" xml:space="preserve">
+    <value>Results</value>
+  </data>
+  <data name="Report_Field_Generated" xml:space="preserve">
+    <value>Report created</value>
+  </data>
+  <data name="Report_Note" xml:space="preserve">
+    <value>This report contains the data saved at the time of the check. The current state of the PC may have changed.</value>
+  </data>
+  <data name="Report_Col_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Report_Col_Check" xml:space="preserve">
+    <value>Check</value>
+  </data>
+  <data name="Report_Col_Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="Report_Col_Problem" xml:space="preserve">
+    <value>Problem</value>
+  </data>
+  <data name="Report_Col_Recommendation" xml:space="preserve">
+    <value>Recommendation</value>
+  </data>
+  <data name="Report_Issues_Title" xml:space="preserve">
+    <value>Errors, warnings and recommendations</value>
+  </data>
+  <data name="Report_Issues_None" xml:space="preserve">
+    <value>No problems found.</value>
+  </data>
+  <data name="Report_Footer" xml:space="preserve">
+    <value>PC Doctor Ultimate · report created {0}</value>
+  </data>
+  <data name="Report_Page" xml:space="preserve">
+    <value>Page {0} of {1}</value>
   </data>
 </root>

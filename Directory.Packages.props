@@ -22,6 +22,17 @@
     <PackageVersion Include="Dapper" Version="2.1.100" />
   </ItemGroup>
 
+  <ItemGroup Label="Reports">
+    <!-- PDF-отчёты. ВНИМАНИЕ: версия закреплена на 6.2.4 (лицензия MIT).
+         Начиная с 6.5.0 PDFsharp/MigraDoc распространяется под AGPL-3.0 — не обновлять без решения по лицензии. -->
+    <PackageVersion Include="PDFsharp-MigraDoc" Version="6.2.4" />
+    <!-- Транзитивная зависимость PDFsharp: версия 8.0.1 имеет известные уязвимости
+         (GHSA-2fmv-rv2c-59x7, GHSA-846f-f764-76mx) — закрепляем исправленную версию. -->
+    <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="10.0.15" />
+    <!-- Только для тестов: извлечение текста из PDF (Apache-2.0). -->
+    <PackageVersion Include="PdfPig" Version="0.1.16" />
+  </ItemGroup>
+
   <ItemGroup Label="UI">
     <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
   </ItemGroup>

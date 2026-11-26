@@ -15,6 +15,11 @@ public sealed record DiagnosticReport(
 
     public int OkCount => Results.Count(r => r.Severity == Severity.Ok);
 
+    /// <summary>Количество проблем: критичные и предупреждения.</summary>
+    public int IssueCount => CriticalCount + WarningCount;
+
+    public TimeSpan Duration => CompletedUtc > StartedUtc ? CompletedUtc - StartedUtc : TimeSpan.Zero;
+
     /// <summary>Проблемы, начиная с самых серьёзных.</summary>
     public IEnumerable<CheckResult> Issues =>
         Results

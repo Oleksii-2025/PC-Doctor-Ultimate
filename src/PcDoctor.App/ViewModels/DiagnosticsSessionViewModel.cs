@@ -63,6 +63,9 @@ public sealed partial class DiagnosticsSessionViewModel : ObservableObject
             }
         });
 
+        // Последняя проверка удалена из истории — главный экран показывает предыдущую (или «проверки не было»).
+        service.LatestReportChanged += (_, report) => ui.Post(() => Report = report);
+
         localizer.CultureChanged += (_, _) => UpdateTexts();
         Report = service.LatestReport;
         UpdateTexts();

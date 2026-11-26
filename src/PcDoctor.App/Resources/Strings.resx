@@ -32,8 +32,8 @@
   <data name="Nav_Startup" xml:space="preserve">
     <value>Автозагрузка</value>
   </data>
-  <data name="Nav_Reports" xml:space="preserve">
-    <value>Отчёты</value>
+  <data name="Nav_CheckHistory" xml:space="preserve">
+    <value>История</value>
   </data>
   <data name="Nav_History" xml:space="preserve">
     <value>Журнал действий</value>
@@ -931,5 +931,188 @@
   </data>
   <data name="StartupChangeStatus_Failed" xml:space="preserve">
     <value>Не удалось изменить запись. Подробности записаны в журнал.</value>
+  </data>
+  <data name="History_Title" xml:space="preserve">
+    <value>История проверок</value>
+  </data>
+  <data name="History_Subtitle" xml:space="preserve">
+    <value>Все сохранённые проверки — с данными на момент каждой проверки, без пересчёта.</value>
+  </data>
+  <data name="History_Refresh" xml:space="preserve">
+    <value>Обновить</value>
+  </data>
+  <data name="History_Search" xml:space="preserve">
+    <value>Поиск по дате или проблеме</value>
+  </data>
+  <data name="History_Filter_All" xml:space="preserve">
+    <value>Все результаты</value>
+  </data>
+  <data name="History_Filter_Good" xml:space="preserve">
+    <value>Хорошее состояние</value>
+  </data>
+  <data name="History_Filter_Attention" xml:space="preserve">
+    <value>Требует внимания</value>
+  </data>
+  <data name="History_Filter_Critical" xml:space="preserve">
+    <value>Критическое состояние</value>
+  </data>
+  <data name="History_Sort_Newest" xml:space="preserve">
+    <value>Сначала новые</value>
+  </data>
+  <data name="History_Sort_Oldest" xml:space="preserve">
+    <value>Сначала старые</value>
+  </data>
+  <data name="History_Sort_Worst" xml:space="preserve">
+    <value>Сначала худшие</value>
+  </data>
+  <data name="History_Sort_Best" xml:space="preserve">
+    <value>Сначала лучшие</value>
+  </data>
+  <data name="History_Count" xml:space="preserve">
+    <value>Проверок: {0}</value>
+  </data>
+  <data name="History_Empty" xml:space="preserve">
+    <value>Проверок пока нет. Запустите диагностику — результат появится здесь.</value>
+  </data>
+  <data name="History_NoMatches" xml:space="preserve">
+    <value>Ничего не найдено. Измените запрос или фильтр.</value>
+  </data>
+  <data name="History_Issues" xml:space="preserve">
+    <value>Проблем: {0}</value>
+  </data>
+  <data name="History_IssuesNone" xml:space="preserve">
+    <value>Проблем нет</value>
+  </data>
+  <data name="History_Duration" xml:space="preserve">
+    <value>Длительность: {0}</value>
+  </data>
+  <data name="Duration_Seconds" xml:space="preserve">
+    <value>{0} с</value>
+  </data>
+  <data name="Duration_Minutes" xml:space="preserve">
+    <value>{0} мин {1} с</value>
+  </data>
+  <data name="History_HasReport" xml:space="preserve">
+    <value>PDF создан</value>
+  </data>
+  <data name="History_Open" xml:space="preserve">
+    <value>Подробнее</value>
+  </data>
+  <data name="History_Back" xml:space="preserve">
+    <value>К списку</value>
+  </data>
+  <data name="History_Delete" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="History_CreatePdf" xml:space="preserve">
+    <value>Создать PDF</value>
+  </data>
+  <data name="History_OpenPdf" xml:space="preserve">
+    <value>Открыть отчёт</value>
+  </data>
+  <data name="History_Detail_Title" xml:space="preserve">
+    <value>Проверка от {0}</value>
+  </data>
+  <data name="History_Detail_Note" xml:space="preserve">
+    <value>Показаны данные на момент проверки. Текущее состояние компьютера могло измениться.</value>
+  </data>
+  <data name="History_ReportPath" xml:space="preserve">
+    <value>Последний отчёт: {0}</value>
+  </data>
+  <data name="History_Delete_Title" xml:space="preserve">
+    <value>Удалить запись истории?</value>
+  </data>
+  <data name="History_Delete_Text" xml:space="preserve">
+    <value>Будет удалена проверка от {0} (оценка {1}). Созданные PDF-отчёты на диске не удаляются. Отменить удаление будет нельзя.</value>
+  </data>
+  <data name="History_Deleted" xml:space="preserve">
+    <value>Запись истории удалена. PDF-отчёты на диске сохранены.</value>
+  </data>
+  <data name="History_Delete_NotFound" xml:space="preserve">
+    <value>Запись уже удалена.</value>
+  </data>
+  <data name="History_Error" xml:space="preserve">
+    <value>Не удалось выполнить операцию с историей. Подробности записаны в журнал.</value>
+  </data>
+  <data name="Report_Saved" xml:space="preserve">
+    <value>Отчёт сохранён: {0}</value>
+  </data>
+  <data name="ReportExportStatus_Success" xml:space="preserve">
+    <value>Отчёт создан.</value>
+  </data>
+  <data name="ReportExportStatus_NotFound" xml:space="preserve">
+    <value>Проверка не найдена в истории — отчёт не создан.</value>
+  </data>
+  <data name="ReportExportStatus_OverwriteNotConfirmed" xml:space="preserve">
+    <value>Файл уже существует, а замена не подтверждена — ничего не изменено.</value>
+  </data>
+  <data name="ReportExportStatus_InvalidPath" xml:space="preserve">
+    <value>Нельзя сохранить отчёт по этому пути. Выберите существующую папку и имя файла .pdf.</value>
+  </data>
+  <data name="ReportExportStatus_AccessDenied" xml:space="preserve">
+    <value>Нет доступа к выбранной папке. Выберите другую папку — история не изменена.</value>
+  </data>
+  <data name="ReportExportStatus_Failed" xml:space="preserve">
+    <value>Не удалось создать PDF. История не изменена — можно попробовать ещё раз.</value>
+  </data>
+  <data name="Report_OpenFailed" xml:space="preserve">
+    <value>Не удалось открыть отчёт: файл не найден. Создайте PDF заново.</value>
+  </data>
+  <data name="Report_SaveDialogTitle" xml:space="preserve">
+    <value>Сохранить PDF-отчёт</value>
+  </data>
+  <data name="Report_FileFilter" xml:space="preserve">
+    <value>PDF-документы (*.pdf)|*.pdf</value>
+  </data>
+  <data name="Report_Title" xml:space="preserve">
+    <value>Отчёт о диагностике компьютера</value>
+  </data>
+  <data name="Report_Subtitle" xml:space="preserve">
+    <value>Проверка от {0}</value>
+  </data>
+  <data name="Report_Label" xml:space="preserve">
+    <value>{0}:</value>
+  </data>
+  <data name="Report_Field_CheckedAt" xml:space="preserve">
+    <value>Дата и время проверки</value>
+  </data>
+  <data name="Report_Field_Duration" xml:space="preserve">
+    <value>Продолжительность</value>
+  </data>
+  <data name="Report_Field_Results" xml:space="preserve">
+    <value>Результаты</value>
+  </data>
+  <data name="Report_Field_Generated" xml:space="preserve">
+    <value>Отчёт создан</value>
+  </data>
+  <data name="Report_Note" xml:space="preserve">
+    <value>Отчёт содержит данные, сохранённые на момент проверки. Текущее состояние компьютера могло измениться.</value>
+  </data>
+  <data name="Report_Col_Status" xml:space="preserve">
+    <value>Состояние</value>
+  </data>
+  <data name="Report_Col_Check" xml:space="preserve">
+    <value>Проверка</value>
+  </data>
+  <data name="Report_Col_Details" xml:space="preserve">
+    <value>Подробности</value>
+  </data>
+  <data name="Report_Col_Problem" xml:space="preserve">
+    <value>Проблема</value>
+  </data>
+  <data name="Report_Col_Recommendation" xml:space="preserve">
+    <value>Рекомендация</value>
+  </data>
+  <data name="Report_Issues_Title" xml:space="preserve">
+    <value>Ошибки, предупреждения и рекомендации</value>
+  </data>
+  <data name="Report_Issues_None" xml:space="preserve">
+    <value>Проблем не обнаружено.</value>
+  </data>
+  <data name="Report_Footer" xml:space="preserve">
+    <value>PC Doctor Ultimate · отчёт создан {0}</value>
+  </data>
+  <data name="Report_Page" xml:space="preserve">
+    <value>Страница {0} из {1}</value>
   </data>
 </root>

@@ -50,6 +50,9 @@ public static class DependencyInjection
         services.AddSingleton<IStartupFolderReader, WindowsStartupFolderReader>();
         services.AddSingleton<IExecutableInspector, AuthenticodeInspector>();
         services.AddSingleton<IStartupChangeLog, SqliteStartupChangeLog>();
+
+        // PDF-отчёты.
+        services.AddSingleton<PcDoctor.Core.Reports.IPdfReportWriter, Reports.MigraDocPdfReportWriter>();
         return services;
     }
 }

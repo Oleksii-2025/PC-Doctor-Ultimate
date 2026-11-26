@@ -2,6 +2,8 @@ using Microsoft.Extensions.DependencyInjection;
 using PcDoctor.Application.Cleanup;
 using PcDoctor.Application.Dashboard;
 using PcDoctor.Application.Diagnostics;
+using PcDoctor.Application.History;
+using PcDoctor.Application.Reports;
 using PcDoctor.Application.Startup;
 using PcDoctor.Core.Cleanup;
 
@@ -16,6 +18,8 @@ public static class DependencyInjection
         services.AddSingleton<CleanupItemVerifier>();
         services.AddSingleton<ICleanupService, CleanupService>();
         services.AddSingleton<IStartupService, StartupService>();
+        services.AddSingleton<IHistoryService, HistoryService>();
+        services.AddSingleton<IReportExportService, ReportExportService>();
         return services;
     }
 }

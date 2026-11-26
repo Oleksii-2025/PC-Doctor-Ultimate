@@ -32,8 +32,8 @@
   <data name="Nav_Startup" xml:space="preserve">
     <value>Démarrage</value>
   </data>
-  <data name="Nav_Reports" xml:space="preserve">
-    <value>Rapports</value>
+  <data name="Nav_CheckHistory" xml:space="preserve">
+    <value>Historique</value>
   </data>
   <data name="Nav_History" xml:space="preserve">
     <value>Journal des actions</value>
@@ -931,5 +931,188 @@
   </data>
   <data name="StartupChangeStatus_Failed" xml:space="preserve">
     <value>L&apos;entrée n&apos;a pas pu être modifiée. Les détails ont été consignés dans le journal.</value>
+  </data>
+  <data name="History_Title" xml:space="preserve">
+    <value>Historique des vérifications</value>
+  </data>
+  <data name="History_Subtitle" xml:space="preserve">
+    <value>Toutes les vérifications enregistrées — avec les données au moment de chaque vérification, sans recalcul.</value>
+  </data>
+  <data name="History_Refresh" xml:space="preserve">
+    <value>Actualiser</value>
+  </data>
+  <data name="History_Search" xml:space="preserve">
+    <value>Rechercher par date ou problème</value>
+  </data>
+  <data name="History_Filter_All" xml:space="preserve">
+    <value>Tous les résultats</value>
+  </data>
+  <data name="History_Filter_Good" xml:space="preserve">
+    <value>Bon état</value>
+  </data>
+  <data name="History_Filter_Attention" xml:space="preserve">
+    <value>Attention requise</value>
+  </data>
+  <data name="History_Filter_Critical" xml:space="preserve">
+    <value>État critique</value>
+  </data>
+  <data name="History_Sort_Newest" xml:space="preserve">
+    <value>Plus récentes d&apos;abord</value>
+  </data>
+  <data name="History_Sort_Oldest" xml:space="preserve">
+    <value>Plus anciennes d&apos;abord</value>
+  </data>
+  <data name="History_Sort_Worst" xml:space="preserve">
+    <value>Pire score d&apos;abord</value>
+  </data>
+  <data name="History_Sort_Best" xml:space="preserve">
+    <value>Meilleur score d&apos;abord</value>
+  </data>
+  <data name="History_Count" xml:space="preserve">
+    <value>Vérifications : {0}</value>
+  </data>
+  <data name="History_Empty" xml:space="preserve">
+    <value>Aucune vérification pour l&apos;instant. Lancez le diagnostic — le résultat apparaîtra ici.</value>
+  </data>
+  <data name="History_NoMatches" xml:space="preserve">
+    <value>Aucun résultat. Modifiez la recherche ou le filtre.</value>
+  </data>
+  <data name="History_Issues" xml:space="preserve">
+    <value>Problèmes : {0}</value>
+  </data>
+  <data name="History_IssuesNone" xml:space="preserve">
+    <value>Aucun problème</value>
+  </data>
+  <data name="History_Duration" xml:space="preserve">
+    <value>Durée : {0}</value>
+  </data>
+  <data name="Duration_Seconds" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="Duration_Minutes" xml:space="preserve">
+    <value>{0} min {1} s</value>
+  </data>
+  <data name="History_HasReport" xml:space="preserve">
+    <value>PDF créé</value>
+  </data>
+  <data name="History_Open" xml:space="preserve">
+    <value>Détails</value>
+  </data>
+  <data name="History_Back" xml:space="preserve">
+    <value>Retour à la liste</value>
+  </data>
+  <data name="History_Delete" xml:space="preserve">
+    <value>Supprimer</value>
+  </data>
+  <data name="History_CreatePdf" xml:space="preserve">
+    <value>Créer un PDF</value>
+  </data>
+  <data name="History_OpenPdf" xml:space="preserve">
+    <value>Ouvrir le rapport</value>
+  </data>
+  <data name="History_Detail_Title" xml:space="preserve">
+    <value>Vérification du {0}</value>
+  </data>
+  <data name="History_Detail_Note" xml:space="preserve">
+    <value>Données au moment de la vérification. L&apos;état actuel du PC a pu changer.</value>
+  </data>
+  <data name="History_ReportPath" xml:space="preserve">
+    <value>Dernier rapport : {0}</value>
+  </data>
+  <data name="History_Delete_Title" xml:space="preserve">
+    <value>Supprimer cette entrée de l&apos;historique ?</value>
+  </data>
+  <data name="History_Delete_Text" xml:space="preserve">
+    <value>La vérification du {0} (score {1}) sera supprimée. Les rapports PDF déjà enregistrés ne sont pas supprimés. Cette action est irréversible.</value>
+  </data>
+  <data name="History_Deleted" xml:space="preserve">
+    <value>L&apos;entrée de l&apos;historique a été supprimée. Les rapports PDF sur le disque ont été conservés.</value>
+  </data>
+  <data name="History_Delete_NotFound" xml:space="preserve">
+    <value>L&apos;entrée a déjà été supprimée.</value>
+  </data>
+  <data name="History_Error" xml:space="preserve">
+    <value>L&apos;opération sur l&apos;historique a échoué. Les détails ont été consignés dans le journal.</value>
+  </data>
+  <data name="Report_Saved" xml:space="preserve">
+    <value>Rapport enregistré : {0}</value>
+  </data>
+  <data name="ReportExportStatus_Success" xml:space="preserve">
+    <value>Rapport créé.</value>
+  </data>
+  <data name="ReportExportStatus_NotFound" xml:space="preserve">
+    <value>Vérification introuvable dans l&apos;historique — aucun rapport créé.</value>
+  </data>
+  <data name="ReportExportStatus_OverwriteNotConfirmed" xml:space="preserve">
+    <value>Le fichier existe déjà et son remplacement n&apos;a pas été confirmé — rien n&apos;a été modifié.</value>
+  </data>
+  <data name="ReportExportStatus_InvalidPath" xml:space="preserve">
+    <value>Impossible d&apos;enregistrer le rapport à cet emplacement. Choisissez un dossier existant et un nom de fichier .pdf.</value>
+  </data>
+  <data name="ReportExportStatus_AccessDenied" xml:space="preserve">
+    <value>Accès au dossier sélectionné refusé. Choisissez un autre dossier — l&apos;historique n&apos;a pas été modifié.</value>
+  </data>
+  <data name="ReportExportStatus_Failed" xml:space="preserve">
+    <value>Le PDF n&apos;a pas pu être créé. L&apos;historique n&apos;a pas été modifié — vous pouvez réessayer.</value>
+  </data>
+  <data name="Report_OpenFailed" xml:space="preserve">
+    <value>Impossible d&apos;ouvrir le rapport : fichier introuvable. Recréez le PDF.</value>
+  </data>
+  <data name="Report_SaveDialogTitle" xml:space="preserve">
+    <value>Enregistrer le rapport PDF</value>
+  </data>
+  <data name="Report_FileFilter" xml:space="preserve">
+    <value>Documents PDF (*.pdf)|*.pdf</value>
+  </data>
+  <data name="Report_Title" xml:space="preserve">
+    <value>Rapport de diagnostic du PC</value>
+  </data>
+  <data name="Report_Subtitle" xml:space="preserve">
+    <value>Vérification du {0}</value>
+  </data>
+  <data name="Report_Label" xml:space="preserve">
+    <value>{0} :</value>
+  </data>
+  <data name="Report_Field_CheckedAt" xml:space="preserve">
+    <value>Date et heure de la vérification</value>
+  </data>
+  <data name="Report_Field_Duration" xml:space="preserve">
+    <value>Durée</value>
+  </data>
+  <data name="Report_Field_Results" xml:space="preserve">
+    <value>Résultats</value>
+  </data>
+  <data name="Report_Field_Generated" xml:space="preserve">
+    <value>Rapport créé le</value>
+  </data>
+  <data name="Report_Note" xml:space="preserve">
+    <value>Ce rapport contient les données enregistrées au moment de la vérification. L&apos;état actuel du PC a pu changer.</value>
+  </data>
+  <data name="Report_Col_Status" xml:space="preserve">
+    <value>État</value>
+  </data>
+  <data name="Report_Col_Check" xml:space="preserve">
+    <value>Vérification</value>
+  </data>
+  <data name="Report_Col_Details" xml:space="preserve">
+    <value>Détails</value>
+  </data>
+  <data name="Report_Col_Problem" xml:space="preserve">
+    <value>Problème</value>
+  </data>
+  <data name="Report_Col_Recommendation" xml:space="preserve">
+    <value>Recommandation</value>
+  </data>
+  <data name="Report_Issues_Title" xml:space="preserve">
+    <value>Erreurs, avertissements et recommandations</value>
+  </data>
+  <data name="Report_Issues_None" xml:space="preserve">
+    <value>Aucun problème détecté.</value>
+  </data>
+  <data name="Report_Footer" xml:space="preserve">
+    <value>PC Doctor Ultimate · rapport créé le {0}</value>
+  </data>
+  <data name="Report_Page" xml:space="preserve">
+    <value>Page {0} sur {1}</value>
   </data>
 </root>

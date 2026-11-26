@@ -32,8 +32,8 @@ public sealed partial class MainViewModel : ObservableObject, INavigator
             Placeholder("Nav_Monitoring", ""),
             Page<CleanupViewModel>("Nav_Cleanup", ""),
             Page<StartupViewModel>("Nav_Startup", ""),
-            Placeholder("Nav_Reports", ""),
-            Placeholder("Nav_History", ""),
+            Page<HistoryViewModel>("Nav_CheckHistory", ""),
+            Placeholder("Nav_History", ""),
         ];
 
         FooterItems =

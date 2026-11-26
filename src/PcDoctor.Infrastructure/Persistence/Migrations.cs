@@ -60,5 +60,10 @@ internal static class Migrations
 
             CREATE INDEX ix_startup_changes_entry ON startup_changes (entry_id, id);
             """),
+
+        new(4, "Report path for diagnostic runs", """
+            -- Только добавление столбца: существующая история сохраняется без изменений.
+            ALTER TABLE diagnostic_runs ADD COLUMN report_path TEXT NULL;
+            """),
     ];
 }
