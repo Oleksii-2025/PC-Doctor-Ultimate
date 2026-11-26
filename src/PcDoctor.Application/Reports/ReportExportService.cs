@@ -47,9 +47,18 @@ public sealed partial class ReportExportService(
             return new ReportExportResult(ReportExportStatus.NotFound);
         }
 
-        if (File.Exists(targetPath) && !overwriteConfirmed)
+        if (File.Exists(targetPath))
         {
-            return new ReportExportResult(ReportExportStatus.OverwriteNotConfirmed, targetPath);
+            if (!overwriteConfirmed)
+            {
+                return new ReportExportResult(ReportExportStatus.OverwriteNotConfirmed, targetPath);
+            }
+
+            // Отчёт мог остаться открытым в просмотрщике PDF — тогда заменить его нельзя.
+            if (CheckReplaceable(targetPath) is { } blocked)
+            {
+                return new ReportExportResult(blocked, targetPath);
+            }
         }
 
         var directory = Path.GetDirectoryName(targetPath)!;
@@ -70,6 +79,12 @@ public sealed partial class ReportExportService(
             DeleteTemporary(temporary);
             LogExportFailed(logger, ex, runId);
             return new ReportExportResult(ReportExportStatus.AccessDenied, targetPath);
+        }
+        catch (IOException ex) when (IsSharingViolation(ex))
+        {
+            DeleteTemporary(temporary);
+            LogExportFailed(logger, ex, runId);
+            return new ReportExportResult(ReportExportStatus.FileInUse, targetPath);
         }
 #pragma warning disable CA1031 // Любая ошибка формирования PDF: временный файл удаляется, история не затрагивается.
         catch (Exception ex)
@@ -103,6 +118,27 @@ public sealed partial class ReportExportService(
         && string.Equals(Path.GetExtension(path), ".pdf", StringComparison.OrdinalIgnoreCase)
         && Path.GetDirectoryName(path) is { } directory
         && Directory.Exists(directory);
+
+    /// <summary>Можно ли заменить существующий файл: не открыт ли он другой программой и есть ли права. Файл не изменяется.</summary>
+    private static ReportExportStatus? CheckReplaceable(string path)
+    {
+        try
+        {
+            using var probe = new FileStream(path, FileMode.Open, FileAccess.ReadWrite, FileShare.None);
+            return null;
+        }
+        catch (IOException ex) when (IsSharingViolation(ex))
+        {
+            return ReportExportStatus.FileInUse;
+        }
+        catch (UnauthorizedAccessException)
+        {
+            return ReportExportStatus.AccessDenied;
+        }
+    }
+
+    /// <summary>ERROR_SHARING_VIOLATION (32) и ERROR_LOCK_VIOLATION (33).</summary>
+    private static bool IsSharingViolation(IOException ex) => (ex.HResult & 0xFFFF) is 32 or 33;
 
     /// <summary>Удаляет только собственный временный файл этой операции.</summary>
     private static void DeleteTemporary(string temporary)

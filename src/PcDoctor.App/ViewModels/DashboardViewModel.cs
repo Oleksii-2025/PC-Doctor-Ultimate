@@ -70,9 +70,9 @@ public sealed partial class DashboardViewModel : ObservableObject, INavigationAw
     [ObservableProperty]
     public partial bool IsCleanupAnalyzing { get; private set; }
 
-    /// <summary>Есть результат анализа (показывать объём).</summary>
+    /// <summary>Показывать текст карточки «Очистка» (всегда, кроме времени анализа).</summary>
     [ObservableProperty]
-    public partial bool HasCleanupPlan { get; private set; }
+    public partial bool ShowCleanupText { get; private set; }
 
     /// <summary>«Можно переместить в Корзину: N ГБ» или «Нечего очищать».</summary>
     [ObservableProperty]
@@ -84,10 +84,12 @@ public sealed partial class DashboardViewModel : ObservableObject, INavigationAw
     private void ApplyCleanup()
     {
         var plan = _cleanupService.LastPlan;
-        HasCleanupPlan = plan is not null;
         IsCleanupAnalyzing = plan is null && _cleanupService.IsBusy;
+        ShowCleanupText = !IsCleanupAnalyzing;
+
+        // Анализа ещё не было (или он завершился ошибкой) — карточка не остаётся без заголовка.
         CleanupText = plan is null
-            ? string.Empty
+            ? _localizer["Dashboard_Cleanup_NotAnalyzed"]
             : plan.DefaultSelectionBytes > 0
                 ? _localizer.Format("Dashboard_Cleanup_Available", _localizer.FormatBytes(plan.DefaultSelectionBytes))
                 : _localizer["Dashboard_Cleanup_Nothing"];

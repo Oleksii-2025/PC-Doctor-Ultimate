@@ -61,6 +61,9 @@ public enum ReportExportStatus
     InvalidPath,
     AccessDenied,
 
+    /// <summary>Существующий файл открыт в другой программе (например, в просмотрщике PDF) — ничего не изменено.</summary>
+    FileInUse,
+
     /// <summary>Ошибка формирования или записи PDF. История не затронута.</summary>
     Failed,
 }

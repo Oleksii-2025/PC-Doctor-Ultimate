@@ -42,8 +42,8 @@ public partial class App
             _host = BuildHost(_paths);
             await _host.StartAsync().ConfigureAwait(true);
 
-            var schemaVersion = await _host.Services.GetRequiredService<IDatabaseInitializer>()
-                .InitializeAsync().ConfigureAwait(true);
+            var database = _host.Services.GetRequiredService<IDatabaseInitializer>();
+            var schemaVersion = await database.InitializeAsync().ConfigureAwait(true);
             Logger.Information("Database ready, schema version {Version}", schemaVersion);
 
             await _host.Services.GetRequiredService<PreferencesService>().LoadAndApplyAsync().ConfigureAwait(true);
@@ -52,6 +52,17 @@ public partial class App
             MainWindow = window;
             window.Show();
             _host.Services.GetRequiredService<MainViewModel>().Initialize();
+
+            if (database.RecoveredBackupPath is { } backup)
+            {
+                // Повреждённая база не удалена — пользователь знает, где её копия.
+                MessageBox.Show(
+                    window,
+                    Localizer.Instance.Format("Error_DatabaseRecovered", Environment.NewLine, backup),
+                    Localizer.Instance["App_Title"],
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+            }
         }
 #pragma warning disable CA1031 // Любая ошибка запуска: сообщить пользователю и корректно завершиться.
         catch (Exception ex)
@@ -63,13 +74,24 @@ public partial class App
         }
     }
 
-    protected override async void OnExit(ExitEventArgs e)
+    /// <summary>
+    /// Синхронное завершение: WPF не ждёт async void, поэтому хост, соединения SQLite и журнал
+    /// закрываются до выхода из метода.
+    /// </summary>
+    protected override void OnExit(ExitEventArgs e)
     {
         if (_host is not null)
         {
             try
             {
-                await _host.StopAsync(TimeSpan.FromSeconds(3)).ConfigureAwait(true);
+                // StopAsync выполняется вне потока интерфейса — без риска взаимоблокировки.
+                Task.Run(() => _host.StopAsync(TimeSpan.FromSeconds(3))).Wait(TimeSpan.FromSeconds(5));
+            }
+#pragma warning disable CA1031 // Ошибка остановки не должна мешать закрытию приложения.
+            catch (Exception ex)
+#pragma warning restore CA1031
+            {
+                Logger.Warning(ex, "Host did not stop cleanly");
             }
             finally
             {
@@ -77,8 +99,9 @@ public partial class App
             }
         }
 
+        PcDoctor.Infrastructure.Persistence.SqliteConnectionFactory.ReleasePooledConnections();
         Logger.Information("PC Doctor Ultimate exited with code {ExitCode}", e.ApplicationExitCode);
-        await Log.CloseAndFlushAsync().ConfigureAwait(true);
+        Log.CloseAndFlush();
         base.OnExit(e);
     }
 

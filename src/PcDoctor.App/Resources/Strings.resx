@@ -1115,4 +1115,13 @@
   <data name="Report_Page" xml:space="preserve">
     <value>Страница {0} из {1}</value>
   </data>
+  <data name="Dashboard_Cleanup_NotAnalyzed" xml:space="preserve">
+    <value>Временные файлы ещё не проанализированы</value>
+  </data>
+  <data name="ReportExportStatus_FileInUse" xml:space="preserve">
+    <value>Файл отчёта открыт в другой программе (например, в просмотрщике PDF). Закройте его и повторите — ничего не изменено.</value>
+  </data>
+  <data name="Error_DatabaseRecovered" xml:space="preserve">
+    <value>Файл базы данных был повреждён и не мог быть прочитан. Он не удалён и сохранён как копия:{0}{1}{0}{0}Создана новая база данных — история проверок начнётся заново.</value>
+  </data>
 </root>

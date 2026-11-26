@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using PcDoctor.Core.Cleanup;
+using PcDoctor.Core.Security;
 using PcDoctor.Core.Startup;
 
 namespace PcDoctor.Application.Startup;
@@ -238,7 +239,8 @@ public sealed partial class StartupService(
             : StartupApproval.CreateDisabled(now);
 
         // 5. Сначала — данные для восстановления. Нет резервной записи — нет изменения.
-        var record = new StartupChangeRecord(current.Id, current.Source, current.Name, current.Command,
+        // Командная строка может содержать токены или пароли — в базу сохраняется замаскированный текст.
+        var record = new StartupChangeRecord(current.Id, current.Source, current.Name, SecretRedactor.Redact(current.Command),
             enable ? "Enable" : "Disable", current.ApprovalData, newData, now);
         try
         {
@@ -310,7 +312,7 @@ public sealed partial class StartupService(
                 enable ? "Enable" : "Disable",
                 entry.Id,
                 succeeded ? "Completed" : "Failed",
-                JsonSerializer.Serialize(new { source = entry.Source.ToString(), entry.Name, entry.Command }))).ConfigureAwait(false);
+                JsonSerializer.Serialize(new { source = entry.Source.ToString(), entry.Name, command = SecretRedactor.Redact(entry.Command) }))).ConfigureAwait(false);
         }
 #pragma warning disable CA1031 // Ошибка журнала не отменяет уже выполненное изменение.
         catch (Exception ex)

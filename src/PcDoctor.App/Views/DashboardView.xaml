@@ -138,7 +138,7 @@
                     </Border>
                     <StackPanel Grid.Column="1" Margin="14,0,16,0" VerticalAlignment="Center">
                         <TextBlock Style="{StaticResource BodyStrongStyle}" Text="{Binding CleanupText}"
-                                   Visibility="{Binding HasCleanupPlan, Converter={StaticResource BoolToVisibility}}" />
+                                   Visibility="{Binding ShowCleanupText, Converter={StaticResource BoolToVisibility}}" />
                         <TextBlock Style="{StaticResource BodyStrongStyle}" Text="{l:Loc Dashboard_Cleanup_Analyzing}"
                                    Visibility="{Binding IsCleanupAnalyzing, Converter={StaticResource BoolToVisibility}}" />
                         <TextBlock Style="{StaticResource CaptionStyle}" FontSize="13" Margin="0,4,0,0" Text="{l:Loc Dashboard_Cleanup_Note}" />

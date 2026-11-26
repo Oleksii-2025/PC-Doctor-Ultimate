@@ -192,6 +192,47 @@ public class HistoryViewModelTests
     }
 
     [Fact]
+    public void LargeHistory_FiltersQuickly_AndRefreshDoesNotDuplicate()
+    {
+        UiThread.Run(async () =>
+        {
+            var runs = Enumerable.Range(1, 1000)
+                .Select(i => HistoryData.Run(i, HistoryData.T0.AddMinutes(i), 30 + (i % 70)))
+                .ToArray();
+            var (vm, _, _, _) = Create(runs);
+
+            var stopwatch = System.Diagnostics.Stopwatch.StartNew();
+            await vm.OnNavigatedToAsync();
+            vm.SelectedFilter = vm.Filters.Single(f => f.Value == HistoryFilter.Critical);
+            vm.SearchText = "Диск";
+            vm.SelectedFilter = vm.Filters[0];
+            vm.SearchText = string.Empty;
+            stopwatch.Stop();
+
+            Assert.Equal(1000, vm.Items.Count);
+            Assert.True(stopwatch.Elapsed < TimeSpan.FromSeconds(5), $"1000 runs took {stopwatch.Elapsed}");
+
+            await vm.OnNavigatedToAsync();
+            await vm.OnNavigatedToAsync();
+            Assert.Equal(1000, vm.Items.Count);
+            Assert.Equal(1000, VisibleIds(vm).Distinct().Count());
+        });
+    }
+
+    [Fact]
+    public void EmptyHistory_ShowsEmptyText()
+    {
+        UiThread.Run(async () =>
+        {
+            var (vm, _, _, _) = Create();
+            await vm.OnNavigatedToAsync();
+
+            Assert.Empty(vm.Items);
+            Assert.True(vm.HasEmptyText);
+        });
+    }
+
+    [Fact]
     public void Open_ShowsStoredResults()
     {
         UiThread.Run(async () =>

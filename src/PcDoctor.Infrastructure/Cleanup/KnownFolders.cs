@@ -56,6 +56,17 @@ public static partial class KnownFolders
             Path.Combine(WindowsDirectory, "System32"),
             Path.Combine(WindowsDirectory, "SysWOW64"),
             Path.Combine(WindowsDirectory, "WinSxS"),
+
+            // Компоненты обновлений и обслуживания Windows — никогда не очищаются.
+            Path.Combine(WindowsDirectory, "SoftwareDistribution"),
+            Path.Combine(WindowsDirectory, "servicing"),
+            Path.Combine(WindowsDirectory, "Installer"),
+            Path.Combine(WindowsDirectory, "Boot"),
+            Path.Combine(WindowsDirectory, "Fonts"),
+            Path.Combine(WindowsDirectory, "assembly"),
+            Path.Combine(WindowsDirectory, "Microsoft.NET"),
+            Path.Combine(WindowsDirectory, "SystemApps"),
+            Path.Combine(WindowsDirectory, "SystemResources"),
             appPaths.RootDirectory,
         };
 

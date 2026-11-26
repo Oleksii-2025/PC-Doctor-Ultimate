@@ -12,6 +12,7 @@ public sealed class SqliteConnectionFactory
     public SqliteConnectionFactory(string databasePath)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(databasePath);
+        DatabasePath = databasePath;
         _connectionString = new SqliteConnectionStringBuilder
         {
             DataSource = databasePath,
@@ -19,6 +20,11 @@ public sealed class SqliteConnectionFactory
             ForeignKeys = true,
         }.ToString();
     }
+
+    public string DatabasePath { get; }
+
+    /// <summary>Закрывает соединения из пула и освобождает файлы базы (при завершении приложения).</summary>
+    public static void ReleasePooledConnections() => SqliteConnection.ClearAllPools();
 
     public async Task<SqliteConnection> OpenAsync(CancellationToken cancellationToken = default)
     {

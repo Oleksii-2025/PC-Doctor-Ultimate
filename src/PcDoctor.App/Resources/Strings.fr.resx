@@ -1115,4 +1115,13 @@
   <data name="Report_Page" xml:space="preserve">
     <value>Page {0} sur {1}</value>
   </data>
+  <data name="Dashboard_Cleanup_NotAnalyzed" xml:space="preserve">
+    <value>Les fichiers temporaires n&apos;ont pas encore été analysés</value>
+  </data>
+  <data name="ReportExportStatus_FileInUse" xml:space="preserve">
+    <value>Le fichier du rapport est ouvert dans un autre programme (par exemple une visionneuse PDF). Fermez-le et réessayez — rien n&apos;a été modifié.</value>
+  </data>
+  <data name="Error_DatabaseRecovered" xml:space="preserve">
+    <value>Le fichier de base de données était endommagé et illisible. Il n&apos;a pas été supprimé et a été conservé en copie :{0}{1}{0}{0}Une nouvelle base de données a été créée — l&apos;historique des vérifications repart de zéro.</value>
+  </data>
 </root>

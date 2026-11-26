@@ -24,7 +24,14 @@ public sealed class ThemeService
     public void Apply(AppTheme theme)
     {
         Current = theme;
-        System.Windows.Application.Current.ThemeMode = theme switch
+
+        // Приложения ещё (или уже) нет — например, при завершении или в тестах: тема просто запоминается.
+        if (System.Windows.Application.Current is not { } application)
+        {
+            return;
+        }
+
+        application.ThemeMode = theme switch
         {
             AppTheme.Light => ThemeMode.Light,
             AppTheme.Dark => ThemeMode.Dark,

@@ -125,7 +125,10 @@ public sealed partial class DiagnosticsService(
                 results.AddRange(await RunCheckAsync(check, cancellationToken).ConfigureAwait(false));
             }
 
-            ProgressChanged?.Invoke(this, new DiagnosticProgress(_checks[^1].Category, _checks.Count, _checks.Count));
+            if (_checks.Count > 0)
+            {
+                ProgressChanged?.Invoke(this, new DiagnosticProgress(_checks[^1].Category, _checks.Count, _checks.Count));
+            }
 
             report = new DiagnosticReport(started, timeProvider.GetUtcNow(), HealthScoreCalculator.Calculate(results), results);
             LatestReport = report;

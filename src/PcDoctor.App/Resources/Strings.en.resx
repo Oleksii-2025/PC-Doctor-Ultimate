@@ -1115,4 +1115,13 @@
   <data name="Report_Page" xml:space="preserve">
     <value>Page {0} of {1}</value>
   </data>
+  <data name="Dashboard_Cleanup_NotAnalyzed" xml:space="preserve">
+    <value>Temporary files have not been analyzed yet</value>
+  </data>
+  <data name="ReportExportStatus_FileInUse" xml:space="preserve">
+    <value>The report file is open in another program (for example, a PDF viewer). Close it and try again — nothing was changed.</value>
+  </data>
+  <data name="Error_DatabaseRecovered" xml:space="preserve">
+    <value>The database file was corrupted and could not be read. It was not deleted and was kept as a copy:{0}{1}{0}{0}A new database was created — the check history starts over.</value>
+  </data>
 </root>
