@@ -3,13 +3,14 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using PcDoctor.App.Localization;
+using PcDoctor.App.Services;
 
 namespace PcDoctor.App.ViewModels;
 
 /// <summary>
 /// Оболочка приложения: боковое меню и текущая страница.
 /// </summary>
-public sealed partial class MainViewModel : ObservableObject
+public sealed partial class MainViewModel : ObservableObject, INavigator
 {
     private readonly ILogger<MainViewModel> _logger;
 
@@ -19,15 +20,15 @@ public sealed partial class MainViewModel : ObservableObject
 
         NavigationItemViewModel Page<T>(string titleKey, string glyph)
             where T : notnull =>
-            new(titleKey, glyph, () => services.GetRequiredService<T>(), localizer);
+            new(titleKey, glyph, typeof(T), () => services.GetRequiredService<T>(), localizer);
 
         NavigationItemViewModel Placeholder(string titleKey, string glyph) =>
-            new(titleKey, glyph, () => new PlaceholderViewModel(titleKey, glyph, localizer), localizer);
+            new(titleKey, glyph, typeof(PlaceholderViewModel), () => new PlaceholderViewModel(titleKey, glyph, localizer), localizer);
 
         MenuItems =
         [
             Page<DashboardViewModel>("Nav_Dashboard", ""),
-            Placeholder("Nav_Diagnostics", ""),
+            Page<DiagnosticsViewModel>("Nav_Diagnostics", ""),
             Placeholder("Nav_Monitoring", ""),
             Placeholder("Nav_Cleanup", ""),
             Placeholder("Nav_Startup", ""),
@@ -55,6 +56,16 @@ public sealed partial class MainViewModel : ObservableObject
 
     /// <summary>Открывает главный экран (Dashboard).</summary>
     public void Initialize() => MenuItems[0].IsSelected = true;
+
+    public void NavigateTo<TPageViewModel>()
+        where TPageViewModel : class
+    {
+        var item = MenuItems.Concat(FooterItems).FirstOrDefault(i => i.PageType == typeof(TPageViewModel));
+        if (item is not null)
+        {
+            item.IsSelected = true;
+        }
+    }
 
     private async void OnItemSelected(object? sender, EventArgs e)
     {

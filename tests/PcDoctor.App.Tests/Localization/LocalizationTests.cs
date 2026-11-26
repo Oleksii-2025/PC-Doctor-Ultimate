@@ -4,6 +4,7 @@ using PcDoctor.App.Localization;
 
 namespace PcDoctor.App.Tests.Localization;
 
+[Collection(LocalizerTestGroup.Name)]
 public partial class LocalizationTests
 {
     private static readonly string ResourcesDirectory = Path.Combine(RepositoryFiles.AppProjectDirectory, "Resources");

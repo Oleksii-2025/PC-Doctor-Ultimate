@@ -62,9 +62,6 @@
   <data name="Dashboard_RunCheck" xml:space="preserve">
     <value>Run check</value>
   </data>
-  <data name="Dashboard_RunCheck_Unavailable" xml:space="preserve">
-    <value>Diagnostics will be added in the next stage</value>
-  </data>
   <data name="Dashboard_Metric_Cpu" xml:space="preserve">
     <value>Processor</value>
   </data>
@@ -208,5 +205,290 @@
   </data>
   <data name="Error_Unhandled" xml:space="preserve">
     <value>An unexpected error occurred. Details were written to the log:</value>
+  </data>
+  <data name="Common_NoData" xml:space="preserve">
+    <value>no data</value>
+  </data>
+  <data name="Severity_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Severity_Info" xml:space="preserve">
+    <value>Information</value>
+  </data>
+  <data name="Severity_Warning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="Severity_Critical" xml:space="preserve">
+    <value>Critical</value>
+  </data>
+  <data name="Category_Cpu" xml:space="preserve">
+    <value>Processor</value>
+  </data>
+  <data name="Category_Memory" xml:space="preserve">
+    <value>Memory</value>
+  </data>
+  <data name="Category_Storage" xml:space="preserve">
+    <value>Disk space</value>
+  </data>
+  <data name="Category_DriveHealth" xml:space="preserve">
+    <value>Drive health</value>
+  </data>
+  <data name="Category_EventLog" xml:space="preserve">
+    <value>Windows event logs</value>
+  </data>
+  <data name="LogName_System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="LogName_Application" xml:space="preserve">
+    <value>Application</value>
+  </data>
+  <data name="MediaType_Ssd" xml:space="preserve">
+    <value>SSD</value>
+  </data>
+  <data name="MediaType_Hdd" xml:space="preserve">
+    <value>HDD</value>
+  </data>
+  <data name="MediaType_Scm" xml:space="preserve">
+    <value>SCM</value>
+  </data>
+  <data name="MediaType_Unknown" xml:space="preserve">
+    <value>unknown type</value>
+  </data>
+  <data name="Diagnostics_Title" xml:space="preserve">
+    <value>Diagnostics</value>
+  </data>
+  <data name="Diagnostics_Subtitle" xml:space="preserve">
+    <value>Checks processor, memory, disks and Windows logs. Read-only — nothing is changed or deleted.</value>
+  </data>
+  <data name="Diagnostics_Run" xml:space="preserve">
+    <value>Run check</value>
+  </data>
+  <data name="Diagnostics_RunAgain" xml:space="preserve">
+    <value>Check again</value>
+  </data>
+  <data name="Diagnostics_Running" xml:space="preserve">
+    <value>Checking…</value>
+  </data>
+  <data name="Diagnostics_Progress" xml:space="preserve">
+    <value>{0} — {1} of {2}</value>
+  </data>
+  <data name="Diagnostics_LastCheck" xml:space="preserve">
+    <value>Last check: {0}</value>
+  </data>
+  <data name="Diagnostics_NeverRun" xml:space="preserve">
+    <value>No check has been run yet</value>
+  </data>
+  <data name="Diagnostics_Empty_Hint" xml:space="preserve">
+    <value>Click “Run check”. It takes a few seconds and changes nothing on your system.</value>
+  </data>
+  <data name="Diagnostics_Summary" xml:space="preserve">
+    <value>Critical: {0} · Warnings: {1} · OK: {2}</value>
+  </data>
+  <data name="Diagnostics_Recommendation" xml:space="preserve">
+    <value>Recommendation</value>
+  </data>
+  <data name="Diagnostics_Error" xml:space="preserve">
+    <value>The check could not be completed. Details were written to the log.</value>
+  </data>
+  <data name="Dashboard_LastCheck" xml:space="preserve">
+    <value>Last check: {0}</value>
+  </data>
+  <data name="Dashboard_Issues_Title" xml:space="preserve">
+    <value>Needs attention</value>
+  </data>
+  <data name="Dashboard_Issues_None" xml:space="preserve">
+    <value>No problems found. Your PC is in good condition.</value>
+  </data>
+  <data name="Dashboard_ShowDetails" xml:space="preserve">
+    <value>All results</value>
+  </data>
+  <data name="Check_Failed_Title" xml:space="preserve">
+    <value>Check could not run</value>
+  </data>
+  <data name="Check_Failed_Detail" xml:space="preserve">
+    <value>An error occurred while checking “{0}”. Details were written to the app log.</value>
+  </data>
+  <data name="Cpu_Ok_Title" xml:space="preserve">
+    <value>Processor load is normal</value>
+  </data>
+  <data name="Cpu_Detail" xml:space="preserve">
+    <value>Average load during the check: {0}.</value>
+  </data>
+  <data name="Cpu_DetailWithTop" xml:space="preserve">
+    <value>Average load during the check: {0}. Most active: {1}.</value>
+  </data>
+  <data name="Cpu_High_Title" xml:space="preserve">
+    <value>High processor load</value>
+  </data>
+  <data name="Cpu_High_Recommendation" xml:space="preserve">
+    <value>If your PC feels slow, close programs you don&apos;t need or check Task Manager. Short spikes of high load are normal.</value>
+  </data>
+  <data name="Memory_Detail" xml:space="preserve">
+    <value>{0} of {1} in use ({2}).</value>
+  </data>
+  <data name="Memory_Ok_Title" xml:space="preserve">
+    <value>Memory usage is normal</value>
+  </data>
+  <data name="Memory_High_Title" xml:space="preserve">
+    <value>High memory usage</value>
+  </data>
+  <data name="Memory_High_Recommendation" xml:space="preserve">
+    <value>Close unused programs and browser tabs. If memory is always this full, consider adding more RAM.</value>
+  </data>
+  <data name="Memory_Critical_Title" xml:space="preserve">
+    <value>Memory is almost full</value>
+  </data>
+  <data name="Memory_Critical_Recommendation" xml:space="preserve">
+    <value>Save your work and close programs you don&apos;t need: when memory runs out, Windows slows down and may close apps.</value>
+  </data>
+  <data name="DiskSpace_Detail" xml:space="preserve">
+    <value>{0} free of {1} ({2}).</value>
+  </data>
+  <data name="DiskSpace_Ok_Title" xml:space="preserve">
+    <value>Enough free space</value>
+  </data>
+  <data name="DiskSpace_Low_Title" xml:space="preserve">
+    <value>Running low on space</value>
+  </data>
+  <data name="DiskSpace_Low_Recommendation" xml:space="preserve">
+    <value>Remove files you don&apos;t need or move large files to another drive. Safe cleanup with preview will be available in the Cleanup section.</value>
+  </data>
+  <data name="DiskSpace_Critical_Title" xml:space="preserve">
+    <value>Drive is almost full</value>
+  </data>
+  <data name="DiskSpace_Critical_Recommendation" xml:space="preserve">
+    <value>Free up space as soon as possible: when space runs out, Windows becomes unstable and can&apos;t install updates.</value>
+  </data>
+  <data name="DiskSpace_Unavailable_Title" xml:space="preserve">
+    <value>Drive information unavailable</value>
+  </data>
+  <data name="DiskSpace_Unavailable_Detail" xml:space="preserve">
+    <value>Could not read information about drive {0}: it is not ready or access is denied.</value>
+  </data>
+  <data name="DriveHealth_Ok_Title" xml:space="preserve">
+    <value>Drive is healthy</value>
+  </data>
+  <data name="DriveHealth_Ok_Detail" xml:space="preserve">
+    <value>{0}, {1}, {2}. Windows reports the drive as healthy.</value>
+  </data>
+  <data name="DriveHealth_Warning_Title" xml:space="preserve">
+    <value>Drive needs attention</value>
+  </data>
+  <data name="DriveHealth_Warning_Detail" xml:space="preserve">
+    <value>{0}, {1}, {2}. Windows reports possible problems with this drive.</value>
+  </data>
+  <data name="DriveHealth_Warning_Recommendation" xml:space="preserve">
+    <value>Back up important data and check the drive with the manufacturer&apos;s utility.</value>
+  </data>
+  <data name="DriveHealth_Critical_Title" xml:space="preserve">
+    <value>Drive may fail soon</value>
+  </data>
+  <data name="DriveHealth_Critical_Detail" xml:space="preserve">
+    <value>{0}, {1}, {2}. Windows reports a fault or predicts that this drive will fail.</value>
+  </data>
+  <data name="DriveHealth_Critical_Recommendation" xml:space="preserve">
+    <value>Back up important data now and plan to replace the drive.</value>
+  </data>
+  <data name="DriveHealth_Unknown_Title" xml:space="preserve">
+    <value>Drive health unknown</value>
+  </data>
+  <data name="DriveHealth_Unknown_Detail" xml:space="preserve">
+    <value>{0}, {1}, {2}. The drive does not report its health to Windows.</value>
+  </data>
+  <data name="DriveHealth_Unavailable_Title" xml:space="preserve">
+    <value>Drive information unavailable</value>
+  </data>
+  <data name="DriveHealth_Unavailable_Detail" xml:space="preserve">
+    <value>The Windows storage management service did not respond. Other checks were completed.</value>
+  </data>
+  <data name="DriveCounters_NoAccess_Title" xml:space="preserve">
+    <value>Temperature and wear unavailable</value>
+  </data>
+  <data name="DriveCounters_NoAccess_Detail" xml:space="preserve">
+    <value>Windows provides this data only to apps running as administrator. The main drive health check was completed.</value>
+  </data>
+  <data name="DriveWear_Title" xml:space="preserve">
+    <value>Drive is heavily worn</value>
+  </data>
+  <data name="DriveWear_Detail" xml:space="preserve">
+    <value>Wear reported by the drive: {0}.</value>
+  </data>
+  <data name="DriveWear_Recommendation" xml:space="preserve">
+    <value>Back up important data and plan to replace the drive.</value>
+  </data>
+  <data name="DriveTemperature_Title" xml:space="preserve">
+    <value>Drive temperature is high</value>
+  </data>
+  <data name="DriveTemperature_Detail" xml:space="preserve">
+    <value>Current temperature: {0}.</value>
+  </data>
+  <data name="DriveTemperature_Recommendation" xml:space="preserve">
+    <value>Check cooling: make sure vents are not blocked or clogged with dust.</value>
+  </data>
+  <data name="Events_Ok_Title" xml:space="preserve">
+    <value>No serious system errors</value>
+  </data>
+  <data name="Events_Ok_Detail" xml:space="preserve">
+    <value>In the last {0} days the System log has no blue screens, disk errors, hardware errors or unexpected shutdowns.</value>
+  </data>
+  <data name="Events_BlueScreen_Title" xml:space="preserve">
+    <value>System crashes (blue screen)</value>
+  </data>
+  <data name="Events_BlueScreen_Detail" xml:space="preserve">
+    <value>Crashes: {0}, last on {1}.</value>
+  </data>
+  <data name="Events_BlueScreen_Recommendation" xml:space="preserve">
+    <value>Install Windows and driver updates. If crashes continue, check memory and drives.</value>
+  </data>
+  <data name="Events_DiskErrors_Title" xml:space="preserve">
+    <value>Disk or file system errors</value>
+  </data>
+  <data name="Events_DiskErrors_Detail" xml:space="preserve">
+    <value>Errors: {0}, last on {1}.</value>
+  </data>
+  <data name="Events_DiskErrors_Recommendation" xml:space="preserve">
+    <value>Back up important data and check your drives.</value>
+  </data>
+  <data name="Events_HardwareErrors_Title" xml:space="preserve">
+    <value>Hardware errors (WHEA)</value>
+  </data>
+  <data name="Events_HardwareErrors_Detail" xml:space="preserve">
+    <value>Errors: {0}, last on {1}. Windows logged hardware errors (processor, memory or PCIe bus).</value>
+  </data>
+  <data name="Events_HardwareErrors_Recommendation" xml:space="preserve">
+    <value>Update BIOS/UEFI and chipset drivers. If errors continue, contact a service center.</value>
+  </data>
+  <data name="Events_UnexpectedShutdown_Title" xml:space="preserve">
+    <value>Unexpected shutdowns</value>
+  </data>
+  <data name="Events_UnexpectedShutdown_Detail" xml:space="preserve">
+    <value>Shutdowns: {0}, last on {1}. The PC turned off without shutting down properly.</value>
+  </data>
+  <data name="Events_UnexpectedShutdown_Recommendation" xml:space="preserve">
+    <value>If you didn&apos;t hold the power button, check the power supply and whether the device overheats.</value>
+  </data>
+  <data name="Events_AppCrashes_Title" xml:space="preserve">
+    <value>App crashes</value>
+  </data>
+  <data name="Events_AppCrashes_Detail" xml:space="preserve">
+    <value>In the last {0} days apps crashed or stopped responding {1} times. Most often: {2}.</value>
+  </data>
+  <data name="Events_AppCrashes_Recommendation" xml:space="preserve">
+    <value>Update or reinstall the app that crashes most often.</value>
+  </data>
+  <data name="Events_Other_Title" xml:space="preserve">
+    <value>Other logged errors</value>
+  </data>
+  <data name="Events_Other_Detail" xml:space="preserve">
+    <value>In the last {0} days: {1} error entries. Most often: {2}.</value>
+  </data>
+  <data name="Events_Other_Recommendation" xml:space="preserve">
+    <value>These entries usually don&apos;t affect your PC. Look into them only if you notice problems.</value>
+  </data>
+  <data name="Events_Unavailable_Title" xml:space="preserve">
+    <value>Log unavailable</value>
+  </data>
+  <data name="Events_Unavailable_Detail" xml:space="preserve">
+    <value>Could not read the “{0}” log. Other checks were completed.</value>
   </data>
 </root>

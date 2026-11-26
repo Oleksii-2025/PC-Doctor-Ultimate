@@ -6,6 +6,7 @@
              xmlns:l="clr-namespace:PcDoctor.App.Localization"
              xmlns:vm="clr-namespace:PcDoctor.App.ViewModels"
              xmlns:controls="clr-namespace:PcDoctor.App.Controls"
+             xmlns:conv="clr-namespace:PcDoctor.App.Converters"
              xmlns:diag="clr-namespace:PcDoctor.Core.Diagnostics;assembly=PcDoctor.Core"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance Type=vm:DashboardViewModel}"
@@ -13,6 +14,7 @@
 
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+        <conv:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibility" />
     </UserControl.Resources>
 
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
@@ -92,21 +94,58 @@
                                    FontFamily="{StaticResource DisplayFont}" FontSize="22" FontWeight="SemiBold"
                                    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                    Text="{Binding ScoreStatus}" />
+                        <!-- До первой проверки — подсказка, после — итог и время проверки -->
                         <TextBlock Style="{StaticResource CaptionStyle}" FontSize="13" Margin="0,8,0,0" MaxWidth="560"
                                    HorizontalAlignment="Left"
-                                   Text="{l:Loc Dashboard_Score_Hint}" />
+                                   Text="{l:Loc Dashboard_Score_Hint}">
+                            <TextBlock.Visibility>
+                                <Binding Path="HasScore" Converter="{StaticResource InverseBoolToVisibility}" />
+                            </TextBlock.Visibility>
+                        </TextBlock>
+                        <StackPanel Visibility="{Binding HasScore, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Style="{StaticResource CaptionStyle}" FontSize="13" Margin="0,8,0,0" Text="{Binding Session.SummaryText}" />
+                            <TextBlock Style="{StaticResource CaptionStyle}" FontSize="13" Margin="0,4,0,0" Text="{Binding Session.LastCheckText}" />
+                        </StackPanel>
+                        <!-- Прогресс проверки -->
+                        <StackPanel Margin="0,12,0,0" MaxWidth="560" HorizontalAlignment="Stretch"
+                                    Visibility="{Binding Session.IsRunning, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Style="{StaticResource CaptionStyle}" FontSize="13" Text="{Binding Session.ProgressText}" />
+                            <ProgressBar Margin="0,8,0,0" Height="4" Minimum="0" Maximum="100" Value="{Binding Session.ProgressValue, Mode=OneWay}" />
+                        </StackPanel>
                     </StackPanel>
 
                     <Button Grid.Column="2" VerticalAlignment="Center"
                             Padding="20,8"
                             Style="{DynamicResource AccentButtonStyle}"
                             Tag="&#xE768;"
-                            Content="{l:Loc Dashboard_RunCheck}"
+                            Content="{Binding Session.RunButtonText}"
                             ContentTemplate="{StaticResource IconButtonContentTemplate}"
-                            Command="{Binding RunCheckCommand}"
-                            ToolTipService.ShowOnDisabled="True"
-                            ToolTip="{l:Loc Dashboard_RunCheck_Unavailable}" />
+                            Command="{Binding Session.RunCommand}" />
                 </Grid>
+            </Border>
+
+            <!-- Главные проблемы после проверки -->
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16"
+                    Visibility="{Binding HasScore, Converter={StaticResource BoolToVisibility}}">
+                <StackPanel>
+                    <Grid Margin="0,0,0,4">
+                        <TextBlock Style="{StaticResource SectionTitleStyle}" VerticalAlignment="Center" Text="{l:Loc Dashboard_Issues_Title}" />
+                        <Button HorizontalAlignment="Right" Padding="12,5"
+                                Tag="&#xE8A9;"
+                                Content="{l:Loc Dashboard_ShowDetails}"
+                                ContentTemplate="{StaticResource IconButtonContentTemplate}"
+                                Command="{Binding ShowDetailsCommand}" />
+                    </Grid>
+                    <ItemsControl ItemsSource="{Binding TopIssues}" ItemTemplate="{StaticResource ResultItemTemplate}" />
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,4">
+                        <StackPanel.Visibility>
+                            <Binding Path="HasIssues" Converter="{StaticResource InverseBoolToVisibility}" />
+                        </StackPanel.Visibility>
+                        <TextBlock Style="{StaticResource IconStyle}" FontSize="18" Margin="0,0,10,0"
+                                   Foreground="{DynamicResource SystemFillColorSuccessBrush}" Text="&#xEC61;" />
+                        <TextBlock Style="{StaticResource BodyStyle}" Text="{l:Loc Dashboard_Issues_None}" />
+                    </StackPanel>
+                </StackPanel>
             </Border>
 
             <!-- Ключевые показатели -->

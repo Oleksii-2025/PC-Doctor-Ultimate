@@ -1,10 +1,14 @@
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
+using PcDoctor.App.Diagnostics;
 using PcDoctor.App.Localization;
+using PcDoctor.App.Services;
 using PcDoctor.Application.Dashboard;
 using PcDoctor.Core.Diagnostics;
+using PcDoctor.Core.SystemInfo;
 
 namespace PcDoctor.App.ViewModels;
 
@@ -19,26 +23,47 @@ public sealed record MetricTile(string Glyph, string Title, string Value, string
 public sealed record InfoRow(string Label, string Value);
 
 /// <summary>
-/// Главный экран: оценка состояния, ключевые показатели и сведения о системе.
+/// Главный экран: оценка состояния, главные проблемы, ключевые показатели и сведения о системе.
 /// </summary>
 public sealed partial class DashboardViewModel : ObservableObject, INavigationAware
 {
+    private const int MaxIssuesOnDashboard = 4;
+
     private readonly IDashboardService _dashboardService;
     private readonly Localizer _localizer;
+    private readonly INavigator _navigator;
     private readonly ILogger<DashboardViewModel> _logger;
-    private DashboardSnapshot? _snapshot;
+    private SystemOverview? _overview;
 
-    public DashboardViewModel(IDashboardService dashboardService, Localizer localizer, ILogger<DashboardViewModel> logger)
+    public DashboardViewModel(
+        IDashboardService dashboardService,
+        DiagnosticsSessionViewModel session,
+        Localizer localizer,
+        INavigator navigator,
+        ILogger<DashboardViewModel> logger)
     {
         _dashboardService = dashboardService;
         _localizer = localizer;
+        _navigator = navigator;
         _logger = logger;
-        localizer.CultureChanged += (_, _) => ApplySnapshot();
+        Session = session;
+
+        session.PropertyChanged += OnSessionChanged;
+        localizer.CultureChanged += (_, _) =>
+        {
+            ApplyOverview();
+            ApplyReport();
+        };
+        ApplyReport();
     }
+
+    public DiagnosticsSessionViewModel Session { get; }
 
     public ObservableCollection<MetricTile> Metrics { get; } = [];
 
     public ObservableCollection<InfoRow> SystemInfo { get; } = [];
+
+    public ObservableCollection<ResultItem> TopIssues { get; } = [];
 
     [ObservableProperty]
     public partial bool IsLoading { get; private set; }
@@ -48,6 +73,9 @@ public sealed partial class DashboardViewModel : ObservableObject, INavigationAw
 
     [ObservableProperty]
     public partial bool HasScore { get; private set; }
+
+    [ObservableProperty]
+    public partial bool HasIssues { get; private set; }
 
     /// <summary>Оценка 0–100 для индикатора; 0, если проверки не было.</summary>
     [ObservableProperty]
@@ -64,7 +92,7 @@ public sealed partial class DashboardViewModel : ObservableObject, INavigationAw
 
     public async Task OnNavigatedToAsync()
     {
-        if (_snapshot is null)
+        if (_overview is null)
         {
             await RefreshAsync().ConfigureAwait(true);
         }
@@ -77,8 +105,10 @@ public sealed partial class DashboardViewModel : ObservableObject, INavigationAw
         HasError = false;
         try
         {
-            _snapshot = await _dashboardService.GetSnapshotAsync().ConfigureAwait(true);
-            ApplySnapshot();
+            var snapshot = await _dashboardService.GetSnapshotAsync().ConfigureAwait(true);
+            _overview = snapshot.Overview;
+            ApplyOverview();
+            await Session.LoadAsync().ConfigureAwait(true);
         }
 #pragma warning disable CA1031 // Ошибку показываем пользователю и пишем в журнал.
         catch (Exception ex)
@@ -93,26 +123,25 @@ public sealed partial class DashboardViewModel : ObservableObject, INavigationAw
         }
     }
 
-    /// <summary>Запуск диагностики появится на этапе 2.</summary>
-    [RelayCommand(CanExecute = nameof(CanRunCheck))]
-    private static void RunCheck()
+    [RelayCommand]
+    private void ShowDetails() => _navigator.NavigateTo<DiagnosticsViewModel>();
+
+    private void OnSessionChanged(object? sender, PropertyChangedEventArgs e)
     {
+        if (e.PropertyName == nameof(DiagnosticsSessionViewModel.Report))
+        {
+            ApplyReport();
+        }
     }
 
-    private static bool CanRunCheck() => false;
-
-    private void ApplySnapshot()
+    private void ApplyReport()
     {
-        if (_snapshot is null)
-        {
-            return;
-        }
-
         var loc = _localizer;
-        var overview = _snapshot.Overview;
+        TopIssues.Clear();
 
-        if (_snapshot.HealthScore is { } score)
+        if (Session.Report is { } report)
         {
+            var score = report.Score;
             HasScore = true;
             ScoreValue = score.Value;
             ScoreText = score.Value.ToString(loc.Culture);
@@ -123,6 +152,11 @@ public sealed partial class DashboardViewModel : ObservableObject, INavigationAw
                 Severity.Warning => "Score_Attention",
                 _ => "Score_Critical",
             }];
+
+            foreach (var issue in report.Issues.Take(MaxIssuesOnDashboard))
+            {
+                TopIssues.Add(Session.Formatter.Format(issue));
+            }
         }
         else
         {
@@ -132,6 +166,19 @@ public sealed partial class DashboardViewModel : ObservableObject, INavigationAw
             ScoreSeverity = null;
             ScoreStatus = loc["Dashboard_Score_NotChecked"];
         }
+
+        HasIssues = TopIssues.Count > 0;
+    }
+
+    private void ApplyOverview()
+    {
+        if (_overview is null)
+        {
+            return;
+        }
+
+        var loc = _localizer;
+        var overview = _overview;
 
         Metrics.Clear();
         Metrics.Add(new MetricTile(
@@ -152,7 +199,7 @@ public sealed partial class DashboardViewModel : ObservableObject, INavigationAw
             Metrics.Add(new MetricTile(
                 "",
                 $"{loc["Dashboard_Metric_SystemDrive"]} {drive.Name.TrimEnd('\\')}",
-                $"{drive.UsedPercent.ToString("0", loc.Culture)} %",
+                (drive.UsedPercent / 100).ToString("P0", loc.Culture),
                 loc.Format("Dashboard_Drive_Caption", loc.FormatBytes(drive.FreeBytes), loc.FormatBytes(drive.TotalBytes)),
                 drive.UsedPercent));
         }

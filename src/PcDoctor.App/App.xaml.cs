@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Threading;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using PcDoctor.App.Diagnostics;
 using PcDoctor.App.Localization;
 using PcDoctor.App.Services;
 using PcDoctor.App.ViewModels;
@@ -100,11 +101,16 @@ public partial class App
         builder.Services.AddSingleton(Localizer.Instance);
         builder.Services.AddSingleton<ThemeService>();
         builder.Services.AddSingleton<PreferencesService>();
+        builder.Services.AddSingleton<IUiDispatcher, WpfUiDispatcher>();
+        builder.Services.AddSingleton<CheckResultFormatter>();
         builder.Services.AddSingleton<MainViewModel>();
+        builder.Services.AddSingleton<INavigator>(sp => sp.GetRequiredService<MainViewModel>());
         builder.Services.AddSingleton<MainWindow>();
 
         // Страницы
+        builder.Services.AddSingleton<DiagnosticsSessionViewModel>();
         builder.Services.AddSingleton<DashboardViewModel>();
+        builder.Services.AddSingleton<DiagnosticsViewModel>();
         builder.Services.AddSingleton<SettingsViewModel>();
 
         return builder.Build();

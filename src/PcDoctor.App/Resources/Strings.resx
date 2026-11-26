@@ -62,9 +62,6 @@
   <data name="Dashboard_RunCheck" xml:space="preserve">
     <value>Запустить проверку</value>
   </data>
-  <data name="Dashboard_RunCheck_Unavailable" xml:space="preserve">
-    <value>Диагностика будет добавлена на следующем этапе</value>
-  </data>
   <data name="Dashboard_Metric_Cpu" xml:space="preserve">
     <value>Процессор</value>
   </data>
@@ -208,5 +205,290 @@
   </data>
   <data name="Error_Unhandled" xml:space="preserve">
     <value>Произошла непредвиденная ошибка. Подробности записаны в журнал:</value>
+  </data>
+  <data name="Common_NoData" xml:space="preserve">
+    <value>нет данных</value>
+  </data>
+  <data name="Severity_Ok" xml:space="preserve">
+    <value>В норме</value>
+  </data>
+  <data name="Severity_Info" xml:space="preserve">
+    <value>Информация</value>
+  </data>
+  <data name="Severity_Warning" xml:space="preserve">
+    <value>Предупреждение</value>
+  </data>
+  <data name="Severity_Critical" xml:space="preserve">
+    <value>Критично</value>
+  </data>
+  <data name="Category_Cpu" xml:space="preserve">
+    <value>Процессор</value>
+  </data>
+  <data name="Category_Memory" xml:space="preserve">
+    <value>Оперативная память</value>
+  </data>
+  <data name="Category_Storage" xml:space="preserve">
+    <value>Свободное место на дисках</value>
+  </data>
+  <data name="Category_DriveHealth" xml:space="preserve">
+    <value>Состояние накопителей</value>
+  </data>
+  <data name="Category_EventLog" xml:space="preserve">
+    <value>Журналы Windows</value>
+  </data>
+  <data name="LogName_System" xml:space="preserve">
+    <value>Система</value>
+  </data>
+  <data name="LogName_Application" xml:space="preserve">
+    <value>Приложение</value>
+  </data>
+  <data name="MediaType_Ssd" xml:space="preserve">
+    <value>SSD</value>
+  </data>
+  <data name="MediaType_Hdd" xml:space="preserve">
+    <value>HDD</value>
+  </data>
+  <data name="MediaType_Scm" xml:space="preserve">
+    <value>SCM</value>
+  </data>
+  <data name="MediaType_Unknown" xml:space="preserve">
+    <value>неизвестный тип</value>
+  </data>
+  <data name="Diagnostics_Title" xml:space="preserve">
+    <value>Диагностика</value>
+  </data>
+  <data name="Diagnostics_Subtitle" xml:space="preserve">
+    <value>Проверка процессора, памяти, дисков и журналов Windows. Только чтение — ничего не изменяется и не удаляется.</value>
+  </data>
+  <data name="Diagnostics_Run" xml:space="preserve">
+    <value>Запустить проверку</value>
+  </data>
+  <data name="Diagnostics_RunAgain" xml:space="preserve">
+    <value>Проверить снова</value>
+  </data>
+  <data name="Diagnostics_Running" xml:space="preserve">
+    <value>Выполняется проверка…</value>
+  </data>
+  <data name="Diagnostics_Progress" xml:space="preserve">
+    <value>{0} — {1} из {2}</value>
+  </data>
+  <data name="Diagnostics_LastCheck" xml:space="preserve">
+    <value>Последняя проверка: {0}</value>
+  </data>
+  <data name="Diagnostics_NeverRun" xml:space="preserve">
+    <value>Проверка ещё не выполнялась</value>
+  </data>
+  <data name="Diagnostics_Empty_Hint" xml:space="preserve">
+    <value>Нажмите «Запустить проверку». Это займёт несколько секунд и ничего не изменит в системе.</value>
+  </data>
+  <data name="Diagnostics_Summary" xml:space="preserve">
+    <value>Критично: {0} · Предупреждения: {1} · В норме: {2}</value>
+  </data>
+  <data name="Diagnostics_Recommendation" xml:space="preserve">
+    <value>Рекомендация</value>
+  </data>
+  <data name="Diagnostics_Error" xml:space="preserve">
+    <value>Проверку не удалось выполнить. Подробности записаны в журнал.</value>
+  </data>
+  <data name="Dashboard_LastCheck" xml:space="preserve">
+    <value>Последняя проверка: {0}</value>
+  </data>
+  <data name="Dashboard_Issues_Title" xml:space="preserve">
+    <value>Требует внимания</value>
+  </data>
+  <data name="Dashboard_Issues_None" xml:space="preserve">
+    <value>Проблем не обнаружено. Компьютер в хорошем состоянии.</value>
+  </data>
+  <data name="Dashboard_ShowDetails" xml:space="preserve">
+    <value>Все результаты</value>
+  </data>
+  <data name="Check_Failed_Title" xml:space="preserve">
+    <value>Проверка не выполнена</value>
+  </data>
+  <data name="Check_Failed_Detail" xml:space="preserve">
+    <value>При проверке раздела «{0}» произошла ошибка. Подробности записаны в журнал приложения.</value>
+  </data>
+  <data name="Cpu_Ok_Title" xml:space="preserve">
+    <value>Загрузка процессора в норме</value>
+  </data>
+  <data name="Cpu_Detail" xml:space="preserve">
+    <value>Средняя загрузка во время проверки: {0}.</value>
+  </data>
+  <data name="Cpu_DetailWithTop" xml:space="preserve">
+    <value>Средняя загрузка во время проверки: {0}. Больше всего ресурсов использовали: {1}.</value>
+  </data>
+  <data name="Cpu_High_Title" xml:space="preserve">
+    <value>Высокая загрузка процессора</value>
+  </data>
+  <data name="Cpu_High_Recommendation" xml:space="preserve">
+    <value>Если компьютер работает медленно, закройте программы, которые сейчас не нужны, или посмотрите нагрузку в Диспетчере задач. Кратковременная высокая нагрузка — это нормально.</value>
+  </data>
+  <data name="Memory_Detail" xml:space="preserve">
+    <value>Используется {0} из {1} ({2}).</value>
+  </data>
+  <data name="Memory_Ok_Title" xml:space="preserve">
+    <value>Оперативной памяти достаточно</value>
+  </data>
+  <data name="Memory_High_Title" xml:space="preserve">
+    <value>Высокое использование памяти</value>
+  </data>
+  <data name="Memory_High_Recommendation" xml:space="preserve">
+    <value>Закройте неиспользуемые программы и лишние вкладки браузера. Если память постоянно занята, стоит рассмотреть увеличение её объёма.</value>
+  </data>
+  <data name="Memory_Critical_Title" xml:space="preserve">
+    <value>Оперативная память почти закончилась</value>
+  </data>
+  <data name="Memory_Critical_Recommendation" xml:space="preserve">
+    <value>Сохраните работу и закройте ненужные программы: при нехватке памяти Windows сильно замедляется и может закрывать приложения.</value>
+  </data>
+  <data name="DiskSpace_Detail" xml:space="preserve">
+    <value>Свободно {0} из {1} ({2}).</value>
+  </data>
+  <data name="DiskSpace_Ok_Title" xml:space="preserve">
+    <value>Свободного места достаточно</value>
+  </data>
+  <data name="DiskSpace_Low_Title" xml:space="preserve">
+    <value>Заканчивается свободное место</value>
+  </data>
+  <data name="DiskSpace_Low_Recommendation" xml:space="preserve">
+    <value>Удалите ненужные файлы или перенесите крупные файлы на другой диск. Безопасная очистка с предварительным просмотром появится в разделе «Очистка».</value>
+  </data>
+  <data name="DiskSpace_Critical_Title" xml:space="preserve">
+    <value>Диск почти заполнен</value>
+  </data>
+  <data name="DiskSpace_Critical_Recommendation" xml:space="preserve">
+    <value>Освободите место как можно скорее: при нехватке места Windows работает нестабильно и не может устанавливать обновления.</value>
+  </data>
+  <data name="DiskSpace_Unavailable_Title" xml:space="preserve">
+    <value>Нет данных о диске</value>
+  </data>
+  <data name="DiskSpace_Unavailable_Detail" xml:space="preserve">
+    <value>Не удалось прочитать сведения о диске {0}: он не готов или нет доступа.</value>
+  </data>
+  <data name="DriveHealth_Ok_Title" xml:space="preserve">
+    <value>Накопитель исправен</value>
+  </data>
+  <data name="DriveHealth_Ok_Detail" xml:space="preserve">
+    <value>{0}, {1}, {2}. Windows сообщает, что накопитель исправен.</value>
+  </data>
+  <data name="DriveHealth_Warning_Title" xml:space="preserve">
+    <value>Накопитель требует внимания</value>
+  </data>
+  <data name="DriveHealth_Warning_Detail" xml:space="preserve">
+    <value>{0}, {1}, {2}. Windows сообщает о возможных проблемах с накопителем.</value>
+  </data>
+  <data name="DriveHealth_Warning_Recommendation" xml:space="preserve">
+    <value>Сделайте резервную копию важных данных и проверьте накопитель фирменной утилитой производителя.</value>
+  </data>
+  <data name="DriveHealth_Critical_Title" xml:space="preserve">
+    <value>Накопитель может скоро выйти из строя</value>
+  </data>
+  <data name="DriveHealth_Critical_Detail" xml:space="preserve">
+    <value>{0}, {1}, {2}. Windows сообщает о неисправности или прогнозирует отказ накопителя.</value>
+  </data>
+  <data name="DriveHealth_Critical_Recommendation" xml:space="preserve">
+    <value>Срочно сделайте резервную копию важных данных и запланируйте замену накопителя.</value>
+  </data>
+  <data name="DriveHealth_Unknown_Title" xml:space="preserve">
+    <value>Состояние накопителя неизвестно</value>
+  </data>
+  <data name="DriveHealth_Unknown_Detail" xml:space="preserve">
+    <value>{0}, {1}, {2}. Накопитель не сообщает Windows о своём состоянии.</value>
+  </data>
+  <data name="DriveHealth_Unavailable_Title" xml:space="preserve">
+    <value>Нет данных о накопителях</value>
+  </data>
+  <data name="DriveHealth_Unavailable_Detail" xml:space="preserve">
+    <value>Служба управления хранилищем Windows не ответила. Остальные проверки выполнены.</value>
+  </data>
+  <data name="DriveCounters_NoAccess_Title" xml:space="preserve">
+    <value>Температура и износ недоступны</value>
+  </data>
+  <data name="DriveCounters_NoAccess_Detail" xml:space="preserve">
+    <value>Windows предоставляет эти данные только программам с правами администратора. Основная проверка состояния накопителей выполнена.</value>
+  </data>
+  <data name="DriveWear_Title" xml:space="preserve">
+    <value>Накопитель сильно изношен</value>
+  </data>
+  <data name="DriveWear_Detail" xml:space="preserve">
+    <value>Износ по данным накопителя: {0}.</value>
+  </data>
+  <data name="DriveWear_Recommendation" xml:space="preserve">
+    <value>Сделайте резервную копию важных данных и запланируйте замену накопителя.</value>
+  </data>
+  <data name="DriveTemperature_Title" xml:space="preserve">
+    <value>Высокая температура накопителя</value>
+  </data>
+  <data name="DriveTemperature_Detail" xml:space="preserve">
+    <value>Текущая температура: {0}.</value>
+  </data>
+  <data name="DriveTemperature_Recommendation" xml:space="preserve">
+    <value>Проверьте охлаждение: не перекрыты ли вентиляционные отверстия, не забиты ли они пылью.</value>
+  </data>
+  <data name="Events_Ok_Title" xml:space="preserve">
+    <value>Серьёзных системных ошибок нет</value>
+  </data>
+  <data name="Events_Ok_Detail" xml:space="preserve">
+    <value>За последние {0} дн. в журнале «Система» нет синих экранов, ошибок дисков, аппаратных ошибок и неожиданных выключений.</value>
+  </data>
+  <data name="Events_BlueScreen_Title" xml:space="preserve">
+    <value>Критические сбои системы (синий экран)</value>
+  </data>
+  <data name="Events_BlueScreen_Detail" xml:space="preserve">
+    <value>Сбоев: {0}, последний — {1}.</value>
+  </data>
+  <data name="Events_BlueScreen_Recommendation" xml:space="preserve">
+    <value>Установите обновления Windows и драйверов. Если сбои повторяются, проверьте оперативную память и накопители.</value>
+  </data>
+  <data name="Events_DiskErrors_Title" xml:space="preserve">
+    <value>Ошибки диска или файловой системы</value>
+  </data>
+  <data name="Events_DiskErrors_Detail" xml:space="preserve">
+    <value>Ошибок: {0}, последняя — {1}.</value>
+  </data>
+  <data name="Events_DiskErrors_Recommendation" xml:space="preserve">
+    <value>Сделайте резервную копию важных данных и проверьте состояние накопителей.</value>
+  </data>
+  <data name="Events_HardwareErrors_Title" xml:space="preserve">
+    <value>Аппаратные ошибки (WHEA)</value>
+  </data>
+  <data name="Events_HardwareErrors_Detail" xml:space="preserve">
+    <value>Ошибок: {0}, последняя — {1}. Windows зарегистрировала ошибки оборудования (процессор, память или шина PCIe).</value>
+  </data>
+  <data name="Events_HardwareErrors_Recommendation" xml:space="preserve">
+    <value>Обновите BIOS/UEFI и драйверы чипсета. Если ошибки повторяются, обратитесь в сервисный центр.</value>
+  </data>
+  <data name="Events_UnexpectedShutdown_Title" xml:space="preserve">
+    <value>Неожиданные выключения</value>
+  </data>
+  <data name="Events_UnexpectedShutdown_Detail" xml:space="preserve">
+    <value>Выключений: {0}, последнее — {1}. Компьютер выключился без корректного завершения работы.</value>
+  </data>
+  <data name="Events_UnexpectedShutdown_Recommendation" xml:space="preserve">
+    <value>Если вы не выключали компьютер кнопкой питания, проверьте питание и не перегревается ли устройство.</value>
+  </data>
+  <data name="Events_AppCrashes_Title" xml:space="preserve">
+    <value>Сбои приложений</value>
+  </data>
+  <data name="Events_AppCrashes_Detail" xml:space="preserve">
+    <value>За последние {0} дн. приложения аварийно завершались или зависали {1} раз. Чаще всего: {2}.</value>
+  </data>
+  <data name="Events_AppCrashes_Recommendation" xml:space="preserve">
+    <value>Обновите или переустановите программу, которая чаще всего завершается с ошибкой.</value>
+  </data>
+  <data name="Events_Other_Title" xml:space="preserve">
+    <value>Прочие ошибки в журнале</value>
+  </data>
+  <data name="Events_Other_Detail" xml:space="preserve">
+    <value>За последние {0} дн.: {1} записей об ошибках. Чаще всего: {2}.</value>
+  </data>
+  <data name="Events_Other_Recommendation" xml:space="preserve">
+    <value>Обычно такие записи не влияют на работу компьютера. Обращайте на них внимание, только если есть заметные проблемы.</value>
+  </data>
+  <data name="Events_Unavailable_Title" xml:space="preserve">
+    <value>Журнал недоступен</value>
+  </data>
+  <data name="Events_Unavailable_Detail" xml:space="preserve">
+    <value>Не удалось прочитать журнал «{0}». Остальные проверки выполнены.</value>
   </data>
 </root>

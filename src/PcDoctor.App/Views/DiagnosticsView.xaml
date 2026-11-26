@@ -1,0 +1,88 @@
+<UserControl x:Class="PcDoctor.App.Views.DiagnosticsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:l="clr-namespace:PcDoctor.App.Localization"
+             xmlns:vm="clr-namespace:PcDoctor.App.ViewModels"
+             xmlns:dg="clr-namespace:PcDoctor.App.Diagnostics"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:DiagnosticsViewModel}"
+             d:DesignWidth="1000" d:DesignHeight="760">
+
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="36,28,36,36" MaxWidth="1280">
+
+            <!-- Заголовок и запуск -->
+            <Grid Margin="0,0,0,24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Margin="0,0,24,0">
+                    <TextBlock Style="{StaticResource PageTitleStyle}" Text="{l:Loc Diagnostics_Title}" />
+                    <TextBlock Style="{StaticResource PageSubtitleStyle}" TextWrapping="Wrap" Text="{l:Loc Diagnostics_Subtitle}" />
+                </StackPanel>
+                <Button Grid.Column="1" VerticalAlignment="Center" Padding="20,8"
+                        Style="{DynamicResource AccentButtonStyle}"
+                        Tag="&#xE768;"
+                        Content="{Binding Session.RunButtonText}"
+                        ContentTemplate="{StaticResource IconButtonContentTemplate}"
+                        Command="{Binding Session.RunCommand}" />
+            </Grid>
+
+            <!-- Состояние: прогресс или итог последней проверки -->
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,24">
+                <Grid>
+                    <StackPanel>
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Setter Property="Visibility" Value="Visible" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Session.IsRunning}" Value="True">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource IconStyle}" Margin="0,0,10,0" Text="&#xE823;" />
+                            <TextBlock Style="{StaticResource BodyStrongStyle}" Text="{Binding Session.LastCheckText}" />
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource CaptionStyle}" FontSize="13" Margin="26,6,0,0" Text="{Binding Session.SummaryText}" />
+                        <TextBlock Style="{StaticResource CaptionStyle}" FontSize="13" Margin="26,6,0,0"
+                                   Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                                   Text="{l:Loc Diagnostics_Error}"
+                                   Visibility="{Binding Session.HasError, Converter={StaticResource BoolToVisibility}}" />
+                    </StackPanel>
+
+                    <StackPanel Visibility="{Binding Session.IsRunning, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Style="{StaticResource BodyStrongStyle}" Text="{Binding Session.ProgressText}" />
+                        <ProgressBar Margin="0,12,0,0" Height="4" Minimum="0" Maximum="100" Value="{Binding Session.ProgressValue, Mode=OneWay}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Результаты по категориям -->
+            <ItemsControl ItemsSource="{Binding Groups}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type dg:ResultGroup}">
+                        <StackPanel Margin="0,0,0,20">
+                            <StackPanel Orientation="Horizontal" Margin="2,0,0,8">
+                                <TextBlock Style="{StaticResource IconStyle}" Margin="0,0,10,0" Text="{Binding Glyph}" />
+                                <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{Binding Title}" />
+                            </StackPanel>
+                            <Border Style="{StaticResource CardStyle}" Padding="20,8">
+                                <ItemsControl ItemsSource="{Binding Items}" ItemTemplate="{StaticResource ResultItemTemplate}" />
+                            </Border>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -12,12 +12,13 @@ public sealed partial class NavigationItemViewModel : ObservableObject
     private readonly Localizer _localizer;
     private readonly Lazy<object> _page;
 
-    public NavigationItemViewModel(string titleKey, string glyph, Func<object> pageFactory, Localizer localizer)
+    public NavigationItemViewModel(string titleKey, string glyph, Type pageType, Func<object> pageFactory, Localizer localizer)
     {
         _titleKey = titleKey;
         _localizer = localizer;
         _page = new Lazy<object>(pageFactory);
         Glyph = glyph;
+        PageType = pageType;
         localizer.CultureChanged += (_, _) => OnPropertyChanged(nameof(Title));
     }
 
@@ -27,6 +28,9 @@ public sealed partial class NavigationItemViewModel : ObservableObject
 
     /// <summary>Символ шрифта Segoe Fluent Icons.</summary>
     public string Glyph { get; }
+
+    /// <summary>Тип ViewModel страницы — для программной навигации.</summary>
+    public Type PageType { get; }
 
     public object Page => _page.Value;
 

@@ -30,5 +30,17 @@ internal static class Migrations
 
             CREATE INDEX ix_audit_log_timestamp ON audit_log (timestamp_utc);
             """),
+
+        new(2, "Diagnostic runs history", """
+            CREATE TABLE diagnostic_runs (
+                id             INTEGER PRIMARY KEY AUTOINCREMENT,
+                started_utc    TEXT NOT NULL,
+                completed_utc  TEXT NOT NULL,
+                score          INTEGER NOT NULL,
+                results_json   TEXT NOT NULL
+            );
+
+            CREATE INDEX ix_diagnostic_runs_completed ON diagnostic_runs (completed_utc);
+            """),
     ];
 }

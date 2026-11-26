@@ -1,6 +1,7 @@
 using Microsoft.Win32;
 using PcDoctor.Core.Abstractions;
 using PcDoctor.Core.SystemInfo;
+using PcDoctor.Infrastructure.Native;
 
 namespace PcDoctor.Infrastructure.SystemInfo;
 
@@ -22,7 +23,7 @@ public sealed class BasicSystemOverviewProvider : ISystemOverviewProvider
             Is64BitOs: Environment.Is64BitOperatingSystem,
             LogicalProcessorCount: Environment.ProcessorCount,
             Uptime: TimeSpan.FromMilliseconds(Environment.TickCount64),
-            TotalMemoryBytes: GC.GetGCMemoryInfo().TotalAvailableMemoryBytes,
+            TotalMemoryBytes: (long)NativeMethods.GetMemoryStatus().TotalPhys,
             SystemDrive: GetSystemDrive());
 
         return Task.FromResult(overview);

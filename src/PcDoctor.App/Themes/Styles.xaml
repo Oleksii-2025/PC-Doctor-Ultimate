@@ -1,5 +1,6 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:diag="clr-namespace:PcDoctor.Core.Diagnostics;assembly=PcDoctor.Core">
 
     <!--
         Общие стили приложения поверх встроенной Fluent-темы WPF (Windows 11).
@@ -63,6 +64,69 @@
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
     </Style>
+
+    <!-- Значок уровня важности; DataContext должен иметь свойство Severity -->
+    <Style x:Key="SeverityIconStyle" TargetType="TextBlock" BasedOn="{StaticResource IconStyle}">
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="Text" Value="&#xF167;" />
+        <Setter Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+        <Setter Property="ToolTip" Value="{Binding SeverityLabel}" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Severity}" Value="{x:Static diag:Severity.Ok}">
+                <Setter Property="Text" Value="&#xEC61;" />
+                <Setter Property="Foreground" Value="{DynamicResource SystemFillColorSuccessBrush}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Severity}" Value="{x:Static diag:Severity.Warning}">
+                <Setter Property="Text" Value="&#xE7BA;" />
+                <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Severity}" Value="{x:Static diag:Severity.Critical}">
+                <Setter Property="Text" Value="&#xEB90;" />
+                <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Шаблон результата проверки: значок, заголовок, объект, описание, рекомендация -->
+    <DataTemplate x:Key="ResultItemTemplate">
+        <Grid Margin="0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="32" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Style="{StaticResource SeverityIconStyle}" VerticalAlignment="Top" Margin="0,1,0,0" />
+            <StackPanel Grid.Column="1">
+                <WrapPanel>
+                    <TextBlock Style="{StaticResource BodyStrongStyle}" Text="{Binding Title}" Margin="0,0,10,0" />
+                    <TextBlock Style="{StaticResource CaptionStyle}" FontSize="13" VerticalAlignment="Bottom"
+                               Text="{Binding Subject}" />
+                </WrapPanel>
+                <TextBlock Style="{StaticResource CaptionStyle}" FontSize="13" Margin="0,4,0,0" Text="{Binding Detail}" />
+                <Border Margin="0,8,0,0" Padding="12,8" CornerRadius="4"
+                        Background="{DynamicResource SubtleFillColorSecondaryBrush}">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding HasRecommendation}" Value="True">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Style="{StaticResource IconStyle}" FontSize="14" VerticalAlignment="Top" Margin="0,2,8,0"
+                                   Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" Text="&#xEA80;" />
+                        <TextBlock Grid.Column="1" Style="{StaticResource BodyStyle}" FontSize="13" Text="{Binding Recommendation}" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </DataTemplate>
 
     <!-- Карточка (как в Параметрах Windows 11) -->
     <Style x:Key="CardStyle" TargetType="Border">

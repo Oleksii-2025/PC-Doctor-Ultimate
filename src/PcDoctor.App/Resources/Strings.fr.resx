@@ -62,9 +62,6 @@
   <data name="Dashboard_RunCheck" xml:space="preserve">
     <value>Lancer la vérification</value>
   </data>
-  <data name="Dashboard_RunCheck_Unavailable" xml:space="preserve">
-    <value>Le diagnostic sera ajouté à la prochaine étape</value>
-  </data>
   <data name="Dashboard_Metric_Cpu" xml:space="preserve">
     <value>Processeur</value>
   </data>
@@ -208,5 +205,290 @@
   </data>
   <data name="Error_Unhandled" xml:space="preserve">
     <value>Une erreur inattendue s&apos;est produite. Les détails ont été consignés dans le journal :</value>
+  </data>
+  <data name="Common_NoData" xml:space="preserve">
+    <value>aucune donnée</value>
+  </data>
+  <data name="Severity_Ok" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Severity_Info" xml:space="preserve">
+    <value>Information</value>
+  </data>
+  <data name="Severity_Warning" xml:space="preserve">
+    <value>Avertissement</value>
+  </data>
+  <data name="Severity_Critical" xml:space="preserve">
+    <value>Critique</value>
+  </data>
+  <data name="Category_Cpu" xml:space="preserve">
+    <value>Processeur</value>
+  </data>
+  <data name="Category_Memory" xml:space="preserve">
+    <value>Mémoire</value>
+  </data>
+  <data name="Category_Storage" xml:space="preserve">
+    <value>Espace disque</value>
+  </data>
+  <data name="Category_DriveHealth" xml:space="preserve">
+    <value>État des disques</value>
+  </data>
+  <data name="Category_EventLog" xml:space="preserve">
+    <value>Journaux Windows</value>
+  </data>
+  <data name="LogName_System" xml:space="preserve">
+    <value>Système</value>
+  </data>
+  <data name="LogName_Application" xml:space="preserve">
+    <value>Application</value>
+  </data>
+  <data name="MediaType_Ssd" xml:space="preserve">
+    <value>SSD</value>
+  </data>
+  <data name="MediaType_Hdd" xml:space="preserve">
+    <value>HDD</value>
+  </data>
+  <data name="MediaType_Scm" xml:space="preserve">
+    <value>SCM</value>
+  </data>
+  <data name="MediaType_Unknown" xml:space="preserve">
+    <value>type inconnu</value>
+  </data>
+  <data name="Diagnostics_Title" xml:space="preserve">
+    <value>Diagnostic</value>
+  </data>
+  <data name="Diagnostics_Subtitle" xml:space="preserve">
+    <value>Vérifie le processeur, la mémoire, les disques et les journaux Windows. Lecture seule — rien n&apos;est modifié ni supprimé.</value>
+  </data>
+  <data name="Diagnostics_Run" xml:space="preserve">
+    <value>Lancer la vérification</value>
+  </data>
+  <data name="Diagnostics_RunAgain" xml:space="preserve">
+    <value>Vérifier à nouveau</value>
+  </data>
+  <data name="Diagnostics_Running" xml:space="preserve">
+    <value>Vérification en cours…</value>
+  </data>
+  <data name="Diagnostics_Progress" xml:space="preserve">
+    <value>{0} — {1} sur {2}</value>
+  </data>
+  <data name="Diagnostics_LastCheck" xml:space="preserve">
+    <value>Dernière vérification : {0}</value>
+  </data>
+  <data name="Diagnostics_NeverRun" xml:space="preserve">
+    <value>Aucune vérification effectuée</value>
+  </data>
+  <data name="Diagnostics_Empty_Hint" xml:space="preserve">
+    <value>Cliquez sur « Lancer la vérification ». Cela prend quelques secondes et ne modifie rien sur votre système.</value>
+  </data>
+  <data name="Diagnostics_Summary" xml:space="preserve">
+    <value>Critique : {0} · Avertissements : {1} · Normal : {2}</value>
+  </data>
+  <data name="Diagnostics_Recommendation" xml:space="preserve">
+    <value>Recommandation</value>
+  </data>
+  <data name="Diagnostics_Error" xml:space="preserve">
+    <value>La vérification n&apos;a pas pu être effectuée. Les détails ont été consignés dans le journal.</value>
+  </data>
+  <data name="Dashboard_LastCheck" xml:space="preserve">
+    <value>Dernière vérification : {0}</value>
+  </data>
+  <data name="Dashboard_Issues_Title" xml:space="preserve">
+    <value>Points d&apos;attention</value>
+  </data>
+  <data name="Dashboard_Issues_None" xml:space="preserve">
+    <value>Aucun problème détecté. Votre PC est en bon état.</value>
+  </data>
+  <data name="Dashboard_ShowDetails" xml:space="preserve">
+    <value>Tous les résultats</value>
+  </data>
+  <data name="Check_Failed_Title" xml:space="preserve">
+    <value>Vérification non effectuée</value>
+  </data>
+  <data name="Check_Failed_Detail" xml:space="preserve">
+    <value>Une erreur s&apos;est produite lors de la vérification « {0} ». Les détails ont été consignés dans le journal de l&apos;application.</value>
+  </data>
+  <data name="Cpu_Ok_Title" xml:space="preserve">
+    <value>Charge du processeur normale</value>
+  </data>
+  <data name="Cpu_Detail" xml:space="preserve">
+    <value>Charge moyenne pendant la vérification : {0}.</value>
+  </data>
+  <data name="Cpu_DetailWithTop" xml:space="preserve">
+    <value>Charge moyenne pendant la vérification : {0}. Plus actifs : {1}.</value>
+  </data>
+  <data name="Cpu_High_Title" xml:space="preserve">
+    <value>Charge élevée du processeur</value>
+  </data>
+  <data name="Cpu_High_Recommendation" xml:space="preserve">
+    <value>Si votre PC est lent, fermez les programmes inutiles ou consultez le Gestionnaire des tâches. Des pics de charge brefs sont normaux.</value>
+  </data>
+  <data name="Memory_Detail" xml:space="preserve">
+    <value>{0} utilisés sur {1} ({2}).</value>
+  </data>
+  <data name="Memory_Ok_Title" xml:space="preserve">
+    <value>Utilisation de la mémoire normale</value>
+  </data>
+  <data name="Memory_High_Title" xml:space="preserve">
+    <value>Utilisation élevée de la mémoire</value>
+  </data>
+  <data name="Memory_High_Recommendation" xml:space="preserve">
+    <value>Fermez les programmes et onglets inutilisés. Si la mémoire est toujours aussi pleine, envisagez d&apos;en ajouter.</value>
+  </data>
+  <data name="Memory_Critical_Title" xml:space="preserve">
+    <value>Mémoire presque saturée</value>
+  </data>
+  <data name="Memory_Critical_Recommendation" xml:space="preserve">
+    <value>Enregistrez votre travail et fermez les programmes inutiles : quand la mémoire manque, Windows ralentit et peut fermer des applications.</value>
+  </data>
+  <data name="DiskSpace_Detail" xml:space="preserve">
+    <value>{0} libres sur {1} ({2}).</value>
+  </data>
+  <data name="DiskSpace_Ok_Title" xml:space="preserve">
+    <value>Espace libre suffisant</value>
+  </data>
+  <data name="DiskSpace_Low_Title" xml:space="preserve">
+    <value>Espace libre insuffisant</value>
+  </data>
+  <data name="DiskSpace_Low_Recommendation" xml:space="preserve">
+    <value>Supprimez les fichiers inutiles ou déplacez les gros fichiers vers un autre disque. Un nettoyage sécurisé avec aperçu sera disponible dans la section Nettoyage.</value>
+  </data>
+  <data name="DiskSpace_Critical_Title" xml:space="preserve">
+    <value>Disque presque plein</value>
+  </data>
+  <data name="DiskSpace_Critical_Recommendation" xml:space="preserve">
+    <value>Libérez de l&apos;espace dès que possible : sans espace libre, Windows devient instable et ne peut pas installer les mises à jour.</value>
+  </data>
+  <data name="DiskSpace_Unavailable_Title" xml:space="preserve">
+    <value>Informations sur le disque indisponibles</value>
+  </data>
+  <data name="DiskSpace_Unavailable_Detail" xml:space="preserve">
+    <value>Impossible de lire les informations du disque {0} : il n&apos;est pas prêt ou l&apos;accès est refusé.</value>
+  </data>
+  <data name="DriveHealth_Ok_Title" xml:space="preserve">
+    <value>Disque en bon état</value>
+  </data>
+  <data name="DriveHealth_Ok_Detail" xml:space="preserve">
+    <value>{0}, {1}, {2}. Windows indique que le disque est en bon état.</value>
+  </data>
+  <data name="DriveHealth_Warning_Title" xml:space="preserve">
+    <value>Le disque nécessite une attention</value>
+  </data>
+  <data name="DriveHealth_Warning_Detail" xml:space="preserve">
+    <value>{0}, {1}, {2}. Windows signale de possibles problèmes avec ce disque.</value>
+  </data>
+  <data name="DriveHealth_Warning_Recommendation" xml:space="preserve">
+    <value>Sauvegardez vos données importantes et vérifiez le disque avec l&apos;utilitaire du fabricant.</value>
+  </data>
+  <data name="DriveHealth_Critical_Title" xml:space="preserve">
+    <value>Le disque risque de tomber en panne</value>
+  </data>
+  <data name="DriveHealth_Critical_Detail" xml:space="preserve">
+    <value>{0}, {1}, {2}. Windows signale une panne ou prévoit une défaillance de ce disque.</value>
+  </data>
+  <data name="DriveHealth_Critical_Recommendation" xml:space="preserve">
+    <value>Sauvegardez immédiatement vos données importantes et prévoyez de remplacer le disque.</value>
+  </data>
+  <data name="DriveHealth_Unknown_Title" xml:space="preserve">
+    <value>État du disque inconnu</value>
+  </data>
+  <data name="DriveHealth_Unknown_Detail" xml:space="preserve">
+    <value>{0}, {1}, {2}. Le disque ne communique pas son état à Windows.</value>
+  </data>
+  <data name="DriveHealth_Unavailable_Title" xml:space="preserve">
+    <value>Informations sur les disques indisponibles</value>
+  </data>
+  <data name="DriveHealth_Unavailable_Detail" xml:space="preserve">
+    <value>Le service de gestion du stockage Windows n&apos;a pas répondu. Les autres vérifications ont été effectuées.</value>
+  </data>
+  <data name="DriveCounters_NoAccess_Title" xml:space="preserve">
+    <value>Température et usure indisponibles</value>
+  </data>
+  <data name="DriveCounters_NoAccess_Detail" xml:space="preserve">
+    <value>Windows ne fournit ces données qu&apos;aux applications exécutées en tant qu&apos;administrateur. La vérification principale des disques a été effectuée.</value>
+  </data>
+  <data name="DriveWear_Title" xml:space="preserve">
+    <value>Disque fortement usé</value>
+  </data>
+  <data name="DriveWear_Detail" xml:space="preserve">
+    <value>Usure signalée par le disque : {0}.</value>
+  </data>
+  <data name="DriveWear_Recommendation" xml:space="preserve">
+    <value>Sauvegardez vos données importantes et prévoyez de remplacer le disque.</value>
+  </data>
+  <data name="DriveTemperature_Title" xml:space="preserve">
+    <value>Température élevée du disque</value>
+  </data>
+  <data name="DriveTemperature_Detail" xml:space="preserve">
+    <value>Température actuelle : {0}.</value>
+  </data>
+  <data name="DriveTemperature_Recommendation" xml:space="preserve">
+    <value>Vérifiez le refroidissement : les aérations ne doivent pas être obstruées ni encrassées.</value>
+  </data>
+  <data name="Events_Ok_Title" xml:space="preserve">
+    <value>Aucune erreur système grave</value>
+  </data>
+  <data name="Events_Ok_Detail" xml:space="preserve">
+    <value>Au cours des {0} derniers jours, le journal Système ne contient ni écran bleu, ni erreur disque, ni erreur matérielle, ni arrêt inattendu.</value>
+  </data>
+  <data name="Events_BlueScreen_Title" xml:space="preserve">
+    <value>Plantages système (écran bleu)</value>
+  </data>
+  <data name="Events_BlueScreen_Detail" xml:space="preserve">
+    <value>Plantages : {0}, dernier le {1}.</value>
+  </data>
+  <data name="Events_BlueScreen_Recommendation" xml:space="preserve">
+    <value>Installez les mises à jour de Windows et des pilotes. Si les plantages persistent, vérifiez la mémoire et les disques.</value>
+  </data>
+  <data name="Events_DiskErrors_Title" xml:space="preserve">
+    <value>Erreurs de disque ou du système de fichiers</value>
+  </data>
+  <data name="Events_DiskErrors_Detail" xml:space="preserve">
+    <value>Erreurs : {0}, dernière le {1}.</value>
+  </data>
+  <data name="Events_DiskErrors_Recommendation" xml:space="preserve">
+    <value>Sauvegardez vos données importantes et vérifiez l&apos;état de vos disques.</value>
+  </data>
+  <data name="Events_HardwareErrors_Title" xml:space="preserve">
+    <value>Erreurs matérielles (WHEA)</value>
+  </data>
+  <data name="Events_HardwareErrors_Detail" xml:space="preserve">
+    <value>Erreurs : {0}, dernière le {1}. Windows a enregistré des erreurs matérielles (processeur, mémoire ou bus PCIe).</value>
+  </data>
+  <data name="Events_HardwareErrors_Recommendation" xml:space="preserve">
+    <value>Mettez à jour le BIOS/UEFI et les pilotes du chipset. Si les erreurs persistent, contactez un service après-vente.</value>
+  </data>
+  <data name="Events_UnexpectedShutdown_Title" xml:space="preserve">
+    <value>Arrêts inattendus</value>
+  </data>
+  <data name="Events_UnexpectedShutdown_Detail" xml:space="preserve">
+    <value>Arrêts : {0}, dernier le {1}. Le PC s&apos;est éteint sans arrêt correct.</value>
+  </data>
+  <data name="Events_UnexpectedShutdown_Recommendation" xml:space="preserve">
+    <value>Si vous n&apos;avez pas forcé l&apos;arrêt, vérifiez l&apos;alimentation et la surchauffe de l&apos;appareil.</value>
+  </data>
+  <data name="Events_AppCrashes_Title" xml:space="preserve">
+    <value>Plantages d&apos;applications</value>
+  </data>
+  <data name="Events_AppCrashes_Detail" xml:space="preserve">
+    <value>Au cours des {0} derniers jours, des applications ont planté ou cessé de répondre {1} fois. Le plus souvent : {2}.</value>
+  </data>
+  <data name="Events_AppCrashes_Recommendation" xml:space="preserve">
+    <value>Mettez à jour ou réinstallez l&apos;application qui plante le plus souvent.</value>
+  </data>
+  <data name="Events_Other_Title" xml:space="preserve">
+    <value>Autres erreurs enregistrées</value>
+  </data>
+  <data name="Events_Other_Detail" xml:space="preserve">
+    <value>Au cours des {0} derniers jours : {1} entrées d&apos;erreur. Le plus souvent : {2}.</value>
+  </data>
+  <data name="Events_Other_Recommendation" xml:space="preserve">
+    <value>Ces entrées n&apos;affectent généralement pas votre PC. Ne vous en préoccupez qu&apos;en cas de problème visible.</value>
+  </data>
+  <data name="Events_Unavailable_Title" xml:space="preserve">
+    <value>Journal indisponible</value>
+  </data>
+  <data name="Events_Unavailable_Detail" xml:space="preserve">
+    <value>Impossible de lire le journal « {0} ». Les autres vérifications ont été effectuées.</value>
   </data>
 </root>
