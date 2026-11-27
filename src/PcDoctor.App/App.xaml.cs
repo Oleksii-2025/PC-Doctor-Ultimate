@@ -64,6 +64,19 @@ public partial class App
                     MessageBoxImage.Warning);
             }
         }
+        catch (DatabaseBackupException ex)
+        {
+            // Без проверенной копии база не мигрирована и не изменена — работать с ней дальше нельзя.
+            Logger.Fatal(ex, "Database backup before migration failed; the database was not changed");
+            ShowError(Localizer.Instance.Format("Error_DatabaseBackupFailed", Environment.NewLine, ex.BackupDirectory ?? string.Empty));
+            Shutdown(1);
+        }
+        catch (DatabaseVersionTooNewException ex)
+        {
+            Logger.Fatal(ex, "Database was created by a newer version of the program; it was not changed");
+            ShowError(Localizer.Instance.Format("Error_DatabaseTooNew", Environment.NewLine, ex.DatabaseVersion, ex.SupportedVersion));
+            Shutdown(1);
+        }
 #pragma warning disable CA1031 // Любая ошибка запуска: сообщить пользователю и корректно завершиться.
         catch (Exception ex)
 #pragma warning restore CA1031

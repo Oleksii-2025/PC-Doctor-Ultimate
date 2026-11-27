@@ -11,6 +11,14 @@ public interface IDatabaseInitializer
     /// </summary>
     string? RecoveredBackupPath { get; }
 
+    /// <summary>
+    /// Проверенная резервная копия, созданная перед применением миграций при этом запуске.
+    /// <c>null</c> — миграции не понадобились (или база создана впервые).
+    /// </summary>
+    string? MigrationBackupPath { get; }
+
     /// <returns>Текущая версия схемы после инициализации.</returns>
+    /// <exception cref="DatabaseBackupException">Копию не удалось создать или проверить — миграции не применены.</exception>
+    /// <exception cref="DatabaseVersionTooNewException">База создана более новой версией программы — она не изменялась.</exception>
     Task<int> InitializeAsync(CancellationToken cancellationToken = default);
 }

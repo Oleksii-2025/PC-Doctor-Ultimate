@@ -197,6 +197,12 @@
   <data name="Settings_Version" xml:space="preserve">
     <value>Версия {0}</value>
   </data>
+  <data name="Error_DatabaseBackupFailed" xml:space="preserve">
+    <value>Перед обновлением базы данных не удалось создать и проверить резервную копию, поэтому база не изменялась.{0}{0}Проверьте свободное место на диске и доступ к папке резервных копий:{0}{1}{0}{0}Программа будет закрыта. Ваши данные не изменены.</value>
+  </data>
+  <data name="Error_DatabaseTooNew" xml:space="preserve">
+    <value>База данных создана более новой версией PC Doctor Ultimate (версия схемы {1}, эта версия программы поддерживает до {2}).{0}{0}Чтобы не повредить ваши данные, программа не будет изменять базу и закроется. Установите последнюю версию PC Doctor Ultimate.</value>
+  </data>
   <data name="Settings_Author" xml:space="preserve">
     <value>Автор: {0}</value>
   </data>

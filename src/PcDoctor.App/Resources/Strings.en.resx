@@ -197,6 +197,12 @@
   <data name="Settings_Version" xml:space="preserve">
     <value>Version {0}</value>
   </data>
+  <data name="Error_DatabaseBackupFailed" xml:space="preserve">
+    <value>A backup could not be created and verified before updating the database, so the database was not changed.{0}{0}Check the free disk space and access to the backup folder:{0}{1}{0}{0}The program will close. Your data has not been changed.</value>
+  </data>
+  <data name="Error_DatabaseTooNew" xml:space="preserve">
+    <value>The database was created by a newer version of PC Doctor Ultimate (schema version {1}, this version supports up to {2}).{0}{0}To protect your data, the program will not change the database and will close. Please install the latest version of PC Doctor Ultimate.</value>
+  </data>
   <data name="Settings_Author" xml:space="preserve">
     <value>Author: {0}</value>
   </data>

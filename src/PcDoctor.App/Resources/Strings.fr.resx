@@ -197,6 +197,12 @@
   <data name="Settings_Version" xml:space="preserve">
     <value>Version {0}</value>
   </data>
+  <data name="Error_DatabaseBackupFailed" xml:space="preserve">
+    <value>Impossible de créer et de vérifier une sauvegarde avant la mise à jour de la base de données : la base n&apos;a pas été modifiée.{0}{0}Vérifiez l&apos;espace disque libre et l&apos;accès au dossier de sauvegarde :{0}{1}{0}{0}Le programme va se fermer. Vos données n&apos;ont pas été modifiées.</value>
+  </data>
+  <data name="Error_DatabaseTooNew" xml:space="preserve">
+    <value>La base de données a été créée par une version plus récente de PC Doctor Ultimate (version du schéma {1}, cette version prend en charge jusqu&apos;à {2}).{0}{0}Pour protéger vos données, le programme ne modifiera pas la base et va se fermer. Installez la dernière version de PC Doctor Ultimate.</value>
+  </data>
   <data name="Settings_Author" xml:space="preserve">
     <value>Auteur : {0}</value>
   </data>
