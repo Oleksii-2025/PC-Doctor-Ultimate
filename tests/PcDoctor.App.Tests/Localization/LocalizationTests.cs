@@ -120,6 +120,43 @@ public partial class LocalizationTests
         {
             Assert.Contains($"ReportExportStatus_{name}", keys);
         }
+
+        // Журнал действий: категории, действия, результаты, причины и статусы экспорта.
+        foreach (var category in PcDoctor.App.ActionLog.ActionLogTextFormatter.KnownCategories)
+        {
+            Assert.Contains($"ActionLogCategory_{category}", keys);
+            foreach (var action in PcDoctor.App.ActionLog.ActionLogTextFormatter.KnownActions[category])
+            {
+                Assert.Contains($"ActionLogAction_{category}_{action}", keys);
+            }
+        }
+
+        foreach (var outcome in PcDoctor.App.ActionLog.ActionLogTextFormatter.KnownOutcomes)
+        {
+            Assert.Contains($"ActionLogOutcome_{outcome}", keys);
+        }
+
+        foreach (var reason in PcDoctor.App.ActionLog.ActionLogTextFormatter.KnownReasons)
+        {
+            Assert.Contains($"ActionLogReason_{reason}", keys);
+        }
+
+        foreach (var name in Enum.GetNames<PcDoctor.Application.ActionLog.ActionLogExportStatus>())
+        {
+            Assert.Contains($"ActionLogExportStatus_{name}", keys);
+        }
+    }
+
+    [Fact]
+    public void ActionLogReasons_CoverEveryFailureTheServicesRecord()
+    {
+        // Причины пишут экспорт PDF (статусы ReportExportStatus) и экспорт CSV/очистка журнала.
+        var recorded = Enum.GetNames<PcDoctor.Core.Reports.ReportExportStatus>()
+            .Concat(Enum.GetNames<PcDoctor.Application.ActionLog.ActionLogExportStatus>())
+            .Except(["Success", "OverwriteNotConfirmed", "Cancelled"])
+            .Append("Error");
+
+        Assert.Empty(recorded.Except(PcDoctor.App.ActionLog.ActionLogTextFormatter.KnownReasons));
     }
 
     [Theory]
@@ -175,6 +212,6 @@ public partial class LocalizationTests
 
     // loc["Key"], _localizer["Key"], Localizer.Instance["Key"], loc.Format("Key", ...), а также ключи
     // внутри switch-выражений индексатора: "Score_Good" и т.п. — по префиксам разделов.
-    [GeneratedRegex(@"(?:\[|Format\(|=>\s*|,\s*|\(\s*|\?\s*|:\s*)""((?:App|Nav|Dashboard|Score|Uptime|Unit|Placeholder|Settings|Error|Common|Cleanup|Diagnostics|Startup|StartupResult|History|Report|Duration)_[A-Za-z0-9_]+)""")]
+    [GeneratedRegex(@"(?:\[|Format\(|=>\s*|,\s*|\(\s*|\?\s*|:\s*)""((?:App|Nav|Dashboard|Score|Uptime|Unit|Settings|Error|Common|Cleanup|Diagnostics|Startup|StartupResult|History|Report|Duration|Monitoring|ActionLog|ActionLogExportStatus)_[A-Za-z0-9_]+)""")]
     private static partial Regex CodeKeyRegex();
 }

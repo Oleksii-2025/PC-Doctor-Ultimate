@@ -35,7 +35,7 @@
   <data name="Nav_CheckHistory" xml:space="preserve">
     <value>История</value>
   </data>
-  <data name="Nav_History" xml:space="preserve">
+  <data name="Nav_ActionLog" xml:space="preserve">
     <value>Журнал действий</value>
   </data>
   <data name="Nav_Settings" xml:space="preserve">
@@ -148,12 +148,6 @@
   </data>
   <data name="Unit_TB" xml:space="preserve">
     <value>ТБ</value>
-  </data>
-  <data name="Placeholder_Title" xml:space="preserve">
-    <value>Раздел в разработке</value>
-  </data>
-  <data name="Placeholder_Text" xml:space="preserve">
-    <value>Этот раздел появится в одной из следующих версий PC Doctor Ultimate.</value>
   </data>
   <data name="Settings_Title" xml:space="preserve">
     <value>Настройки</value>
@@ -1234,5 +1228,278 @@
   </data>
   <data name="Error_DatabaseRecovered" xml:space="preserve">
     <value>Файл базы данных был повреждён и не мог быть прочитан. Он не удалён и сохранён как копия:{0}{1}{0}{0}Создана новая база данных — история проверок начнётся заново.</value>
+  </data>
+  <data name="ActionLog_Title" xml:space="preserve">
+    <value>Журнал действий</value>
+  </data>
+  <data name="ActionLog_Subtitle" xml:space="preserve">
+    <value>Что приложение изменило на компьютере: очистка, автозагрузка, удаление проверок и отчёты. Результаты проверок — в разделе «История».</value>
+  </data>
+  <data name="ActionLog_Refresh" xml:space="preserve">
+    <value>Обновить</value>
+  </data>
+  <data name="ActionLog_Export" xml:space="preserve">
+    <value>Экспорт в CSV</value>
+  </data>
+  <data name="ActionLog_Export_Hint" xml:space="preserve">
+    <value>Сохранить показанные записи (с учётом фильтров, поиска и сортировки) в файл CSV</value>
+  </data>
+  <data name="ActionLog_Clear" xml:space="preserve">
+    <value>Очистить журнал</value>
+  </data>
+  <data name="ActionLog_Clear_Hint" xml:space="preserve">
+    <value>Удалить все записи журнала действий. История проверок и резервные копии не затрагиваются.</value>
+  </data>
+  <data name="ActionLog_Search" xml:space="preserve">
+    <value>Поиск по журналу</value>
+  </data>
+  <data name="ActionLog_Filter_Category" xml:space="preserve">
+    <value>Категория</value>
+  </data>
+  <data name="ActionLog_Filter_Outcome" xml:space="preserve">
+    <value>Результат</value>
+  </data>
+  <data name="ActionLog_Filter_Period" xml:space="preserve">
+    <value>Период</value>
+  </data>
+  <data name="ActionLog_Filter_AllCategories" xml:space="preserve">
+    <value>Все категории</value>
+  </data>
+  <data name="ActionLog_Filter_AllOutcomes" xml:space="preserve">
+    <value>Все результаты</value>
+  </data>
+  <data name="ActionLog_Period_All" xml:space="preserve">
+    <value>За всё время</value>
+  </data>
+  <data name="ActionLog_Period_Today" xml:space="preserve">
+    <value>Сегодня</value>
+  </data>
+  <data name="ActionLog_Period_Last7Days" xml:space="preserve">
+    <value>За 7 дней</value>
+  </data>
+  <data name="ActionLog_Period_Last30Days" xml:space="preserve">
+    <value>За 30 дней</value>
+  </data>
+  <data name="ActionLog_Sort" xml:space="preserve">
+    <value>Сортировка</value>
+  </data>
+  <data name="ActionLog_Sort_Newest" xml:space="preserve">
+    <value>Сначала новые</value>
+  </data>
+  <data name="ActionLog_Sort_Oldest" xml:space="preserve">
+    <value>Сначала старые</value>
+  </data>
+  <data name="ActionLog_Sort_Category" xml:space="preserve">
+    <value>По категории</value>
+  </data>
+  <data name="ActionLog_Sort_Outcome" xml:space="preserve">
+    <value>Сначала ошибки</value>
+  </data>
+  <data name="ActionLog_ResetFilters" xml:space="preserve">
+    <value>Сбросить фильтры и поиск</value>
+  </data>
+  <data name="ActionLog_Count" xml:space="preserve">
+    <value>Записей: {0}</value>
+  </data>
+  <data name="ActionLog_CountFiltered" xml:space="preserve">
+    <value>Показано {0} из {1}</value>
+  </data>
+  <data name="ActionLog_Empty" xml:space="preserve">
+    <value>Журнал пуст. Здесь появятся очистка временных файлов, изменения автозагрузки, удаление проверок и создание отчётов.</value>
+  </data>
+  <data name="ActionLog_NoMatches" xml:space="preserve">
+    <value>Нет записей, подходящих под фильтры и поиск.</value>
+  </data>
+  <data name="ActionLog_LoadFailed" xml:space="preserve">
+    <value>Не удалось прочитать журнал действий. Попробуйте обновить страницу.</value>
+  </data>
+  <data name="ActionLog_Truncated" xml:space="preserve">
+    <value>Под выбранные фильтры подходит записей: {0}. Показаны только последние {1} — это предел одной загрузки и одного экспорта. Уточните фильтры (например, период или категорию), чтобы увидеть остальные.</value>
+  </data>
+  <data name="ActionLog_Export_Truncated" xml:space="preserve">
+    <value>Внимание: экспорт ограничен {1} записями, а под фильтры подходит {0}. Остальные записи в файл не попали — уточните фильтры и выполните экспорт ещё раз.</value>
+  </data>
+  <data name="ActionLog_SaveDialogTitle" xml:space="preserve">
+    <value>Сохранить журнал действий</value>
+  </data>
+  <data name="ActionLog_FileFilter" xml:space="preserve">
+    <value>Файлы CSV (*.csv)|*.csv</value>
+  </data>
+  <data name="ActionLogExportStatus_Success" xml:space="preserve">
+    <value>Сохранено записей: {0}. Файл: {1}</value>
+  </data>
+  <data name="ActionLogExportStatus_InvalidPath" xml:space="preserve">
+    <value>Не удалось сохранить файл: неверная папка или имя файла (нужно расширение .csv). Ничего не изменено.</value>
+  </data>
+  <data name="ActionLogExportStatus_OverwriteNotConfirmed" xml:space="preserve">
+    <value>Файл уже существует. Подтвердите его замену в окне сохранения.</value>
+  </data>
+  <data name="ActionLogExportStatus_AccessDenied" xml:space="preserve">
+    <value>Нет доступа к выбранной папке или файлу. Выберите другое место — ничего не изменено.</value>
+  </data>
+  <data name="ActionLogExportStatus_FileInUse" xml:space="preserve">
+    <value>Файл открыт в другой программе (например, в Excel). Закройте его и повторите — ничего не изменено.</value>
+  </data>
+  <data name="ActionLogExportStatus_Cancelled" xml:space="preserve">
+    <value>Экспорт отменён. Файл не создан.</value>
+  </data>
+  <data name="ActionLogExportStatus_Failed" xml:space="preserve">
+    <value>Не удалось сохранить журнал в CSV. Ничего не изменено — попробуйте ещё раз.</value>
+  </data>
+  <data name="ActionLog_Clear_Title" xml:space="preserve">
+    <value>Очистить журнал действий?</value>
+  </data>
+  <data name="ActionLog_Clear_Text" xml:space="preserve">
+    <value>Будут удалены все записи журнала действий — {0}, независимо от фильтров. Отменить это нельзя. После очистки в журнале останется одна запись о ней. История проверок, настройки и резервные копии базы данных не затрагиваются.</value>
+  </data>
+  <data name="ActionLog_Clear_Confirm" xml:space="preserve">
+    <value>Очистить</value>
+  </data>
+  <data name="ActionLog_Clear_AlreadyEmpty" xml:space="preserve">
+    <value>Журнал уже пуст — очищать нечего.</value>
+  </data>
+  <data name="ActionLog_Cleared" xml:space="preserve">
+    <value>Журнал очищен. Удалено записей: {0}. Добавлена запись об очистке.</value>
+  </data>
+  <data name="ActionLog_Clear_Failed" xml:space="preserve">
+    <value>Не удалось очистить журнал. Записи не изменены — попробуйте ещё раз.</value>
+  </data>
+  <data name="ActionLog_Clear_Cancelled" xml:space="preserve">
+    <value>Очистка отменена. Записи не изменены.</value>
+  </data>
+  <data name="ActionLog_Detail_Title" xml:space="preserve">
+    <value>Подробности</value>
+  </data>
+  <data name="ActionLog_Detail_Close" xml:space="preserve">
+    <value>Закрыть подробности</value>
+  </data>
+  <data name="ActionLog_Detail_Number" xml:space="preserve">
+    <value>Номер записи</value>
+  </data>
+  <data name="ActionLog_Col_Number" xml:space="preserve">
+    <value>№</value>
+  </data>
+  <data name="ActionLog_Col_Time" xml:space="preserve">
+    <value>Дата и время</value>
+  </data>
+  <data name="ActionLog_Col_Category" xml:space="preserve">
+    <value>Категория</value>
+  </data>
+  <data name="ActionLog_Col_Action" xml:space="preserve">
+    <value>Действие</value>
+  </data>
+  <data name="ActionLog_Col_Target" xml:space="preserve">
+    <value>Объект</value>
+  </data>
+  <data name="ActionLog_Col_Outcome" xml:space="preserve">
+    <value>Результат</value>
+  </data>
+  <data name="ActionLog_Col_Details" xml:space="preserve">
+    <value>Подробности</value>
+  </data>
+  <data name="ActionLog_UnknownTime" xml:space="preserve">
+    <value>Время неизвестно</value>
+  </data>
+  <data name="ActionLog_NoTarget" xml:space="preserve">
+    <value>—</value>
+  </data>
+  <data name="ActionLog_Target_Startup" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="ActionLog_Target_Run" xml:space="preserve">
+    <value>Проверка № {0}</value>
+  </data>
+  <data name="ActionLog_FieldFormat" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="ActionLog_Detail_Data" xml:space="preserve">
+    <value>Данные</value>
+  </data>
+  <data name="ActionLog_Detail_Removed" xml:space="preserve">
+    <value>Удалено файлов</value>
+  </data>
+  <data name="ActionLog_Detail_Freed" xml:space="preserve">
+    <value>Освобождено</value>
+  </data>
+  <data name="ActionLog_Detail_Skipped" xml:space="preserve">
+    <value>Пропущено файлов</value>
+  </data>
+  <data name="ActionLog_Detail_Deleted" xml:space="preserve">
+    <value>Удалено записей</value>
+  </data>
+  <data name="ActionLog_Detail_Records" xml:space="preserve">
+    <value>Записей в файле</value>
+  </data>
+  <data name="ActionLog_Detail_Reason" xml:space="preserve">
+    <value>Причина</value>
+  </data>
+  <data name="ActionLog_Detail_Command" xml:space="preserve">
+    <value>Команда</value>
+  </data>
+  <data name="ActionLogCategory_Cleanup" xml:space="preserve">
+    <value>Очистка</value>
+  </data>
+  <data name="ActionLogCategory_Startup" xml:space="preserve">
+    <value>Автозагрузка</value>
+  </data>
+  <data name="ActionLogCategory_History" xml:space="preserve">
+    <value>История проверок</value>
+  </data>
+  <data name="ActionLogCategory_Report" xml:space="preserve">
+    <value>Отчёты</value>
+  </data>
+  <data name="ActionLogCategory_ActionLog" xml:space="preserve">
+    <value>Журнал действий</value>
+  </data>
+  <data name="ActionLogAction_Cleanup_MoveToRecycleBin" xml:space="preserve">
+    <value>Перемещение в Корзину</value>
+  </data>
+  <data name="ActionLogAction_Cleanup_DeletePermanently" xml:space="preserve">
+    <value>Удаление без Корзины</value>
+  </data>
+  <data name="ActionLogAction_Startup_Enable" xml:space="preserve">
+    <value>Включение в автозагрузке</value>
+  </data>
+  <data name="ActionLogAction_Startup_Disable" xml:space="preserve">
+    <value>Отключение в автозагрузке</value>
+  </data>
+  <data name="ActionLogAction_History_DeleteRun" xml:space="preserve">
+    <value>Удаление проверки из истории</value>
+  </data>
+  <data name="ActionLogAction_Report_ExportPdf" xml:space="preserve">
+    <value>Создание PDF-отчёта</value>
+  </data>
+  <data name="ActionLogAction_ActionLog_Clear" xml:space="preserve">
+    <value>Очистка журнала</value>
+  </data>
+  <data name="ActionLogAction_ActionLog_ExportCsv" xml:space="preserve">
+    <value>Экспорт журнала в CSV</value>
+  </data>
+  <data name="ActionLogOutcome_Completed" xml:space="preserve">
+    <value>Успешно</value>
+  </data>
+  <data name="ActionLogOutcome_Failed" xml:space="preserve">
+    <value>Ошибка</value>
+  </data>
+  <data name="ActionLogOutcome_Cancelled" xml:space="preserve">
+    <value>Отменено</value>
+  </data>
+  <data name="ActionLogReason_InvalidPath" xml:space="preserve">
+    <value>Неверный путь</value>
+  </data>
+  <data name="ActionLogReason_NotFound" xml:space="preserve">
+    <value>Проверка не найдена</value>
+  </data>
+  <data name="ActionLogReason_AccessDenied" xml:space="preserve">
+    <value>Нет доступа</value>
+  </data>
+  <data name="ActionLogReason_FileInUse" xml:space="preserve">
+    <value>Файл занят другой программой</value>
+  </data>
+  <data name="ActionLogReason_Failed" xml:space="preserve">
+    <value>Ошибка при создании файла</value>
+  </data>
+  <data name="ActionLogReason_Error" xml:space="preserve">
+    <value>Ошибка базы данных</value>
   </data>
 </root>

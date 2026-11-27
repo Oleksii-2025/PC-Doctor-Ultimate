@@ -34,8 +34,8 @@
             <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
                 <views:SettingsView />
             </DataTemplate>
-            <DataTemplate DataType="{x:Type vm:PlaceholderViewModel}">
-                <views:PlaceholderView />
+            <DataTemplate DataType="{x:Type vm:ActionLogViewModel}">
+                <views:ActionLogView />
             </DataTemplate>
         </ResourceDictionary>
     </Application.Resources>

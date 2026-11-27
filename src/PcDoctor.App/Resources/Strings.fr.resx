@@ -35,7 +35,7 @@
   <data name="Nav_CheckHistory" xml:space="preserve">
     <value>Historique</value>
   </data>
-  <data name="Nav_History" xml:space="preserve">
+  <data name="Nav_ActionLog" xml:space="preserve">
     <value>Journal des actions</value>
   </data>
   <data name="Nav_Settings" xml:space="preserve">
@@ -148,12 +148,6 @@
   </data>
   <data name="Unit_TB" xml:space="preserve">
     <value>To</value>
-  </data>
-  <data name="Placeholder_Title" xml:space="preserve">
-    <value>Bientôt disponible</value>
-  </data>
-  <data name="Placeholder_Text" xml:space="preserve">
-    <value>Cette section sera disponible dans une prochaine version de PC Doctor Ultimate.</value>
   </data>
   <data name="Settings_Title" xml:space="preserve">
     <value>Paramètres</value>
@@ -1234,5 +1228,278 @@
   </data>
   <data name="Error_DatabaseRecovered" xml:space="preserve">
     <value>Le fichier de base de données était endommagé et illisible. Il n&apos;a pas été supprimé et a été conservé en copie :{0}{1}{0}{0}Une nouvelle base de données a été créée — l&apos;historique des vérifications repart de zéro.</value>
+  </data>
+  <data name="ActionLog_Title" xml:space="preserve">
+    <value>Journal des actions</value>
+  </data>
+  <data name="ActionLog_Subtitle" xml:space="preserve">
+    <value>Ce que l&apos;application a modifié sur ce PC : nettoyage, programmes au démarrage, vérifications supprimées et rapports. Les résultats des vérifications se trouvent dans la section Historique.</value>
+  </data>
+  <data name="ActionLog_Refresh" xml:space="preserve">
+    <value>Actualiser</value>
+  </data>
+  <data name="ActionLog_Export" xml:space="preserve">
+    <value>Exporter en CSV</value>
+  </data>
+  <data name="ActionLog_Export_Hint" xml:space="preserve">
+    <value>Enregistrer les entrées affichées (avec les filtres, la recherche et le tri actuels) dans un fichier CSV</value>
+  </data>
+  <data name="ActionLog_Clear" xml:space="preserve">
+    <value>Vider le journal</value>
+  </data>
+  <data name="ActionLog_Clear_Hint" xml:space="preserve">
+    <value>Supprimer toutes les entrées du journal des actions. L&apos;historique des vérifications et les sauvegardes ne sont pas concernés.</value>
+  </data>
+  <data name="ActionLog_Search" xml:space="preserve">
+    <value>Rechercher dans le journal</value>
+  </data>
+  <data name="ActionLog_Filter_Category" xml:space="preserve">
+    <value>Catégorie</value>
+  </data>
+  <data name="ActionLog_Filter_Outcome" xml:space="preserve">
+    <value>Résultat</value>
+  </data>
+  <data name="ActionLog_Filter_Period" xml:space="preserve">
+    <value>Période</value>
+  </data>
+  <data name="ActionLog_Filter_AllCategories" xml:space="preserve">
+    <value>Toutes les catégories</value>
+  </data>
+  <data name="ActionLog_Filter_AllOutcomes" xml:space="preserve">
+    <value>Tous les résultats</value>
+  </data>
+  <data name="ActionLog_Period_All" xml:space="preserve">
+    <value>Toute la période</value>
+  </data>
+  <data name="ActionLog_Period_Today" xml:space="preserve">
+    <value>Aujourd&apos;hui</value>
+  </data>
+  <data name="ActionLog_Period_Last7Days" xml:space="preserve">
+    <value>7 derniers jours</value>
+  </data>
+  <data name="ActionLog_Period_Last30Days" xml:space="preserve">
+    <value>30 derniers jours</value>
+  </data>
+  <data name="ActionLog_Sort" xml:space="preserve">
+    <value>Tri</value>
+  </data>
+  <data name="ActionLog_Sort_Newest" xml:space="preserve">
+    <value>Plus récentes d&apos;abord</value>
+  </data>
+  <data name="ActionLog_Sort_Oldest" xml:space="preserve">
+    <value>Plus anciennes d&apos;abord</value>
+  </data>
+  <data name="ActionLog_Sort_Category" xml:space="preserve">
+    <value>Par catégorie</value>
+  </data>
+  <data name="ActionLog_Sort_Outcome" xml:space="preserve">
+    <value>Erreurs d&apos;abord</value>
+  </data>
+  <data name="ActionLog_ResetFilters" xml:space="preserve">
+    <value>Réinitialiser les filtres et la recherche</value>
+  </data>
+  <data name="ActionLog_Count" xml:space="preserve">
+    <value>Entrées : {0}</value>
+  </data>
+  <data name="ActionLog_CountFiltered" xml:space="preserve">
+    <value>{0} affichées sur {1}</value>
+  </data>
+  <data name="ActionLog_Empty" xml:space="preserve">
+    <value>Le journal est vide. Le nettoyage des fichiers temporaires, les modifications du démarrage, les vérifications supprimées et les rapports créés apparaîtront ici.</value>
+  </data>
+  <data name="ActionLog_NoMatches" xml:space="preserve">
+    <value>Aucune entrée ne correspond aux filtres et à la recherche.</value>
+  </data>
+  <data name="ActionLog_LoadFailed" xml:space="preserve">
+    <value>Impossible de lire le journal des actions. Essayez d&apos;actualiser la page.</value>
+  </data>
+  <data name="ActionLog_Truncated" xml:space="preserve">
+    <value>Entrées correspondant aux filtres : {0}. Seules les {1} plus récentes sont affichées — c&apos;est la limite d&apos;un chargement et d&apos;un export. Affinez les filtres (par exemple la période ou la catégorie) pour voir les autres.</value>
+  </data>
+  <data name="ActionLog_Export_Truncated" xml:space="preserve">
+    <value>Attention : l&apos;export est limité à {1} entrées, mais {0} correspondent aux filtres. Les autres entrées ne figurent pas dans le fichier — affinez les filtres et exportez à nouveau.</value>
+  </data>
+  <data name="ActionLog_SaveDialogTitle" xml:space="preserve">
+    <value>Enregistrer le journal des actions</value>
+  </data>
+  <data name="ActionLog_FileFilter" xml:space="preserve">
+    <value>Fichiers CSV (*.csv)|*.csv</value>
+  </data>
+  <data name="ActionLogExportStatus_Success" xml:space="preserve">
+    <value>Entrées enregistrées : {0}. Fichier : {1}</value>
+  </data>
+  <data name="ActionLogExportStatus_InvalidPath" xml:space="preserve">
+    <value>Impossible d&apos;enregistrer le fichier : dossier ou nom de fichier non valide (l&apos;extension .csv est requise). Rien n&apos;a été modifié.</value>
+  </data>
+  <data name="ActionLogExportStatus_OverwriteNotConfirmed" xml:space="preserve">
+    <value>Le fichier existe déjà. Confirmez son remplacement dans la boîte de dialogue d&apos;enregistrement.</value>
+  </data>
+  <data name="ActionLogExportStatus_AccessDenied" xml:space="preserve">
+    <value>Accès refusé au dossier ou au fichier sélectionné. Choisissez un autre emplacement — rien n&apos;a été modifié.</value>
+  </data>
+  <data name="ActionLogExportStatus_FileInUse" xml:space="preserve">
+    <value>Le fichier est ouvert dans un autre programme (par exemple Excel). Fermez-le et réessayez — rien n&apos;a été modifié.</value>
+  </data>
+  <data name="ActionLogExportStatus_Cancelled" xml:space="preserve">
+    <value>L&apos;export a été annulé. Aucun fichier n&apos;a été créé.</value>
+  </data>
+  <data name="ActionLogExportStatus_Failed" xml:space="preserve">
+    <value>Impossible d&apos;enregistrer le journal en CSV. Rien n&apos;a été modifié — veuillez réessayer.</value>
+  </data>
+  <data name="ActionLog_Clear_Title" xml:space="preserve">
+    <value>Vider le journal des actions ?</value>
+  </data>
+  <data name="ActionLog_Clear_Text" xml:space="preserve">
+    <value>Toutes les entrées du journal des actions seront supprimées — {0}, quels que soient les filtres. Cette action est irréversible. Après le vidage, le journal conservera une entrée à ce sujet. L&apos;historique des vérifications, les paramètres et les sauvegardes de la base de données ne sont pas concernés.</value>
+  </data>
+  <data name="ActionLog_Clear_Confirm" xml:space="preserve">
+    <value>Vider</value>
+  </data>
+  <data name="ActionLog_Clear_AlreadyEmpty" xml:space="preserve">
+    <value>Le journal est déjà vide — il n&apos;y a rien à vider.</value>
+  </data>
+  <data name="ActionLog_Cleared" xml:space="preserve">
+    <value>Le journal a été vidé. Entrées supprimées : {0}. Une entrée concernant le vidage a été ajoutée.</value>
+  </data>
+  <data name="ActionLog_Clear_Failed" xml:space="preserve">
+    <value>Impossible de vider le journal. Aucune entrée n&apos;a été modifiée — veuillez réessayer.</value>
+  </data>
+  <data name="ActionLog_Clear_Cancelled" xml:space="preserve">
+    <value>Le vidage a été annulé. Aucune entrée n&apos;a été modifiée.</value>
+  </data>
+  <data name="ActionLog_Detail_Title" xml:space="preserve">
+    <value>Détails</value>
+  </data>
+  <data name="ActionLog_Detail_Close" xml:space="preserve">
+    <value>Fermer les détails</value>
+  </data>
+  <data name="ActionLog_Detail_Number" xml:space="preserve">
+    <value>Numéro de l&apos;entrée</value>
+  </data>
+  <data name="ActionLog_Col_Number" xml:space="preserve">
+    <value>N°</value>
+  </data>
+  <data name="ActionLog_Col_Time" xml:space="preserve">
+    <value>Date et heure</value>
+  </data>
+  <data name="ActionLog_Col_Category" xml:space="preserve">
+    <value>Catégorie</value>
+  </data>
+  <data name="ActionLog_Col_Action" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="ActionLog_Col_Target" xml:space="preserve">
+    <value>Élément</value>
+  </data>
+  <data name="ActionLog_Col_Outcome" xml:space="preserve">
+    <value>Résultat</value>
+  </data>
+  <data name="ActionLog_Col_Details" xml:space="preserve">
+    <value>Détails</value>
+  </data>
+  <data name="ActionLog_UnknownTime" xml:space="preserve">
+    <value>Heure inconnue</value>
+  </data>
+  <data name="ActionLog_NoTarget" xml:space="preserve">
+    <value>—</value>
+  </data>
+  <data name="ActionLog_Target_Startup" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="ActionLog_Target_Run" xml:space="preserve">
+    <value>Vérification n° {0}</value>
+  </data>
+  <data name="ActionLog_FieldFormat" xml:space="preserve">
+    <value>{0} : {1}</value>
+  </data>
+  <data name="ActionLog_Detail_Data" xml:space="preserve">
+    <value>Données</value>
+  </data>
+  <data name="ActionLog_Detail_Removed" xml:space="preserve">
+    <value>Fichiers supprimés</value>
+  </data>
+  <data name="ActionLog_Detail_Freed" xml:space="preserve">
+    <value>Espace libéré</value>
+  </data>
+  <data name="ActionLog_Detail_Skipped" xml:space="preserve">
+    <value>Fichiers ignorés</value>
+  </data>
+  <data name="ActionLog_Detail_Deleted" xml:space="preserve">
+    <value>Entrées supprimées</value>
+  </data>
+  <data name="ActionLog_Detail_Records" xml:space="preserve">
+    <value>Entrées dans le fichier</value>
+  </data>
+  <data name="ActionLog_Detail_Reason" xml:space="preserve">
+    <value>Raison</value>
+  </data>
+  <data name="ActionLog_Detail_Command" xml:space="preserve">
+    <value>Commande</value>
+  </data>
+  <data name="ActionLogCategory_Cleanup" xml:space="preserve">
+    <value>Nettoyage</value>
+  </data>
+  <data name="ActionLogCategory_Startup" xml:space="preserve">
+    <value>Démarrage</value>
+  </data>
+  <data name="ActionLogCategory_History" xml:space="preserve">
+    <value>Historique des vérifications</value>
+  </data>
+  <data name="ActionLogCategory_Report" xml:space="preserve">
+    <value>Rapports</value>
+  </data>
+  <data name="ActionLogCategory_ActionLog" xml:space="preserve">
+    <value>Journal des actions</value>
+  </data>
+  <data name="ActionLogAction_Cleanup_MoveToRecycleBin" xml:space="preserve">
+    <value>Déplacement vers la Corbeille</value>
+  </data>
+  <data name="ActionLogAction_Cleanup_DeletePermanently" xml:space="preserve">
+    <value>Suppression définitive</value>
+  </data>
+  <data name="ActionLogAction_Startup_Enable" xml:space="preserve">
+    <value>Activation au démarrage</value>
+  </data>
+  <data name="ActionLogAction_Startup_Disable" xml:space="preserve">
+    <value>Désactivation au démarrage</value>
+  </data>
+  <data name="ActionLogAction_History_DeleteRun" xml:space="preserve">
+    <value>Suppression d&apos;une vérification de l&apos;historique</value>
+  </data>
+  <data name="ActionLogAction_Report_ExportPdf" xml:space="preserve">
+    <value>Création d&apos;un rapport PDF</value>
+  </data>
+  <data name="ActionLogAction_ActionLog_Clear" xml:space="preserve">
+    <value>Vidage du journal</value>
+  </data>
+  <data name="ActionLogAction_ActionLog_ExportCsv" xml:space="preserve">
+    <value>Export du journal en CSV</value>
+  </data>
+  <data name="ActionLogOutcome_Completed" xml:space="preserve">
+    <value>Réussi</value>
+  </data>
+  <data name="ActionLogOutcome_Failed" xml:space="preserve">
+    <value>Échec</value>
+  </data>
+  <data name="ActionLogOutcome_Cancelled" xml:space="preserve">
+    <value>Annulé</value>
+  </data>
+  <data name="ActionLogReason_InvalidPath" xml:space="preserve">
+    <value>Chemin non valide</value>
+  </data>
+  <data name="ActionLogReason_NotFound" xml:space="preserve">
+    <value>Vérification introuvable</value>
+  </data>
+  <data name="ActionLogReason_AccessDenied" xml:space="preserve">
+    <value>Accès refusé</value>
+  </data>
+  <data name="ActionLogReason_FileInUse" xml:space="preserve">
+    <value>Fichier utilisé par un autre programme</value>
+  </data>
+  <data name="ActionLogReason_Failed" xml:space="preserve">
+    <value>Erreur lors de la création du fichier</value>
+  </data>
+  <data name="ActionLogReason_Error" xml:space="preserve">
+    <value>Erreur de base de données</value>
   </data>
 </root>

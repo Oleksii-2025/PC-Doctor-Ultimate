@@ -1,8 +1,8 @@
 namespace PcDoctor.App.Views;
 
-public partial class PlaceholderView
+public partial class ActionLogView
 {
-    public PlaceholderView()
+    public ActionLogView()
     {
         InitializeComponent();
     }

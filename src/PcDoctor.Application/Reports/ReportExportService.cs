@@ -32,7 +32,47 @@ public sealed partial class ReportExportService(
     ILogger<ReportExportService> logger) : IReportExportService
 {
     public Task<ReportExportResult> ExportAsync(long runId, string targetPath, bool overwriteConfirmed, CancellationToken cancellationToken = default) =>
-        Task.Run(() => ExportCoreAsync(runId, targetPath, overwriteConfirmed, cancellationToken), cancellationToken);
+        Task.Run(() => ExportAndAuditAsync(runId, targetPath, overwriteConfirmed, cancellationToken), cancellationToken);
+
+    /// <summary>
+    /// Неудачный или отменённый экспорт тоже попадает в журнал действий — без пути к файлу, только причина.
+    /// Запрос подтверждения замены файла — не ошибка и в журнал не пишется.
+    /// </summary>
+    private async Task<ReportExportResult> ExportAndAuditAsync(long runId, string targetPath, bool overwriteConfirmed, CancellationToken cancellationToken)
+    {
+        ReportExportResult result;
+        try
+        {
+            result = await ExportCoreAsync(runId, targetPath, overwriteConfirmed, cancellationToken).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            await WriteAuditSafelyAsync(runId, "Cancelled", null).ConfigureAwait(false);
+            throw;
+        }
+
+        if (result.Status is not (ReportExportStatus.Success or ReportExportStatus.OverwriteNotConfirmed))
+        {
+            await WriteAuditSafelyAsync(runId, "Failed", $"{{\"reason\":\"{result.Status}\"}}").ConfigureAwait(false);
+        }
+
+        return result;
+    }
+
+    private async Task WriteAuditSafelyAsync(long runId, string outcome, string? details)
+    {
+        try
+        {
+            await auditLog.WriteAsync(new AuditEntry("Report", "ExportPdf",
+                runId.ToString(CultureInfo.InvariantCulture), outcome, details), CancellationToken.None).ConfigureAwait(false);
+        }
+#pragma warning disable CA1031 // Ошибка журнала не должна менять результат экспорта.
+        catch (Exception ex)
+#pragma warning restore CA1031
+        {
+            LogAuditFailed(logger, ex, runId);
+        }
+    }
 
     private async Task<ReportExportResult> ExportCoreAsync(long runId, string targetPath, bool overwriteConfirmed, CancellationToken cancellationToken)
     {
@@ -98,15 +138,16 @@ public sealed partial class ReportExportService(
         try
         {
             await repository.SetReportPathAsync(runId, targetPath, cancellationToken).ConfigureAwait(false);
-            await auditLog.WriteAsync(new AuditEntry("Report", "ExportPdf",
-                runId.ToString(CultureInfo.InvariantCulture), "Completed", null), cancellationToken).ConfigureAwait(false);
         }
-#pragma warning disable CA1031 // Отчёт уже создан — ошибка записи пути или журнала не делает его недействительным.
+#pragma warning disable CA1031 // Отчёт уже создан — ошибка записи пути не делает его недействительным.
         catch (Exception ex)
 #pragma warning restore CA1031
         {
             LogExportFailed(logger, ex, runId);
         }
+
+        // Запись об успехе — отдельно от сохранения пути: одна ошибка не скрывает другую запись.
+        await WriteAuditSafelyAsync(runId, "Completed", null).ConfigureAwait(false);
 
         LogExported(logger, runId);
         return new ReportExportResult(ReportExportStatus.Success, targetPath);
@@ -161,4 +202,7 @@ public sealed partial class ReportExportService(
 
     [LoggerMessage(Level = LogLevel.Error, Message = "PDF report export failed for run {RunId}")]
     private static partial void LogExportFailed(ILogger logger, Exception exception, long runId);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Audit entry for PDF export of run {RunId} could not be written")]
+    private static partial void LogAuditFailed(ILogger logger, Exception exception, long runId);
 }

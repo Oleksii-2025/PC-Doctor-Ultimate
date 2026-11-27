@@ -22,9 +22,6 @@ public sealed partial class MainViewModel : ObservableObject, INavigator
             where T : notnull =>
             new(titleKey, glyph, typeof(T), () => services.GetRequiredService<T>(), localizer);
 
-        NavigationItemViewModel Placeholder(string titleKey, string glyph) =>
-            new(titleKey, glyph, typeof(PlaceholderViewModel), () => new PlaceholderViewModel(titleKey, glyph, localizer), localizer);
-
         MenuItems =
         [
             Page<DashboardViewModel>("Nav_Dashboard", ""),
@@ -33,7 +30,7 @@ public sealed partial class MainViewModel : ObservableObject, INavigator
             Page<CleanupViewModel>("Nav_Cleanup", ""),
             Page<StartupViewModel>("Nav_Startup", ""),
             Page<HistoryViewModel>("Nav_CheckHistory", ""),
-            Placeholder("Nav_History", ""),
+            Page<ActionLogViewModel>("Nav_ActionLog", ""),
         ];
 
         FooterItems =

@@ -1,7 +1,9 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Time.Testing;
+using PcDoctor.App.ActionLog;
 using PcDoctor.App.Localization;
+using PcDoctor.App.Tests.ActionLog;
 using PcDoctor.App.Services;
 using PcDoctor.App.ViewModels;
 using PcDoctor.Application.Monitoring;
@@ -324,23 +326,45 @@ public sealed class MonitoringViewModelTests : IDisposable
     [Fact]
     public void Navigation_CallsLeaveHook_AndReusesThePage()
     {
-        var services = new ServiceCollection();
-        services.AddSingleton(_vm);
-        using var provider = services.BuildServiceProvider();
-        var main = new MainViewModel(provider, Localizer.Instance, NullLogger<MainViewModel>.Instance);
-        var monitoring = main.MenuItems.Single(i => i.PageType == typeof(MonitoringViewModel));
-        var placeholder = main.MenuItems.Single(i => i.PageType == typeof(PlaceholderViewModel)); // «Журнал действий»
+        // Страница журнала действий создаёт ListCollectionView — нужен поток интерфейса.
+        UiThread.Run(() =>
+        {
+            var actionLog = new ActionLogViewModel(new FakeActionLogService(), Localizer.Instance,
+                new ActionLogTextFormatter(Localizer.Instance), new FakeCsvDialogs(), TimeProvider.System,
+                NullLogger<ActionLogViewModel>.Instance);
+            var services = new ServiceCollection();
+            services.AddSingleton(_vm);
+            services.AddSingleton(actionLog);
+            using var provider = services.BuildServiceProvider();
+            var main = new MainViewModel(provider, Localizer.Instance, NullLogger<MainViewModel>.Instance);
+            var monitoring = main.MenuItems.Single(i => i.PageType == typeof(MonitoringViewModel));
+            var log = main.MenuItems.Single(i => i.PageType == typeof(ActionLogViewModel)); // «Журнал действий»
 
-        monitoring.IsSelected = true;
-        _vm.StartCommand.Execute(null);
-        placeholder.IsSelected = true;   // уход со страницы
+            monitoring.IsSelected = true;
+            _vm.StartCommand.Execute(null);
+            log.IsSelected = true;           // уход со страницы
 
-        Assert.False(_vm.IsRunning);
-        Assert.Equal(1, _service.StopCalls);
+            Assert.Same(actionLog, main.CurrentPage);
+            Assert.False(_vm.IsRunning);
+            Assert.Equal(1, _service.StopCalls);
 
-        monitoring.IsSelected = true;     // возвращение
-        Assert.Same(_vm, main.CurrentPage);
-        Assert.Equal(1, _service.StartCalls);
-        Assert.False(_vm.IsRunning);
+            monitoring.IsSelected = true;     // возвращение
+            Assert.Same(_vm, main.CurrentPage);
+            Assert.Equal(1, _service.StartCalls);
+            Assert.False(_vm.IsRunning);
+            return Task.CompletedTask;
+        });
+    }
+
+    [Fact]
+    public void Menu_HasSeparateCheckHistoryAndActionLogPages()
+    {
+        var main = new MainViewModel(new ServiceCollection().BuildServiceProvider(), Localizer.Instance, NullLogger<MainViewModel>.Instance);
+
+        Assert.Equal(
+            [typeof(DashboardViewModel), typeof(DiagnosticsViewModel), typeof(MonitoringViewModel), typeof(CleanupViewModel),
+             typeof(StartupViewModel), typeof(HistoryViewModel), typeof(ActionLogViewModel)],
+            main.MenuItems.Select(i => i.PageType));
+        Assert.Equal(["История", "Журнал действий"], main.MenuItems.TakeLast(2).Select(i => i.Title));
     }
 }

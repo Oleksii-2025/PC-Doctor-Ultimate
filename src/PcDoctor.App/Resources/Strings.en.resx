@@ -35,7 +35,7 @@
   <data name="Nav_CheckHistory" xml:space="preserve">
     <value>History</value>
   </data>
-  <data name="Nav_History" xml:space="preserve">
+  <data name="Nav_ActionLog" xml:space="preserve">
     <value>Activity log</value>
   </data>
   <data name="Nav_Settings" xml:space="preserve">
@@ -148,12 +148,6 @@
   </data>
   <data name="Unit_TB" xml:space="preserve">
     <value>TB</value>
-  </data>
-  <data name="Placeholder_Title" xml:space="preserve">
-    <value>Coming soon</value>
-  </data>
-  <data name="Placeholder_Text" xml:space="preserve">
-    <value>This section will be available in an upcoming version of PC Doctor Ultimate.</value>
   </data>
   <data name="Settings_Title" xml:space="preserve">
     <value>Settings</value>
@@ -1234,5 +1228,278 @@
   </data>
   <data name="Error_DatabaseRecovered" xml:space="preserve">
     <value>The database file was corrupted and could not be read. It was not deleted and was kept as a copy:{0}{1}{0}{0}A new database was created — the check history starts over.</value>
+  </data>
+  <data name="ActionLog_Title" xml:space="preserve">
+    <value>Activity log</value>
+  </data>
+  <data name="ActionLog_Subtitle" xml:space="preserve">
+    <value>What the app changed on this PC: cleanup, startup apps, deleted checks and reports. Check results are in the History section.</value>
+  </data>
+  <data name="ActionLog_Refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="ActionLog_Export" xml:space="preserve">
+    <value>Export to CSV</value>
+  </data>
+  <data name="ActionLog_Export_Hint" xml:space="preserve">
+    <value>Save the records shown (with the current filters, search and sorting) to a CSV file</value>
+  </data>
+  <data name="ActionLog_Clear" xml:space="preserve">
+    <value>Clear log</value>
+  </data>
+  <data name="ActionLog_Clear_Hint" xml:space="preserve">
+    <value>Delete all activity log records. The check history and backups are not affected.</value>
+  </data>
+  <data name="ActionLog_Search" xml:space="preserve">
+    <value>Search the log</value>
+  </data>
+  <data name="ActionLog_Filter_Category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="ActionLog_Filter_Outcome" xml:space="preserve">
+    <value>Result</value>
+  </data>
+  <data name="ActionLog_Filter_Period" xml:space="preserve">
+    <value>Period</value>
+  </data>
+  <data name="ActionLog_Filter_AllCategories" xml:space="preserve">
+    <value>All categories</value>
+  </data>
+  <data name="ActionLog_Filter_AllOutcomes" xml:space="preserve">
+    <value>All results</value>
+  </data>
+  <data name="ActionLog_Period_All" xml:space="preserve">
+    <value>All time</value>
+  </data>
+  <data name="ActionLog_Period_Today" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="ActionLog_Period_Last7Days" xml:space="preserve">
+    <value>Last 7 days</value>
+  </data>
+  <data name="ActionLog_Period_Last30Days" xml:space="preserve">
+    <value>Last 30 days</value>
+  </data>
+  <data name="ActionLog_Sort" xml:space="preserve">
+    <value>Sort</value>
+  </data>
+  <data name="ActionLog_Sort_Newest" xml:space="preserve">
+    <value>Newest first</value>
+  </data>
+  <data name="ActionLog_Sort_Oldest" xml:space="preserve">
+    <value>Oldest first</value>
+  </data>
+  <data name="ActionLog_Sort_Category" xml:space="preserve">
+    <value>By category</value>
+  </data>
+  <data name="ActionLog_Sort_Outcome" xml:space="preserve">
+    <value>Errors first</value>
+  </data>
+  <data name="ActionLog_ResetFilters" xml:space="preserve">
+    <value>Reset filters and search</value>
+  </data>
+  <data name="ActionLog_Count" xml:space="preserve">
+    <value>Records: {0}</value>
+  </data>
+  <data name="ActionLog_CountFiltered" xml:space="preserve">
+    <value>Showing {0} of {1}</value>
+  </data>
+  <data name="ActionLog_Empty" xml:space="preserve">
+    <value>The log is empty. Temporary file cleanup, startup changes, deleted checks and created reports will appear here.</value>
+  </data>
+  <data name="ActionLog_NoMatches" xml:space="preserve">
+    <value>No records match the filters and search.</value>
+  </data>
+  <data name="ActionLog_LoadFailed" xml:space="preserve">
+    <value>The activity log could not be read. Try refreshing the page.</value>
+  </data>
+  <data name="ActionLog_Truncated" xml:space="preserve">
+    <value>Records matching the filters: {0}. Only the latest {1} are shown — this is the limit for one load and one export. Narrow the filters (for example, the period or category) to see the rest.</value>
+  </data>
+  <data name="ActionLog_Export_Truncated" xml:space="preserve">
+    <value>Warning: the export is limited to {1} records, but {0} match the filters. The remaining records are not in the file — narrow the filters and export again.</value>
+  </data>
+  <data name="ActionLog_SaveDialogTitle" xml:space="preserve">
+    <value>Save activity log</value>
+  </data>
+  <data name="ActionLog_FileFilter" xml:space="preserve">
+    <value>CSV files (*.csv)|*.csv</value>
+  </data>
+  <data name="ActionLogExportStatus_Success" xml:space="preserve">
+    <value>Records saved: {0}. File: {1}</value>
+  </data>
+  <data name="ActionLogExportStatus_InvalidPath" xml:space="preserve">
+    <value>The file could not be saved: invalid folder or file name (the .csv extension is required). Nothing was changed.</value>
+  </data>
+  <data name="ActionLogExportStatus_OverwriteNotConfirmed" xml:space="preserve">
+    <value>The file already exists. Confirm replacing it in the save dialog.</value>
+  </data>
+  <data name="ActionLogExportStatus_AccessDenied" xml:space="preserve">
+    <value>Access to the selected folder or file was denied. Choose another location — nothing was changed.</value>
+  </data>
+  <data name="ActionLogExportStatus_FileInUse" xml:space="preserve">
+    <value>The file is open in another program (for example, Excel). Close it and try again — nothing was changed.</value>
+  </data>
+  <data name="ActionLogExportStatus_Cancelled" xml:space="preserve">
+    <value>The export was cancelled. No file was created.</value>
+  </data>
+  <data name="ActionLogExportStatus_Failed" xml:space="preserve">
+    <value>The log could not be saved to CSV. Nothing was changed — please try again.</value>
+  </data>
+  <data name="ActionLog_Clear_Title" xml:space="preserve">
+    <value>Clear the activity log?</value>
+  </data>
+  <data name="ActionLog_Clear_Text" xml:space="preserve">
+    <value>All activity log records will be deleted — {0}, regardless of the filters. This cannot be undone. After clearing, the log will keep one record about it. The check history, settings and database backups are not affected.</value>
+  </data>
+  <data name="ActionLog_Clear_Confirm" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="ActionLog_Clear_AlreadyEmpty" xml:space="preserve">
+    <value>The log is already empty — there is nothing to clear.</value>
+  </data>
+  <data name="ActionLog_Cleared" xml:space="preserve">
+    <value>The log was cleared. Records deleted: {0}. A record about the clearing was added.</value>
+  </data>
+  <data name="ActionLog_Clear_Failed" xml:space="preserve">
+    <value>The log could not be cleared. No records were changed — please try again.</value>
+  </data>
+  <data name="ActionLog_Clear_Cancelled" xml:space="preserve">
+    <value>Clearing was cancelled. No records were changed.</value>
+  </data>
+  <data name="ActionLog_Detail_Title" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="ActionLog_Detail_Close" xml:space="preserve">
+    <value>Close details</value>
+  </data>
+  <data name="ActionLog_Detail_Number" xml:space="preserve">
+    <value>Record number</value>
+  </data>
+  <data name="ActionLog_Col_Number" xml:space="preserve">
+    <value>No.</value>
+  </data>
+  <data name="ActionLog_Col_Time" xml:space="preserve">
+    <value>Date and time</value>
+  </data>
+  <data name="ActionLog_Col_Category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="ActionLog_Col_Action" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="ActionLog_Col_Target" xml:space="preserve">
+    <value>Item</value>
+  </data>
+  <data name="ActionLog_Col_Outcome" xml:space="preserve">
+    <value>Result</value>
+  </data>
+  <data name="ActionLog_Col_Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="ActionLog_UnknownTime" xml:space="preserve">
+    <value>Unknown time</value>
+  </data>
+  <data name="ActionLog_NoTarget" xml:space="preserve">
+    <value>—</value>
+  </data>
+  <data name="ActionLog_Target_Startup" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="ActionLog_Target_Run" xml:space="preserve">
+    <value>Check #{0}</value>
+  </data>
+  <data name="ActionLog_FieldFormat" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="ActionLog_Detail_Data" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="ActionLog_Detail_Removed" xml:space="preserve">
+    <value>Files removed</value>
+  </data>
+  <data name="ActionLog_Detail_Freed" xml:space="preserve">
+    <value>Space freed</value>
+  </data>
+  <data name="ActionLog_Detail_Skipped" xml:space="preserve">
+    <value>Files skipped</value>
+  </data>
+  <data name="ActionLog_Detail_Deleted" xml:space="preserve">
+    <value>Records deleted</value>
+  </data>
+  <data name="ActionLog_Detail_Records" xml:space="preserve">
+    <value>Records in file</value>
+  </data>
+  <data name="ActionLog_Detail_Reason" xml:space="preserve">
+    <value>Reason</value>
+  </data>
+  <data name="ActionLog_Detail_Command" xml:space="preserve">
+    <value>Command</value>
+  </data>
+  <data name="ActionLogCategory_Cleanup" xml:space="preserve">
+    <value>Cleanup</value>
+  </data>
+  <data name="ActionLogCategory_Startup" xml:space="preserve">
+    <value>Startup apps</value>
+  </data>
+  <data name="ActionLogCategory_History" xml:space="preserve">
+    <value>Check history</value>
+  </data>
+  <data name="ActionLogCategory_Report" xml:space="preserve">
+    <value>Reports</value>
+  </data>
+  <data name="ActionLogCategory_ActionLog" xml:space="preserve">
+    <value>Activity log</value>
+  </data>
+  <data name="ActionLogAction_Cleanup_MoveToRecycleBin" xml:space="preserve">
+    <value>Moved to Recycle Bin</value>
+  </data>
+  <data name="ActionLogAction_Cleanup_DeletePermanently" xml:space="preserve">
+    <value>Permanent deletion</value>
+  </data>
+  <data name="ActionLogAction_Startup_Enable" xml:space="preserve">
+    <value>Enabled at startup</value>
+  </data>
+  <data name="ActionLogAction_Startup_Disable" xml:space="preserve">
+    <value>Disabled at startup</value>
+  </data>
+  <data name="ActionLogAction_History_DeleteRun" xml:space="preserve">
+    <value>Check deleted from history</value>
+  </data>
+  <data name="ActionLogAction_Report_ExportPdf" xml:space="preserve">
+    <value>PDF report creation</value>
+  </data>
+  <data name="ActionLogAction_ActionLog_Clear" xml:space="preserve">
+    <value>Log cleared</value>
+  </data>
+  <data name="ActionLogAction_ActionLog_ExportCsv" xml:space="preserve">
+    <value>Log exported to CSV</value>
+  </data>
+  <data name="ActionLogOutcome_Completed" xml:space="preserve">
+    <value>Succeeded</value>
+  </data>
+  <data name="ActionLogOutcome_Failed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="ActionLogOutcome_Cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="ActionLogReason_InvalidPath" xml:space="preserve">
+    <value>Invalid path</value>
+  </data>
+  <data name="ActionLogReason_NotFound" xml:space="preserve">
+    <value>Check not found</value>
+  </data>
+  <data name="ActionLogReason_AccessDenied" xml:space="preserve">
+    <value>Access denied</value>
+  </data>
+  <data name="ActionLogReason_FileInUse" xml:space="preserve">
+    <value>File in use by another program</value>
+  </data>
+  <data name="ActionLogReason_Failed" xml:space="preserve">
+    <value>Error while creating the file</value>
+  </data>
+  <data name="ActionLogReason_Error" xml:space="preserve">
+    <value>Database error</value>
   </data>
 </root>

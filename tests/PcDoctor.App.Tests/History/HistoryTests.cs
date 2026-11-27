@@ -354,6 +354,10 @@ public class HistoryViewModelTests
         public SaveFileChoice? Choice { get; set; }
 
         public SaveFileChoice? AskSavePdf(string suggestedFileName) => Choice;
+
+        // История проверок не экспортирует журнал действий.
+        public SaveFileChoice? AskSaveCsv(string suggestedFileName) =>
+            throw new InvalidOperationException("History must not ask for a CSV file.");
     }
 
     private sealed class FakeLauncher : IFileLauncher

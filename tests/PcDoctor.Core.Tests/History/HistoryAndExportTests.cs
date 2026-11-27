@@ -239,6 +239,102 @@ public sealed class ReportExportServiceTests : IDisposable
         Assert.True(File.Exists(Target()));
     }
 
+    // ---------- Stage 1.2.2: неудачный экспорт PDF попадает в журнал действий ----------
+
+    [Fact]
+    public async Task Success_IsRecordedOnce()
+    {
+        var id = await _repository.SaveAsync(HistoryTestData.Report(T0, 84));
+
+        await _service.ExportAsync(id, Target(), overwriteConfirmed: false);
+
+        var entry = Assert.Single(_audit.Entries);
+        Assert.Equal(("Report", "ExportPdf", id.ToString(System.Globalization.CultureInfo.InvariantCulture), "Completed", (string?)null),
+            (entry.Category, entry.Action, entry.Target, entry.Outcome, entry.Details));
+    }
+
+    [Fact]
+    public async Task GenerationFailure_IsRecordedAsFailed_WithoutPath()
+    {
+        var id = await _repository.SaveAsync(HistoryTestData.Report(T0, 84));
+        _writer.FailAfterPartialWrite = true;
+
+        await _service.ExportAsync(id, Target(), overwriteConfirmed: false);
+
+        var entry = Assert.Single(_audit.Entries);
+        Assert.Equal(("ExportPdf", "Failed", """{"reason":"Failed"}"""), (entry.Action, entry.Outcome, entry.Details));
+        Assert.DoesNotContain(_folder, entry.Details!, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("report.pdf", entry.Target!, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public async Task InvalidPath_AndMissingRun_AreRecordedWithReason()
+    {
+        var id = await _repository.SaveAsync(HistoryTestData.Report(T0, 84));
+
+        await _service.ExportAsync(id, "relative.pdf", overwriteConfirmed: false);
+        await _service.ExportAsync(4242, Target(), overwriteConfirmed: false);
+
+        Assert.Equal(["""{"reason":"InvalidPath"}""", """{"reason":"NotFound"}"""], _audit.Entries.Select(e => e.Details));
+        Assert.All(_audit.Entries, e => Assert.Equal("Failed", e.Outcome));
+    }
+
+    [Fact]
+    public async Task FileInUse_IsRecordedWithReason()
+    {
+        var id = await _repository.SaveAsync(HistoryTestData.Report(T0, 84));
+        File.WriteAllText(Target(), "open in viewer");
+
+        using (new FileStream(Target(), FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            Assert.Equal(ReportExportStatus.FileInUse, (await _service.ExportAsync(id, Target(), overwriteConfirmed: true)).Status);
+        }
+
+        Assert.Equal("""{"reason":"FileInUse"}""", Assert.Single(_audit.Entries).Details);
+    }
+
+    [Fact]
+    public async Task OverwriteQuestion_IsNotRecorded()
+    {
+        var id = await _repository.SaveAsync(HistoryTestData.Report(T0, 84));
+        File.WriteAllText(Target(), "existing");
+
+        await _service.ExportAsync(id, Target(), overwriteConfirmed: false);
+
+        Assert.Empty(_audit.Entries);
+    }
+
+    [Fact]
+    public async Task AuditFailure_DoesNotChangeExportResult()
+    {
+        var id = await _repository.SaveAsync(HistoryTestData.Report(T0, 84));
+        var service = new ReportExportService(_repository, new FakeContentBuilder(), _writer, new ThrowingAuditLog(), TimeProvider.System,
+            NullLogger<ReportExportService>.Instance);
+
+        Assert.Equal(ReportExportStatus.Success, (await service.ExportAsync(id, Target(), overwriteConfirmed: false)).Status);
+        Assert.Equal(Target(), (await _repository.GetAsync(id))!.ReportPath);
+
+        _writer.FailAfterPartialWrite = true;
+        Assert.Equal(ReportExportStatus.Failed, (await service.ExportAsync(id, Target("other.pdf"), overwriteConfirmed: false)).Status);
+    }
+
+    [Fact]
+    public async Task PathSaveFailure_StillRecordsSuccess()
+    {
+        var id = await _repository.SaveAsync(HistoryTestData.Report(T0, 84));
+        _repository.FailOnSetPath = true;
+
+        await _service.ExportAsync(id, Target(), overwriteConfirmed: false);
+
+        Assert.Equal("Completed", Assert.Single(_audit.Entries).Outcome);
+    }
+
+    private sealed class ThrowingAuditLog : PcDoctor.Core.Cleanup.IAuditLog
+    {
+        public Task WriteAsync(PcDoctor.Core.Cleanup.AuditEntry entry, CancellationToken cancellationToken = default) =>
+            throw new IOException("audit store unavailable");
+    }
+
     private sealed class FakeContentBuilder : IReportContentBuilder
     {
         public ReportDocument Build(StoredDiagnosticRun run, DateTimeOffset generatedUtc) =>

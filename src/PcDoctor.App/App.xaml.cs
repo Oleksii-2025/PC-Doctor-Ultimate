@@ -163,6 +163,8 @@ public partial class App
         builder.Services.AddSingleton<CleanupViewModel>();
         builder.Services.AddSingleton<StartupViewModel>();
         builder.Services.AddSingleton<HistoryViewModel>();
+        builder.Services.AddSingleton<PcDoctor.App.ActionLog.ActionLogTextFormatter>();
+        builder.Services.AddSingleton<ActionLogViewModel>();
 
         // История и PDF-отчёты
         builder.Services.AddSingleton<PcDoctor.Core.Reports.IReportContentBuilder, PcDoctor.App.Reports.ReportContentBuilder>();

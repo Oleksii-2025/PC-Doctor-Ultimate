@@ -29,6 +29,10 @@ and your confirmation, never behind your back.
   Manager and never deletes the entry. Windows security components cannot be turned off.
 - **Check history and PDF reports.** Every check is saved with the values measured at that moment.
   Search, filter and sort the history, open any past check and export a PDF report.
+- **Activity log.** Every change the app makes is recorded: file cleanup, startup changes, deleted checks,
+  PDF reports (including failed ones), clearing and exporting the log itself. Search, filter by category,
+  result and period, sort, open the details of any record and export exactly what is shown to CSV (UTF-8,
+  opens correctly in Excel). Diagnostics runs and live monitoring are not recorded — they change nothing.
 - **Three languages and two themes.** English, Russian and French, switchable on the fly; light, dark
   or the Windows setting; native Windows 11 look.
 - **Your data is protected.** The local database is backed up and verified before every update of its
@@ -49,7 +53,7 @@ not apply hidden "speed-up tweaks", and it does not replace professional diagnos
 | ![Delete confirmation](docs/screenshots/history-delete-confirm-ru.png) **Deleting a history entry** always asks first | ![Settings](docs/screenshots/settings-ru.png) **Settings** — language, theme, data folder, About |
 | ![Dark theme](docs/screenshots/dashboard-dark-ru.png) **Dark theme** | ![Diagnostics in English](docs/screenshots/diagnostics-en.png) **Diagnostics** in English |
 | ![History in English](docs/screenshots/history-en.png) **History** in English | ![Home in French](docs/screenshots/dashboard-fr.png) **Home** in French |
-| ![Activity log](docs/screenshots/action-log-ru.png) **Activity log** — planned for a future version | |
+| ![Activity log](docs/screenshots/action-log-ru.png) **Activity log** — what the app changed, with search, filters, details and CSV export | |
 
 The screenshots were taken from the real application running with a separate demo data folder, so they
 contain test history instead of personal data.
@@ -113,7 +117,13 @@ programs on your computer are not affected. This is also why the folder is about
 - Diagnostics are **read-only**. The program runs without administrator rights; operations that would need
   them are simply skipped with a clear message.
 - Passwords and tokens found in startup commands are masked before the command is saved in the startup
-  and activity journals.
+  and activity journals. The activity log masks them again when records are shown or exported, so older
+  records are protected too; file paths are not written to the log.
+- CSV exports are protected against formula injection: values that a spreadsheet could run as a formula
+  (starting with `=`, `+`, `-`, `@`) are saved as plain text.
+- Clearing the activity log always asks for confirmation (Cancel is the default). It removes only the log
+  records — check history, settings and database backups are not touched — and leaves one record saying
+  how many records were deleted.
 
 ## Your data and backups
 
@@ -141,7 +151,9 @@ as `pcdoctor.db.corrupt-<date>` and a new database is created.
 
 ## Limitations
 
-- The **Activity log** screen is planned for a future version and is shown as “coming soon”.
+- The **Activity log** page loads and exports at most the 10,000 newest records that match the filters;
+  a warning is shown when more records match. Narrow the filters (for example, the period) to see the rest.
+  Clearing always removes the whole log, regardless of the filters.
 - Live monitoring runs only while the Monitoring page is open — there is no background monitoring.
   It shows processor, memory and drive usage only: temperatures, fan speeds, voltages and GPU load are
   not monitored. Network drives are not shown (they can hang when the connection is lost).

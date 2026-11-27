@@ -45,7 +45,10 @@ public static class DependencyInjection
         services.AddSingleton<IFileRemover, RecycleBinFileRemover>();
         services.AddSingleton<IFileRemover, PermanentFileRemover>();
         services.AddSingleton<IRecycleBin, WindowsRecycleBin>();
-        services.AddSingleton<IAuditLog, SqliteAuditLog>();
+        // Один экземпляр журнала: запись (IAuditLog) и чтение/очистка (IActionLogStore) — одна таблица audit_log.
+        services.AddSingleton<SqliteAuditLog>();
+        services.AddSingleton<IAuditLog>(sp => sp.GetRequiredService<SqliteAuditLog>());
+        services.AddSingleton<IActionLogStore>(sp => sp.GetRequiredService<SqliteAuditLog>());
 
         // Автозагрузка: реестр (64-разрядное представление), папки «Автозагрузка», подписи файлов, журнал изменений.
         services.AddSingleton(_ => KnownFolders.CreateStartupFolders());

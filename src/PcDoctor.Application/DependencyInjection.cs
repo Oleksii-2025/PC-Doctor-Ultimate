@@ -21,6 +21,7 @@ public static class DependencyInjection
         services.AddSingleton<IHistoryService, HistoryService>();
         services.AddSingleton<IReportExportService, ReportExportService>();
         services.AddSingleton<Monitoring.IMonitoringService, Monitoring.MonitoringService>();
+        services.AddSingleton<ActionLog.IActionLogService, ActionLog.ActionLogService>();
         return services;
     }
 }

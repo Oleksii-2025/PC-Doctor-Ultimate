@@ -11,6 +11,9 @@ public interface IFileDialogService
 {
     /// <returns><c>null</c>, если пользователь отменил выбор.</returns>
     SaveFileChoice? AskSavePdf(string suggestedFileName);
+
+    /// <returns><c>null</c>, если пользователь отменил выбор.</returns>
+    SaveFileChoice? AskSaveCsv(string suggestedFileName);
 }
 
 public interface IFileLauncher
@@ -25,14 +28,20 @@ public interface IFileLauncher
 /// </summary>
 public sealed class WpfFileDialogService(Localizer localizer) : IFileDialogService
 {
-    public SaveFileChoice? AskSavePdf(string suggestedFileName)
+    public SaveFileChoice? AskSavePdf(string suggestedFileName) =>
+        AskSave(localizer["Report_SaveDialogTitle"], localizer["Report_FileFilter"], ".pdf", suggestedFileName);
+
+    public SaveFileChoice? AskSaveCsv(string suggestedFileName) =>
+        AskSave(localizer["ActionLog_SaveDialogTitle"], localizer["ActionLog_FileFilter"], ".csv", suggestedFileName);
+
+    private static SaveFileChoice? AskSave(string title, string filter, string extension, string suggestedFileName)
     {
         var dialog = new Microsoft.Win32.SaveFileDialog
         {
-            Title = localizer["Report_SaveDialogTitle"],
-            Filter = localizer["Report_FileFilter"],
+            Title = title,
+            Filter = filter,
             FileName = suggestedFileName,
-            DefaultExt = ".pdf",
+            DefaultExt = extension,
             AddExtension = true,
             OverwritePrompt = true,
             InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
