@@ -17,6 +17,10 @@ namespace PcDoctor.App;
 /// <summary>
 /// Точка входа: логирование → DI-контейнер → база данных → настройки → главное окно.
 /// </summary>
+[System.Diagnostics.CodeAnalysis.SuppressMessage(
+    "Design",
+    "CA1001:Types that own disposable fields should be disposable",
+    Justification = "WPF Application lives for the whole process; the mutex is released in OnExit.")]
 public partial class App
 {
     private IHost? _host;
@@ -26,9 +30,13 @@ public partial class App
 
     private AppPaths? _paths;
 
+    /// <summary>Признак «программа запущена» для установщика; освобождается при выходе.</summary>
+    private Mutex? _runningMutex;
+
     protected override async void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        _runningMutex = new Mutex(initiallyOwned: false, AppInfo.RunningMutexName);
 
         _paths = AppPaths.CreateDefault();
         _paths.EnsureCreated();
@@ -115,6 +123,7 @@ public partial class App
         PcDoctor.Infrastructure.Persistence.SqliteConnectionFactory.ReleasePooledConnections();
         Logger.Information("PC Doctor Ultimate exited with code {ExitCode}", e.ApplicationExitCode);
         Log.CloseAndFlush();
+        _runningMutex?.Dispose();
         base.OnExit(e);
     }
 

@@ -9,6 +9,13 @@ public static class AppInfo
 
     public const string ThirdPartyNoticesFile = "THIRD-PARTY-NOTICES.txt";
 
+    /// <summary>
+    /// Именованный мьютекс, который существует, пока программа запущена. По нему установщик (AppMutex в
+    /// installer/PcDoctorUltimate.iss) видит запущенную программу и просит закрыть её перед обновлением или удалением.
+    /// Параллельный запуск нескольких окон он не запрещает.
+    /// </summary>
+    public const string RunningMutexName = "PcDoctorUltimate.Running";
+
     private static readonly Assembly Assembly = typeof(AppInfo).Assembly;
 
     /// <summary>Версия без метаданных сборки, например «1.0.0».</summary>

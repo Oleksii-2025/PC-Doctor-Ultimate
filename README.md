@@ -34,6 +34,32 @@ dotnet test PcDoctor.slnx
 dotnet run --project src/PcDoctor.App
 ```
 
+## Сборка выпуска
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File build\release.ps1
+```
+
+Скрипт выполняет Release-сборку и все тесты, затем публикует программу как **self-contained win-x64**: обычная папка
+со встроенной средой .NET, без single-file и Native AOT, поэтому .NET устанавливать не нужно. Дальше скрипт:
+
+- проверяет состав публикации: среда .NET, WPF, SQLite, PDF, переводы, лицензии; отсутствие `.pdb`, баз, журналов и тестовых сборок;
+- проверяет версию, автора и Copyright в EXE;
+- запускает программу без доступного системного .NET и проверяет, что среда загружается из папки программы;
+- создаёт ZIP, сверяет его с папкой и запускает программу из распакованного архива;
+- пишет `SHA256SUMS.txt` и сверяет суммы.
+
+Результаты появляются только в `artifacts\` (папка в `.gitignore`):
+
+- `artifacts\publish\PcDoctorUltimate-1.0.0-win-x64\PcDoctorUltimate.exe` — программа;
+- `artifacts\dist\PcDoctorUltimate-1.0.0-win-x64.zip` — версия без установки;
+- `artifacts\dist\SHA256SUMS.txt` — контрольные суммы.
+
+Установщик описан в `installer\PcDoctorUltimate.iss` (Inno Setup 6). Он ставит программу для текущего пользователя
+без прав администратора в `%LocalAppData%\Programs\PC Doctor Ultimate`; ярлык на рабочем столе — по желанию;
+языки мастера RU/EN/FR. При удалении данные пользователя не удаляются. Собирается командой `build\release.ps1 -BuildInstaller`,
+если Inno Setup 6 установлен.
+
 ## Данные приложения
 
 `%LocalAppData%\PcDoctorUltimate\`
