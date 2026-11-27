@@ -13,8 +13,12 @@
         <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
     </UserControl.Resources>
 
-    <!-- Затемнение страницы и диалог в стиле Windows 11 (ContentDialog) -->
-    <Grid Background="{DynamicResource SmokeFillColorDefaultBrush}">
+    <!-- Затемнение страницы и диалог в стиле Windows 11 (ContentDialog).
+         Tab и стрелки не выходят за пределы окна подтверждения. -->
+    <Grid Background="{DynamicResource SmokeFillColorDefaultBrush}"
+          KeyboardNavigation.TabNavigation="Cycle"
+          KeyboardNavigation.ControlTabNavigation="Cycle"
+          KeyboardNavigation.DirectionalNavigation="Cycle">
         <Border MaxWidth="560" Margin="24" HorizontalAlignment="Center" VerticalAlignment="Center"
                 Background="{DynamicResource SolidBackgroundFillColorBaseBrush}"
                 BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
@@ -61,11 +65,12 @@
                         Background="{DynamicResource LayerFillColorDefaultBrush}"
                         BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="0,1,0,0">
                     <UniformGrid Columns="2">
+                        <!-- Подпись — по способу удаления из подтверждённого снимка -->
                         <Button Margin="0,0,4,0" Padding="12,7" HorizontalAlignment="Stretch"
                                 Style="{DynamicResource AccentButtonStyle}"
-                                Content="{Binding ActionButtonText}"
+                                Content="{Binding ConfirmButtonText}"
                                 Command="{Binding ConfirmCommand}" />
-                        <Button Margin="4,0,0,0" Padding="12,7" HorizontalAlignment="Stretch"
+                        <Button x:Name="CancelButton" Margin="4,0,0,0" Padding="12,7" HorizontalAlignment="Stretch"
                                 IsDefault="True" IsCancel="True"
                                 Content="{l:Loc Common_Cancel}"
                                 Command="{Binding CancelConfirmationCommand}" />

@@ -43,7 +43,10 @@
     </UserControl.Resources>
 
     <Grid>
-        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <!-- Пока открыто подтверждение, страница под ним недоступна — в том числе с клавиатуры (Tab, пробел):
+             выбор категорий и способ удаления нельзя изменить. -->
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                      IsEnabled="{Binding IsPageEnabled}">
             <StackPanel Margin="36,28,36,36" MaxWidth="1280">
 
                 <!-- Заголовок -->

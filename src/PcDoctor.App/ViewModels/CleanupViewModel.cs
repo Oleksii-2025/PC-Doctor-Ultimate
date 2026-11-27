@@ -34,6 +34,15 @@ public sealed partial class CleanupViewModel : ObservableObject, INavigationAwar
     private CleanupResult? _result;
     private CancellationTokenSource? _executionCancellation;
 
+    /// <summary>
+    /// Неизменяемый снимок того, что пользователь видит в окне подтверждения: план, категории и способ удаления.
+    /// Создаётся в <see cref="RequestCleanup"/>; окно подтверждения и выполнение строятся только из него.
+    /// </summary>
+    private CleanupRequest? _pendingRequest;
+
+    /// <summary>Идёт перестройка карточек категорий (например, при смене языка) — это не изменение выбора.</summary>
+    private bool _rebuildingCategories;
+
     public CleanupViewModel(
         ICleanupService service,
         IRecycleBin recycleBin,
@@ -64,9 +73,15 @@ public sealed partial class CleanupViewModel : ObservableObject, INavigationAwar
     public ObservableCollection<CleanupFileRow> SkippedFiles { get; } = [];
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsNotAnalyzed), nameof(IsAnalyzing), nameof(HasPlan), nameof(IsConfirming), nameof(IsExecuting), nameof(IsCompleted))]
+    [NotifyPropertyChangedFor(nameof(IsNotAnalyzed), nameof(IsAnalyzing), nameof(HasPlan), nameof(IsConfirming), nameof(IsExecuting), nameof(IsCompleted), nameof(IsPageEnabled))]
     [NotifyCanExecuteChangedFor(nameof(AnalyzeCommand), nameof(RequestCleanupCommand), nameof(ConfirmCommand))]
     public partial CleanupStage Stage { get; private set; }
+
+    /// <summary>
+    /// Страница под окном подтверждения недоступна (в том числе с клавиатуры): пока оно открыто,
+    /// нельзя изменить ни выбор категорий, ни способ удаления.
+    /// </summary>
+    public bool IsPageEnabled => Stage != CleanupStage.Confirming;
 
     public bool IsNotAnalyzed => Stage == CleanupStage.NotAnalyzed;
 
@@ -100,6 +115,7 @@ public sealed partial class CleanupViewModel : ObservableObject, INavigationAwar
     /// <summary>Пользователь выбрал безвозвратное удаление вместо Корзины.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ActionButtonText))]
+    [NotifyCanExecuteChangedFor(nameof(ConfirmCommand))]
     public partial bool PermanentRequested { get; set; }
 
     /// <summary>Отдельное согласие на безвозвратное удаление — сбрасывается каждый раз.</summary>
@@ -114,6 +130,10 @@ public sealed partial class CleanupViewModel : ObservableObject, INavigationAwar
 
     [ObservableProperty]
     public partial string ConfirmationTotal { get; private set; } = string.Empty;
+
+    /// <summary>Подпись кнопки в окне подтверждения — по способу удаления из снимка, а не по текущему флажку.</summary>
+    [ObservableProperty]
+    public partial string ConfirmButtonText { get; private set; } = string.Empty;
 
     [ObservableProperty]
     public partial string ResultTitle { get; private set; } = string.Empty;
@@ -183,50 +203,73 @@ public sealed partial class CleanupViewModel : ObservableObject, INavigationAwar
     [RelayCommand(CanExecute = nameof(CanRequestCleanup))]
     private void RequestCleanup()
     {
-        var loc = _localizer;
-        var selected = Categories.Where(c => c.IsSelected).ToList();
-
-        ConfirmationLines.Clear();
-        foreach (var category in selected)
+        var selected = Categories.Where(c => c.IsSelected && c.IsSelectable).Select(c => c.Scan.Category).ToHashSet();
+        if (_plan is null || selected.Count == 0)
         {
-            ConfirmationLines.Add($"{category.Title} — {category.SizeText}");
+            return;
         }
 
-        ConfirmationTotal = loc.Format("Cleanup_Confirm_Total",
-            selected.Sum(c => c.Scan.Items.Count).ToString("N0", loc.Culture),
-            loc.FormatBytes(selected.Sum(c => c.Scan.TotalBytes)));
-        ConfirmationText = loc[PermanentRequested ? "Cleanup_Confirm_PermanentText" : "Cleanup_Confirm_RecycleText"];
+        // Снимок фиксирует ровно то, что будет показано в подтверждении и выполнено после него.
+        _pendingRequest = new CleanupRequest(
+            _plan,
+            selected,
+            PermanentRequested ? DeletionMethod.Permanent : DeletionMethod.RecycleBin);
         PermanentAcknowledged = false;
+        UpdateConfirmationTexts();
         Stage = CleanupStage.Confirming;
     }
 
     private bool CanRequestCleanup() => Stage == CleanupStage.Ready && SelectedFileCount > 0;
 
     [RelayCommand]
-    private void CancelConfirmation()
+    private void CancelConfirmation() => CloseConfirmation();
+
+    /// <summary>Закрывает подтверждение без выполнения: снимок и согласие сбрасываются, выбор остаётся.</summary>
+    private void CloseConfirmation()
     {
+        _pendingRequest = null;
         PermanentAcknowledged = false;
-        Stage = CleanupStage.Ready;
+        if (Stage == CleanupStage.Confirming)
+        {
+            Stage = CleanupStage.Ready;
+        }
+
+        ConfirmCommand.NotifyCanExecuteChanged();
+    }
+
+    /// <summary>
+    /// Способ удаления изменился, пока открыто подтверждение: оно больше не соответствует действию —
+    /// закрываем его, пользователь открывает подтверждение заново.
+    /// </summary>
+    partial void OnPermanentRequestedChanged(bool value)
+    {
+        if (Stage == CleanupStage.Confirming)
+        {
+            CloseConfirmation();
+        }
     }
 
     [RelayCommand(CanExecute = nameof(CanConfirm))]
     private async Task ConfirmAsync()
     {
-        if (_plan is null)
+        // Те же условия, что и для доступности кнопки: команду можно вызвать и в обход CanExecute.
+        if (!CanConfirm() || _pendingRequest is not { } pending)
         {
             return;
         }
 
-        var request = new CleanupRequest(
-            _plan,
-            Categories.Where(c => c.IsSelected).Select(c => c.Scan.Category).ToHashSet(),
-            PermanentRequested ? DeletionMethod.Permanent : DeletionMethod.RecycleBin,
-            PermanentDeletionConfirmed: PermanentRequested && PermanentAcknowledged);
+        // Выполняется ровно подтверждённый снимок, и только один раз.
+        _pendingRequest = null;
+        var request = pending with
+        {
+            PermanentDeletionConfirmed = pending.Method == DeletionMethod.Permanent && PermanentAcknowledged,
+        };
+        var fileCount = SelectedScans(pending).Sum(c => c.Items.Count);
 
         PermanentAcknowledged = false;
         ErrorText = string.Empty;
         ProgressValue = 0;
-        ProgressText = _localizer.Format("Cleanup_Running", 0, SelectedFileCount);
+        ProgressText = _localizer.Format("Cleanup_Running", 0.ToString("N0", _localizer.Culture), fileCount.ToString("N0", _localizer.Culture));
         Stage = CleanupStage.Executing;
 
         using var cancellation = new CancellationTokenSource();
@@ -268,7 +311,14 @@ public sealed partial class CleanupViewModel : ObservableObject, INavigationAwar
         }
     }
 
-    private bool CanConfirm() => Stage == CleanupStage.Confirming && (!PermanentRequested || PermanentAcknowledged);
+    /// <summary>
+    /// Кнопка активна только для открытого подтверждения со снимком; безвозвратное удаление — только после
+    /// отдельного согласия. Способ удаления берётся из снимка, а не из флажка на странице.
+    /// </summary>
+    private bool CanConfirm() =>
+        Stage == CleanupStage.Confirming
+        && _pendingRequest is { } pending
+        && (pending.Method != DeletionMethod.Permanent || PermanentAcknowledged);
 
     [RelayCommand]
     private void Stop() => _executionCancellation?.Cancel();
@@ -277,6 +327,7 @@ public sealed partial class CleanupViewModel : ObservableObject, INavigationAwar
     [RelayCommand]
     private void Done()
     {
+        _pendingRequest = null;
         _result = null;
         SkippedFiles.Clear();
         Stage = CleanupStage.NotAnalyzed;
@@ -338,11 +389,19 @@ public sealed partial class CleanupViewModel : ObservableObject, INavigationAwar
         }
 
         var previous = Categories.ToDictionary(c => c.Scan.Category, c => c.IsSelected);
-        Categories.Clear();
-        foreach (var scan in _plan.Categories)
+        _rebuildingCategories = true;
+        try
         {
-            var selected = keepSelection && previous.TryGetValue(scan.Category, out var was) ? was : scan.SelectedByDefault;
-            Categories.Add(new CleanupCategoryViewModel(scan, selected, _localizer, UpdateSelection));
+            Categories.Clear();
+            foreach (var scan in _plan.Categories)
+            {
+                var selected = keepSelection && previous.TryGetValue(scan.Category, out var was) ? was : scan.SelectedByDefault;
+                Categories.Add(new CleanupCategoryViewModel(scan, selected, _localizer, UpdateSelection));
+            }
+        }
+        finally
+        {
+            _rebuildingCategories = false;
         }
 
         UpdateSelection();
@@ -356,6 +415,44 @@ public sealed partial class CleanupViewModel : ObservableObject, INavigationAwar
             selected.Count,
             SelectedFileCount.ToString("N0", _localizer.Culture),
             _localizer.FormatBytes(selected.Sum(c => c.Scan.TotalBytes)));
+
+        // Выбор изменился, пока открыто подтверждение: оно больше не соответствует тому, что выбрано, — закрываем.
+        if (!_rebuildingCategories
+            && Stage == CleanupStage.Confirming
+            && _pendingRequest is { } pending
+            && !pending.Categories.SetEquals(selected.Select(c => c.Scan.Category)))
+        {
+            CloseConfirmation();
+        }
+    }
+
+    /// <summary>Категории плана из снимка — в порядке плана.</summary>
+    private static IEnumerable<CategoryScan> SelectedScans(CleanupRequest request) =>
+        request.Plan.Categories.Where(c => request.Categories.Contains(c.Category));
+
+    /// <summary>Тексты окна подтверждения строятся только из снимка (и пересчитываются при смене языка).</summary>
+    private void UpdateConfirmationTexts()
+    {
+        ConfirmationLines.Clear();
+        if (_pendingRequest is not { } pending)
+        {
+            return;
+        }
+
+        var loc = _localizer;
+        var scans = SelectedScans(pending).ToList();
+        foreach (var scan in scans)
+        {
+            ConfirmationLines.Add($"{loc[$"CleanupCategory_{scan.Category}"]} — {loc.FormatBytes(scan.TotalBytes)}");
+        }
+
+        ConfirmationTotal = loc.Format("Cleanup_Confirm_Total",
+            scans.Sum(c => c.Items.Count).ToString("N0", loc.Culture),
+            loc.FormatBytes(scans.Sum(c => c.TotalBytes)));
+
+        var permanent = pending.Method == DeletionMethod.Permanent;
+        ConfirmationText = loc[permanent ? "Cleanup_Confirm_PermanentText" : "Cleanup_Confirm_RecycleText"];
+        ConfirmButtonText = loc[permanent ? "Cleanup_DeletePermanently" : "Cleanup_MoveToRecycleBin"];
     }
 
     private void ShowResult()
@@ -397,6 +494,11 @@ public sealed partial class CleanupViewModel : ObservableObject, INavigationAwar
     {
         AnalyzeButtonText = _localizer[_plan is null ? "Cleanup_Analyze" : "Cleanup_AnalyzeAgain"];
         OnPropertyChanged(nameof(ActionButtonText));
+        if (Stage == CleanupStage.Confirming)
+        {
+            UpdateConfirmationTexts();
+        }
+
         if (Stage == CleanupStage.Completed)
         {
             ShowResult();
