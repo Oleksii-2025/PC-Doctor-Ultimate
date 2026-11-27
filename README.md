@@ -1,276 +1,206 @@
 # PC Doctor Ultimate
 
-Приложение для диагностики и обслуживания Windows 11.
+**A free, privacy-friendly health check and safe maintenance tool for Windows 11.**
+PC Doctor Ultimate checks your processor, memory, disks and Windows logs, turns the result into a simple
+0–100 health score, and helps you clean temporary files and manage startup apps — always with a preview
+and your confirmation, never behind your back.
 
-**Стек:** C# · .NET 10 · WPF (Fluent-тема) · SQLite · Git
+[Русская версия](README.ru.md) · [Download](#download) · [Screenshots](#screenshots) · [Privacy](#privacy-and-safety) · [License](#license)
 
-![Главный экран](docs/screenshots/dashboard-ru-light.png)
+![PC Doctor Ultimate — home screen](docs/screenshots/dashboard-en.png)
 
-## Структура
+## Features
+
+- **Health score at a glance.** The home screen shows a 0–100 score, the problems that need attention
+  and how much space temporary files take.
+- **Read-only diagnostics.** Processor load, memory usage, free space on every local drive, drive health
+  reported by Windows, and errors from the Windows *System* and *Application* logs for the last 7 days.
+  Each finding comes with a plain-language explanation and a recommendation.
+- **Safe cleanup of temporary files.** User temp files, GPU shader cache, Windows error reports, browser
+  caches and crash dumps — only from an allow-list of known folders and only files older than 24 hours.
+  You see every category and file before anything happens. Files go to the **Recycle Bin** by default,
+  and every file is re-checked right before it is moved.
+- **Startup apps manager.** See what starts with Windows, who published it (verified digital signature),
+  and turn entries off or on again. Turning off is **reversible** — it uses the same mechanism as Task
+  Manager and never deletes the entry. Windows security components cannot be turned off.
+- **Check history and PDF reports.** Every check is saved with the values measured at that moment.
+  Search, filter and sort the history, open any past check and export a PDF report.
+- **Three languages and two themes.** English, Russian and French, switchable on the fly; light, dark
+  or the Windows setting; native Windows 11 look.
+- **Your data is protected.** The local database is backed up and verified before every update of its
+  structure; uninstalling or updating never deletes your data.
+
+What PC Doctor Ultimate is **not**: it is not an antivirus, it does not "clean the registry", it does
+not apply hidden "speed-up tweaks", and it does not replace professional diagnostic tools.
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Home](docs/screenshots/dashboard-ru.png) **Home** — health score, cleanup summary and problems that need attention | ![Diagnostics](docs/screenshots/diagnostics-ru.png) **Diagnostics** — processor, memory, disks, drive health and Windows logs |
+| ![Cleanup](docs/screenshots/cleanup-ru.png) **Cleanup** — categories, file counts and sizes before anything is touched | ![Cleanup confirmation](docs/screenshots/cleanup-confirm-ru.png) **Cleanup confirmation** — summary and Recycle Bin by default |
+| ![Startup apps](docs/screenshots/startup-ru.png) **Startup apps** — publisher, verified signature, path and source | ![Turning off a startup app](docs/screenshots/startup-confirm-ru.png) **Confirmation** before a startup app is turned off |
+| ![Protected security component](docs/screenshots/startup-protected-ru.png) **Protected** — Windows Security cannot be turned off | ![History](docs/screenshots/history-ru.png) **Check history** with search, filter and sorting |
+| ![Check details](docs/screenshots/history-detail-ru.png) **Check details** exactly as measured, with PDF export | ![Delete confirmation](docs/screenshots/history-delete-confirm-ru.png) **Deleting a history entry** always asks first |
+| ![Settings](docs/screenshots/settings-ru.png) **Settings** — language, theme, data folder, About | ![Dark theme](docs/screenshots/dashboard-dark-ru.png) **Dark theme** |
+| ![Diagnostics in English](docs/screenshots/diagnostics-en.png) **Diagnostics** in English | ![History in English](docs/screenshots/history-en.png) **History** in English |
+| ![Home in French](docs/screenshots/dashboard-fr.png) **Home** in French | ![Monitoring](docs/screenshots/monitoring-ru.png) **Monitoring** — planned for a future version |
+| ![Activity log](docs/screenshots/action-log-ru.png) **Activity log** — planned for a future version | |
+
+The screenshots were taken from the real application running with a separate demo data folder, so they
+contain test history instead of personal data.
+
+## System requirements
+
+| | |
+|---|---|
+| Operating system | **Windows 11 x64** (officially supported) |
+| Windows 10 | Windows 10 22H2 x64 works in practice, but .NET 10 does not officially support Windows 10 Home/Pro — use at your own discretion |
+| Processor | x64 (ARM64 is not built yet) |
+| Disk space | about 140 MB for the program, plus a few MB for your data |
+| Administrator rights | **not required** — the program never asks for them |
+| .NET | **not required** — the runtime is included |
+| Internet | **not required** |
+
+## Download
+
+Get the latest version from **[GitHub Releases](https://github.com/Oleksii-2025/PC-Doctor-Ultimate/releases/latest)**.
+
+| File | What it is |
+|---|---|
+| `PcDoctorUltimate-1.0.0-win-x64.zip` | The program — unzip and run, no installation needed |
+| `SHA256SUMS.txt` | Checksums to verify the download |
+
+### Install and run the ZIP version
+
+1. Download `PcDoctorUltimate-1.0.0-win-x64.zip` (and `SHA256SUMS.txt`) from the Releases page.
+2. *(Recommended)* Verify the download in PowerShell and compare the result with the value in `SHA256SUMS.txt`:
+   ```powershell
+   Get-FileHash .\PcDoctorUltimate-1.0.0-win-x64.zip -Algorithm SHA256
+   ```
+3. Right-click the ZIP → **Extract All…** and choose a folder, for example
+   `%LocalAppData%\Programs\PC Doctor Ultimate`.
+4. Open the extracted folder `PcDoctorUltimate-1.0.0-win-x64` and run **`PcDoctorUltimate.exe`**.
+5. The program is not code-signed yet, so Windows SmartScreen may show *“Windows protected your PC”*.
+   Click **More info → Run anyway** if you downloaded the file from the official Releases page.
+6. *(Optional)* Right-click `PcDoctorUltimate.exe` → **Show more options → Send to → Desktop (create shortcut)**.
+
+**Updating:** close the program and replace the program folder with the new version. **Removing:** close
+the program and delete the program folder. In both cases your history, settings and reports are kept —
+see [Your data](#your-data-and-backups).
+
+### Why no .NET installation is needed
+
+PC Doctor Ultimate is published as a **self-contained** application: the .NET 10 runtime and WPF are
+included in the program folder. You do not need to install .NET or any other component, and other
+programs on your computer are not affected. This is also why the folder is about 140 MB.
+
+## Privacy and safety
+
+- **Everything stays on your computer.** The program has no accounts, no cloud features, no telemetry
+  and no network code. Diagnostics, history and reports are processed and stored locally.
+- The only time the program opens a web page is when *you* click **Source code** in Settings.
+- **Nothing is deleted without your confirmation.** Cleanup shows a preview, asks for confirmation and
+  uses the Recycle Bin by default; permanent deletion needs a separate explicit choice.
+- **Documents, desktop, pictures, system folders and Windows Update folders are protected** by an
+  allow-list and path checks; links and junctions are never followed.
+- **Startup changes are reversible** and are saved in a journal before they are applied.
+- **No registry cleaning and no dubious “optimizations”.**
+- Diagnostics are **read-only**. The program runs without administrator rights; operations that would need
+  them are simply skipped with a clear message.
+- Passwords and tokens found in startup commands are masked before the command is saved in the startup
+  and activity journals.
+
+## Your data and backups
+
+All data lives in your user profile, separate from the program folder:
 
 ```
-src/
-  PcDoctor.Core            — доменная модель, контракты, правила безопасности (без WPF/WinAPI)
-  PcDoctor.Application     — сценарии: сканирование, планы действий, выполнение
-  PcDoctor.Infrastructure  — Windows (реестр — только чтение, WMI, журналы событий), SQLite
-  PcDoctor.App             — WPF-интерфейс (MVVM, CommunityToolkit.Mvvm)
-    Controls/              — собственные элементы (круговой индикатор оценки)
-    Localization/          — переключение языка на лету, расширение {l:Loc Key}
-    Resources/             — строки: Strings.resx (ru), Strings.en.resx, Strings.fr.resx
-    Services/              — тема, пользовательские предпочтения
-    Themes/                — общие стили поверх Fluent-темы
-    ViewModels/, Views/    — страницы
-tests/
-  PcDoctor.Core.Tests            — модель, правила, политика путей, сервисы Application
-  PcDoctor.Infrastructure.Tests  — SQLite, проверки на реальном ПК, файловые тесты очистки во временной папке
-  PcDoctor.App.Tests             — полнота переводов, ресурсы Fluent-темы, форматирование
+%LocalAppData%\PcDoctorUltimate\
+  Data\pcdoctor.db        settings, check history, activity journal (SQLite)
+  Data\Backups\           automatic database backups
+  Logs\                   program logs, kept for 14 days
 ```
 
-## Сборка и тесты
+PDF reports are saved wherever you choose.
+
+**Automatic backups.** Before the database structure is updated by a new version, PC Doctor Ultimate
+creates a consistent copy with the SQLite Online Backup API and verifies it (integrity check, schema
+version and the row count of every table). If the backup cannot be created or verified, the update is
+not applied and the database is left untouched. The 10 most recent backups are kept; older ones are
+removed only after a new backup has been verified.
+
+**Restoring a backup:** close the program, then copy the chosen file from `Data\Backups` over
+`Data\pcdoctor.db`. If a database was created by a newer version of the program, an older version will
+not modify it and will tell you to update instead. A damaged database file is never deleted — it is kept
+as `pcdoctor.db.corrupt-<date>` and a new database is created.
+
+## Limitations
+
+- **Monitoring** (real-time charts) and the **Activity log** screen are planned for future versions and
+  are shown as “coming soon”.
+- Drive temperature and wear are often available only with administrator rights; the program reports
+  this instead of asking for elevation.
+- `C:\Windows\Temp` and startup entries for all users (HKLM, common Startup folder) are view-only
+  without administrator rights.
+- Browser caches can be cleaned only while the browser is closed.
+- Moving thousands of files to the Recycle Bin can take a while (files are moved one by one, each re-checked).
+- Version 1.0.0 is distributed as a ZIP archive. An installer script (Inno Setup) is prepared in
+  `installer/` but the installer is not published yet.
+- The program is not code-signed yet, so SmartScreen may warn on first launch.
+- Only x64 builds are provided. Windows 10 Home/Pro is not officially supported by .NET 10 (see above).
+
+## Building from source
+
+Requirements: Windows 10/11 x64 and the .NET 10 SDK.
 
 ```powershell
-dotnet build PcDoctor.slnx
-dotnet test PcDoctor.slnx
-dotnet run --project src/PcDoctor.App
+git clone https://github.com/Oleksii-2025/PC-Doctor-Ultimate.git
+cd PC-Doctor-Ultimate
+dotnet build PcDoctor.slnx -c Release
+dotnet test PcDoctor.slnx -c Release
+dotnet run --project src/PcDoctor.App -c Release
 ```
 
-## Сборка выпуска
+Release build (tests, self-contained publish, launch test without a system .NET, ZIP and SHA256 —
+results go to `artifacts\`):
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File build\release.ps1
 ```
 
-Скрипт выполняет Release-сборку и все тесты, затем публикует программу как **self-contained win-x64**: обычная папка
-со встроенной средой .NET, без single-file и Native AOT, поэтому .NET устанавливать не нужно. Дальше скрипт:
+To try the program with a separate, empty data folder (for example for testing or demos), set
+`PCDOCTOR_DATA_DIR` to a full path before starting it; your normal data is not touched.
 
-- проверяет состав публикации: среда .NET, WPF, SQLite, PDF, переводы, лицензии; отсутствие `.pdb`, баз, журналов и тестовых сборок;
-- проверяет версию, автора и Copyright в EXE;
-- запускает программу без доступного системного .NET и проверяет, что среда загружается из папки программы;
-- создаёт ZIP, сверяет его с папкой и запускает программу из распакованного архива;
-- пишет `SHA256SUMS.txt` и сверяет суммы.
+```
+src/
+  PcDoctor.Core            domain model, rules, safety policies (no WPF/Win32)
+  PcDoctor.Application     use cases: diagnostics, cleanup, startup, history, reports
+  PcDoctor.Infrastructure  Windows integration (WMI, event logs, registry, file system), SQLite, PDF
+  PcDoctor.App             WPF user interface (MVVM), localization, themes
+tests/                     xUnit tests for every layer (temporary databases and folders only)
+build/                     release and icon scripts
+installer/                 Inno Setup script
+docs/                      screenshots and release notes
+```
 
-Результаты появляются только в `artifacts\` (папка в `.gitignore`):
+Tech stack: C#, .NET 10, WPF (Fluent theme), SQLite (Microsoft.Data.Sqlite, Dapper), PDFsharp/MigraDoc,
+Serilog, CommunityToolkit.Mvvm.
 
-- `artifacts\publish\PcDoctorUltimate-1.0.0-win-x64\PcDoctorUltimate.exe` — программа;
-- `artifacts\dist\PcDoctorUltimate-1.0.0-win-x64.zip` — версия без установки;
-- `artifacts\dist\SHA256SUMS.txt` — контрольные суммы.
+## License
 
-Установщик описан в `installer\PcDoctorUltimate.iss` (Inno Setup 6). Он ставит программу для текущего пользователя
-без прав администратора в `%LocalAppData%\Programs\PC Doctor Ultimate`; ярлык на рабочем столе — по желанию;
-языки мастера RU/EN/FR. При удалении данные пользователя не удаляются. Собирается командой `build\release.ps1 -BuildInstaller`,
-если Inno Setup 6 установлен.
+PC Doctor Ultimate is released under the [MIT License](LICENSE).
+Third-party components and their licenses are listed in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
 
-## Данные приложения
+## Author
 
-`%LocalAppData%\PcDoctorUltimate\`
+**Oleksii Ovchynnykov**
 
-- `Data\pcdoctor.db` — SQLite: настройки, история диагностики (с путями к созданным PDF), журнал действий,
-  журнал изменений автозагрузки
-  (схема версионируется миграциями)
-- `Data\Backups\pcdoctor-vВЕРСИЯ-ДАТА.db` — резервные копии базы. Перед каждой миграцией (обновлением программы)
-  создаётся согласованная копия через SQLite Online Backup API и проверяется: `integrity_check`, версия схемы,
-  число строк в каждой таблице. Без проверенной копии миграция не выполняется и база не изменяется.
-  Хранятся 10 последних копий; более старые удаляются только после успешной проверки новой.
-  Если база создана более новой версией программы, старая версия её не изменяет и закрывается с сообщением.
-  Восстановление: закрыть программу и скопировать нужную копию на место `Data\pcdoctor.db`.
-- `Logs\pcdoctor-ГГГГММДД.log` — журнал работы, хранится 14 дней
+## Feedback and bug reports
 
-## Диагностика
+Source code: <https://github.com/Oleksii-2025/PC-Doctor-Ultimate>
 
-![Результаты диагностики](docs/screenshots/diagnostics-ru-top.png)
-
-Все проверки работают только на чтение и не требуют прав администратора:
-
-| Проверка | Источник | Порог |
-|---|---|---|
-| Загрузка процессора | `GetSystemTimes`, замер 2 с; самые активные процессы | ≥ 85 % — предупреждение |
-| Оперативная память | `GlobalMemoryStatusEx` | ≥ 80 % — предупреждение, ≥ 95 % — критично |
-| Свободное место | все локальные диски | < 15 % — предупреждение, < 5 % — критично; для системного диска также < 20 ГБ / < 5 ГБ |
-| Состояние накопителей | WMI `MSFT_PhysicalDisk` (+ температура и износ, если доступны) | состояние Windows, прогноз отказа, износ ≥ 80/95 %, температура ≥ 70 °C |
-| Журналы Windows | «Система» и «Приложение» за 7 дней | синий экран и ошибки диска — критично; WHEA и неожиданные выключения — предупреждение; прочие ошибки — информация |
-
-**Оценка 0–100:** предупреждение −8, критично −20, штраф одной категории не больше 30;
-при любой критической проблеме оценка не выше 69. 80–100 — хорошее состояние, 50–79 — требует внимания, ниже 50 — критическое.
-
-Нет доступа к отдельным данным — это не ошибка: показывается информационное примечание, остальные проверки выполняются.
-Сбой одной проверки не прерывает остальные. Отчёты сохраняются в SQLite (`diagnostic_runs`).
-
-## Очистка
-
-![Окно подтверждения очистки](docs/screenshots/cleanup-confirm-ru.png)
-
-Порядок: **анализ (только чтение) → предварительный просмотр → подтверждение → проверка каждого файла → удаление → отчёт и журнал**.
-
-| Категория | Где | По умолчанию |
-|---|---|---|
-| Временные файлы пользователя | `%TEMP%` | выбрана |
-| Временные файлы Windows | `C:\Windows\Temp` (если доступна без прав администратора) | выбрана |
-| Кэш шейдеров видеокарты | `D3DSCache`, кэши NVIDIA/AMD/Intel | выбрана |
-| Отчёты об ошибках Windows | `WER\ReportArchive`, `WER\ReportQueue` | выбрана |
-| Кэш Edge / Chrome / Firefox | только папки кэша реальных профилей (`Local State`, `profiles.ini`); браузер должен быть закрыт | не выбрана |
-| Аварийные дампы программ | `%LocalAppData%\CrashDumps` | не выбрана |
-
-**Безопасность:**
-
-- Только разрешённый список папок; корни определяются через Known Folders API и проверяются политикой путей
-  (системные и пользовательские папки, Program Files, OneDrive, данные приложения — под защитой).
-- Учитываются только файлы старше 24 часов; удаляются только файлы, а не папки.
-- Ссылки и junction-точки не обходятся при анализе и повторно проверяются непосредственно перед удалением
-  (каждая папка от корня до файла).
-- Идентичность файла сверяется перед удалением полностью: том, идентификатор файла NTFS, размер, время создания
-  и изменения, число жёстких ссылок — подменённый или изменённый файл пропускается.
-- Занятые файлы пропускаются; программы не закрываются, процессы не завершаются.
-- По умолчанию — **в Корзину**. Если Корзина на диске отключена или файл для неё слишком велик — файл пропускается,
-  а не удаляется безвозвратно. Безвозвратное удаление — только с отдельным согласием в окне подтверждения.
-- Корзина не очищается: показывается только её размер и кнопка «Открыть Корзину».
-- План действует 15 минут и используется один раз. Каждая очистка записывается в `audit_log`.
-
-## Автозагрузка
-
-![Раздел «Автозагрузка»](docs/screenshots/startup-ru.png)
-
-Источники: реестр `Run` (HKCU, HKLM и HKLM WOW6432Node), папки «Автозагрузка» текущего пользователя и общая;
-`RunOnce` (HKCU, HKLM) — только просмотр. Планировщик заданий, службы и другие механизмы не затрагиваются.
-
-Для каждой записи: название, издатель, путь, источник, состояние и действие «Отключить» / «Включить».
-Издатель берётся из **действительной цифровой подписи** (WinVerifyTrust, встроенной или из каталога Windows);
-если подписи нет — «Неизвестный издатель» и то, что указано в самом файле. Пояснение показывается только
-из описания, которое сообщает сам файл («Описание из файла»), — назначение программ не придумывается.
-Есть поиск, фильтр «Все / Включённые / Отключённые» и сортировка по названию или источнику.
-
-![Подтверждение изменения](docs/screenshots/startup-confirm-ru.png)
-
-**Безопасность:**
-
-- Отключение — тем же механизмом, что и в Диспетчере задач: отметка в
-  `…\Explorer\StartupApproved\{Run, Run32, StartupFolder}`. Сама запись `Run` или ярлык **не изменяются и не удаляются**.
-- Перед каждым изменением — подтверждение с названием, издателем, источником, расположением и командой; «Отмена» по умолчанию.
-  Только по одной записи — массового отключения нет.
-- Перед записью сервис перечитывает запись: если она изменилась или исчезла после показа, ничего не меняется.
-- Прежнее значение отметки сохраняется в SQLite (`startup_changes`) **до** изменения; без сохранённых данных изменение не выполняется.
-  «Включить» восстанавливает исходные байты отметки. Каждое действие пишется в `audit_log`.
-- Компоненты Windows и средства безопасности (Windows Security, антивирусы) защищены от отключения — только при
-  действительной подписи Microsoft или производителя, поэтому вредоносный файл не может «притвориться» защищённым.
-- Предупреждения: неизвестный издатель, недействительная подпись, файл не найден, необычное расположение
-  (временные папки, «Загрузки», Корзина, корень профиля), запуск через cmd/PowerShell/wscript/rundll32.
-- Права администратора не запрашиваются. Если для записи всех пользователей (HKLM, общая папка) их нет —
-  понятное сообщение, ничего не меняется. Повреждённые записи и неизвестное состояние — только просмотр.
-
-![Защищённое средство безопасности](docs/screenshots/startup-protected-ru.png)
-
-## История проверок и PDF-отчёты
-
-![История проверок](docs/screenshots/history-ru.png)
-
-Раздел «История» показывает все сохранённые проверки: дату и время, оценку с цветовой индикацией, состояние,
-количество проблем и продолжительность. Есть поиск (по дате и названиям проблем), фильтр по результату
-и сортировка по дате или оценке.
-
-Подробности проверки показываются **ровно такими, какими они были на момент проверки**: результаты хранятся
-в SQLite в нейтральном виде (ключи и значения), ничего не пересчитывается по текущему состоянию компьютера.
-
-![Подробности проверки](docs/screenshots/history-detail-ru.png)
-
-**PDF-отчёт** («Создать PDF», затем «Открыть отчёт»): заголовок, дата и время, оценка, сводка, таблицы
-по категориям (процессор, память, диски, накопители, журналы), ошибки, предупреждения и рекомендации,
-нижний колонтитул с номером страницы («Страница 1 из 2»). Шрифт Segoe UI (запасной — Arial) встраивается
-в документ — кириллица и французские символы отображаются корректно. Язык отчёта — язык интерфейса.
-
-| Русский | Français |
-|---|---|
-| ![PDF RU](docs/screenshots/report-pdf-ru.png) | ![PDF FR](docs/screenshots/report-pdf-fr.png) |
-
-**Надёжность:**
-
-- Папку и имя файла выбирает пользователь (стандартное окно «Сохранить как»). Существующий PDF заменяется
-  только после подтверждения в этом окне; сервис дополнительно отказывает без подтверждения.
-- PDF сначала пишется во временный файл рядом с целевым и только потом переименовывается — частично записанный
-  или повреждённый отчёт не появляется, прежний файл не портится. При ошибке история не изменяется, можно повторить.
-- Удаление записи истории — только по одной и только после подтверждения; созданные PDF на диске не удаляются.
-  Старые отчёты и история автоматически не удаляются; обновление схемы БД только добавляет столбцы.
-- В отчёт попадают только результаты проверок — без паролей, токенов и настроек.
-- Библиотека PDF: **PDFsharp/MigraDoc 6.2.4 (MIT)**. Версии 6.5+ распространяются под AGPL-3.0 — не обновлять
-  без решения по лицензии. Транзитивная зависимость `System.Security.Cryptography.Pkcs` закреплена на исправленной версии.
-
-![Подтверждение удаления](docs/screenshots/history-delete-ru.png)
-
-## Локализация
-
-Основной язык — русский (`Strings.resx`), переводы — в `Strings.en.resx` и `Strings.fr.resx`.
-Тесты проверяют, что во всех языках одинаковый набор ключей и плейсхолдеров `{0}`,
-а все ключи, используемые в XAML и коде, существуют.
-
-## Принципы
-
-- Диагностика выполняется только в режиме чтения.
-- Любое изменяющее действие проходит путь: **План → Предпросмотр → Подтверждение → Выполнение → Журнал**.
-- Файлы удаляются в Корзину. Без подтверждения пользователя ничего не удаляется.
-- Очистки реестра и сомнительных «оптимизаций» Windows нет.
-- Приложение работает без прав администратора и не запрашивает их; операции, которым они нужны, не выполняются,
-  а пользователь получает понятное сообщение.
-- Языки интерфейса: русский (основной), английский, французский.
-
-## Проверка качества (этап 6)
-
-Результат на Windows 11 Home 26200, .NET 10, Debug-сборка: `dotnet build` — 0 ошибок и 0 предупреждений;
-`dotnet test` — **339 тестов пройдено** (Core 212, Infrastructure 87, App 40), 0 не пройдено.
-Тесты используют только временные базы данных и временные папки и не меняют автозагрузку, историю и файлы компьютера.
-
-**Проверенные сценарии:** первый и повторный запуск; отсутствующая, пустая, обрезанная и повреждённая база;
-сбой миграции (история не теряется); пустая история и история из 1000 записей; смена языка и темы; ошибки доступа,
-недоступные диски и ошибки чтения при очистке; создание PDF, повторное создание и замена открытого в просмотрщике файла;
-удаление записи истории и отмена удаления; отмена операций; запуск без прав администратора.
-
-**Исправлено по итогам проверки:**
-
-| Проблема | Исправление |
-|---|---|
-| Повреждённый файл базы данных не давал запустить приложение | Файл переименовывается в `pcdoctor.db.corrupt-ДАТА` (не удаляется), создаётся новая база, пользователь получает сообщение с путём к копии |
-| Диагностика без проверок завершалась ошибкой индекса | Пустой список проверок даёт пустой отчёт с оценкой 100 |
-| Замена PDF, открытого в просмотрщике, давала невнятную ошибку | Отдельный статус «Файл открыт в другой программе»; прежний файл и история не меняются |
-| Токены и пароли из командной строки автозагрузки могли попасть в журналы | `SecretRedactor` маскирует `--token=…`, `/password:…`, `api_key`, данные в URL перед записью в `startup_changes` и `audit_log` |
-| Папки обновлений Windows не входили в строгий список защиты | Добавлены `SoftwareDistribution`, `servicing`, `Installer`, `Boot`, `Fonts`, `assembly`, `Microsoft.NET`, `SystemApps`, `SystemResources` |
-| `async void OnExit`: журнал и соединения SQLite могли не закрыться | Синхронное завершение с таймаутом, освобождение пула соединений, запись «exited» в журнал |
-| Тема применялась без экземпляра WPF-приложения с исключением | Проверка `Application.Current` |
-| История с большим числом записей строилась без виртуализации | Виртуализированный список; подробности — в отдельной области прокрутки |
-| Карточка очистки на главной теряла заголовок, если анализ не удался | Показывается «Анализ ещё не выполнен» |
-
-**Безопасность:** очистка работает только в разрешённых папках с временными файлами — документы, рабочий стол,
-изображения, видео, музыка, системные папки и папки обновлений Windows защищены политикой путей и тестами;
-автоматического удаления нет; очистки реестра нет; Microsoft Defender и другие средства безопасности с действительной
-подписью нельзя отключить; изменения автозагрузки обратимы; все изменения — только после подтверждения;
-пароли и токены в журналы и PDF не попадают.
-
-**Интерфейс и производительность:** все страницы проверены в минимальном размере окна (1000×640) на русском,
-французском и английском, в том числе после переключения языка «на лету»: обрезанного текста нет, длинные имена
-сокращаются многоточием. Окно с главной страницей доступно примерно через 4 с после запуска процесса (Debug-сборка),
-база данных готова за ~0,25 с после старта. После 180 переходов между страницами число дескрипторов и GDI/USER-объектов
-не растёт (887 → 875, GDI 23 → 23); выход — с кодом 0 и записью в журнале.
-
-## Известные ограничения
-
-- «Мониторинг» и «Журнал действий» — пока заглушки «Скоро»; записи действий уже сохраняются в `audit_log`.
-- Температура и износ накопителей доступны не на всех устройствах и часто требуют прав администратора.
-- `C:\Windows\Temp`, а также записи автозагрузки для всех пользователей (HKLM, общая папка) без прав администратора
-  только показываются.
-- Перемещение в Корзину выполняется по одному файлу — при тысячах файлов это занимает время.
-- Кэш браузера очищается только при закрытом браузере.
-- Библиотека PDF закреплена на версии 6.2.4 из-за смены лицензии в 6.5+.
-- Восстановление из повреждённой базы не переносит её данные: копия сохраняется рядом для ручного анализа.
-
-## Этапы
-
-Нумерация соответствует утверждённой дорожной карте.
-
-- [x] 0. Каркас решения
-- [x] 1. Оболочка: навигация, Fluent-тема, DI, логирование, SQLite, каркас Dashboard, настройки языка и темы
-- [x] 2. Диагностика (только чтение) и оценка состояния
-- [x] 3. Очистка временных файлов с предпросмотром и подтверждением
-- [x] 4. Управление автозагрузкой (обратимое отключение и включение)
-- [x] 5. История проверок и PDF-отчёты
-- [x] 6. Проверка качества, стабильности и безопасности
-- [ ] 7. Сборка и установщик
-
-Запланировано, номер этапа — по согласованию:
-
-- [ ] Мониторинг CPU, RAM и дисков в реальном времени
+Found a bug or have an idea? Please open an issue on
+[GitHub Issues](https://github.com/Oleksii-2025/PC-Doctor-Ultimate/issues) and include your Windows
+version, the program version (Settings → About) and the steps to reproduce. Log files from
+`%LocalAppData%\PcDoctorUltimate\Logs` can help — please review them before sharing.
