@@ -5,17 +5,23 @@
 
 .DESCRIPTION
     Все результаты — только в artifacts\ (папка в .gitignore):
-      artifacts\publish\PcDoctorUltimate-<версия>-win-x64\   — опубликованная программа (обычная папка, не single-file)
-      artifacts\dist\PcDoctorUltimate-<версия>-win-x64.zip  — архив без установки
-      artifacts\dist\SHA256SUMS.txt                          — контрольные суммы файлов в dist
-      artifacts\dist\PcDoctorUltimate-<версия>-Setup-win-x64.exe — только с -BuildInstaller и установленным Inno Setup
+      artifacts\publish\PcDoctorUltimate-<версия>-win-x64\              — опубликованная программа (обычная папка, не single-file)
+      artifacts\dist\<версия>\PcDoctorUltimate-<версия>-win-x64.zip      — архив без установки
+      artifacts\dist\<версия>\SHA256SUMS.txt                             — контрольные суммы файлов только этой версии
+      artifacts\dist\<версия>\PcDoctorUltimate-<версия>-Setup-win-x64.exe — только с -BuildInstaller и установленным Inno Setup
+
+    Готовый выпуск никогда не перезаписывается и не удаляется: если выпуск текущей версии уже существует
+    (папка artifacts\dist\<версия>\ или архив прежней схемы artifacts\dist\PcDoctorUltimate-<версия>-win-x64.zip),
+    скрипт останавливается до сборки и до любой очистки. Для нового выпуска поднимите <Version> в Directory.Build.props.
 
     Скрипт ничего не скачивает и не устанавливает. Пользовательские данные (%LocalAppData%\PcDoctorUltimate)
     не копируются и не изменяются.
 
     Проверка запуска (если не указан -SkipLaunchTest) открывает программу из опубликованной папки и из распакованного
-    ZIP так же, как это делает пользователь: она работает с обычной папкой данных текущего пользователя.
+    ZIP с отдельной временной папкой данных (переменная PCDOCTOR_DATA_DIR → artifacts\launch-data\...): настоящая база
+    пользователя не открывается; после закрытия окна скрипт проверяет, что она не изменилась.
     Окно закрывается штатно через несколько секунд; никаких действий в программе не выполняется.
+    Перед сборкой закройте PC Doctor Ultimate: работающая программа может изменить свою базу во время проверки.
 
 .EXAMPLE
     powershell -NoProfile -ExecutionPolicy Bypass -File build\release.ps1
@@ -54,11 +60,27 @@ $Version = $versionNode.InnerText.Trim()
 $Name = "PcDoctorUltimate-$Version-$Runtime"
 $Artifacts = Join-Path $Root 'artifacts'
 $PublishDir = Join-Path $Artifacts "publish\$Name"
-$DistDir = Join-Path $Artifacts 'dist'
+# Каждый выпуск — в своей папке: архив, установщик и контрольные суммы разных версий не смешиваются.
+$DistDir = Join-Path $Artifacts "dist\$Version"
 $ZipPath = Join-Path $DistDir "$Name.zip"
 $SumsPath = Join-Path $DistDir 'SHA256SUMS.txt'
+# Выпуски прежней схемы лежат прямо в artifacts\dist (например, 1.0.0) — они тоже считаются готовыми.
+$LegacyZipPath = Join-Path $Artifacts "dist\$Name.zip"
 Write-Host "PC Doctor Ultimate $Version ($Runtime)"
 Write-Host "Repository: $Root"
+
+# --- Защита готовых выпусков: до сборки и до любой очистки ------------------------------------------------------
+# Существующий выпуск не удаляется и не перезаписывается ни при каких параметрах.
+if (Test-Path -LiteralPath $DistDir) {
+    Fail "Release $Version already exists: $DistDir. Existing releases are never overwritten. Bump <Version> in Directory.Build.props (or, after checking it is not a published release, remove the folder manually)."
+}
+if (Test-Path -LiteralPath $LegacyZipPath) {
+    Fail "Release $Version already exists: $LegacyZipPath. Existing releases are never overwritten. Bump <Version> in Directory.Build.props."
+}
+
+# --- Настоящая папка данных пользователя: проверка запуска её не открывает ------------------------------------------
+$RealDataDir = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'PcDoctorUltimate\Data'
+$LaunchDataRoot = Join-Path $Artifacts 'launch-data'
 
 # Защита: удаляем только папки внутри artifacts этого репозитория.
 function Reset-Folder([string]$Path) {
@@ -128,15 +150,45 @@ if ($info.LegalCopyright -notlike '*2026 Oleksii Ovchynnykov') { Fail "EXE Legal
 $publishBytes = ($files | Measure-Object Length -Sum).Sum
 Write-Host ("OK: {0} files, {1:N1} MB; {2} {3:N0} KB, version {4}, {5}" -f $files.Count, ($publishBytes / 1MB), $ExeName, ($exe.Length / 1KB), $info.ProductVersion, $info.LegalCopyright)
 
-# --- 4. Проверка запуска без системного .NET -------------------------------------------------------------------
-function Test-Launch([string]$Folder, [string]$Label) {
+# --- 4. Проверка запуска без системного .NET и без настоящих данных пользователя ----------------------------------
+
+# Состояние настоящей папки данных (база, её служебные файлы и резервные копии): путь, размер, время изменения.
+function Get-RealDataSnapshot {
+    if (-not (Test-Path -LiteralPath $RealDataDir)) { return '<no data folder>' }
+    $items = @(Get-ChildItem -LiteralPath $RealDataDir -Recurse -File -Force | Sort-Object FullName |
+        ForEach-Object { '{0}|{1}|{2}' -f $_.FullName, $_.Length, $_.LastWriteTimeUtc.Ticks })
+    return ($items -join "`n")
+}
+
+# Текст журнала программы; файл может быть ещё открыт программой на запись.
+function Read-SharedText([string]$Path) {
+    $stream = [System.IO.File]::Open($Path, [System.IO.FileMode]::Open, [System.IO.FileAccess]::Read, [System.IO.FileShare]::ReadWrite)
+    try { return (New-Object System.IO.StreamReader($stream)).ReadToEnd() } finally { $stream.Dispose() }
+}
+
+function Test-Launch([string]$Folder, [string]$Label, [string]$DataFolderName) {
     $exePath = Join-Path $Folder $ExeName
-    $saved = @{ DOTNET_ROOT = $env:DOTNET_ROOT; DOTNET_MULTILEVEL_LOOKUP = $env:DOTNET_MULTILEVEL_LOOKUP; PATH = $env:PATH }
+
+    # Отдельная временная папка данных. Программа принимает PCDOCTOR_DATA_DIR только как полный путь
+    # с буквой диска или UNC (AppPaths.CreateDefault), иначе молча берёт настоящую папку — поэтому проверяем заранее.
+    $dataDir = [System.IO.Path]::GetFullPath((Join-Path $LaunchDataRoot $DataFolderName))
+    if ($dataDir -notmatch '^[A-Za-z]:\\' -and $dataDir -notmatch '^\\\\') { Fail "Launch data folder is not an absolute path: $dataDir" }
+    if ($dataDir.StartsWith((Split-Path $RealDataDir -Parent), [System.StringComparison]::OrdinalIgnoreCase)) { Fail "Launch data folder is inside the real user data folder: $dataDir" }
+    Reset-Folder $dataDir
+    $isolatedDb = Join-Path $dataDir 'Data\pcdoctor.db'
+    $realBefore = Get-RealDataSnapshot
+
+    $saved = @{
+        DOTNET_ROOT = $env:DOTNET_ROOT; DOTNET_MULTILEVEL_LOOKUP = $env:DOTNET_MULTILEVEL_LOOKUP; PATH = $env:PATH
+        PCDOCTOR_DATA_DIR = $env:PCDOCTOR_DATA_DIR
+    }
     try {
         # Системный .NET недоступен: ложный DOTNET_ROOT и PATH без папки dotnet.
         $env:DOTNET_ROOT = Join-Path $env:TEMP 'no-dotnet-here'
         $env:DOTNET_MULTILEVEL_LOOKUP = '0'
         $env:PATH = (($env:PATH -split ';') | Where-Object { $_ -and $_ -notmatch '\\dotnet\\?$' }) -join ';'
+        # Данные программы — только во временной папке (переменная наследуется запущенным процессом).
+        $env:PCDOCTOR_DATA_DIR = $dataDir
 
         $process = Start-Process -FilePath $exePath -WorkingDirectory $Folder -PassThru
         $watch = [System.Diagnostics.Stopwatch]::StartNew()
@@ -148,6 +200,12 @@ function Test-Launch([string]$Folder, [string]$Label) {
         }
         if ($process.MainWindowHandle -eq [IntPtr]::Zero) { Stop-Process -Id $process.Id -Force; Fail "$Label window did not appear" }
         $startup = $watch.Elapsed.TotalSeconds
+
+        # Программа приняла переменную: при запуске она пишет папку данных в журнал внутри этой же папки.
+        $logs = @(Get-ChildItem -LiteralPath (Join-Path $dataDir 'Logs') -Filter 'pcdoctor-*.log' -File -ErrorAction SilentlyContinue)
+        $accepted = @($logs | Where-Object { (Read-SharedText $_.FullName).Contains("Data folder: $dataDir") }).Count -gt 0
+        if (-not $accepted) { Stop-Process -Id $process.Id -Force; Fail "$Label did not use the isolated data folder $dataDir (PCDOCTOR_DATA_DIR was not accepted)" }
+
         Start-Sleep -Seconds 3
         $process.Refresh()
 
@@ -160,24 +218,35 @@ function Test-Launch([string]$Folder, [string]$Label) {
         if ($process.ExitCode -ne 0) { Fail "$Label exit code $($process.ExitCode)" }
         if ($modules.Count -lt 4) { Fail "$Label runtime modules not found (loaded: $loaded)" }
         if ($outside.Count -gt 0) { Fail "$Label loaded runtime files from outside the app folder: $(($outside | ForEach-Object FileName) -join ', ')" }
-        Write-Host ("OK: {0} started in {1:N1} s without system .NET, modules from app folder: {2}; exit code 0" -f $Label, $startup, $loaded)
+
+        # Тестовая база создана в изолированной папке, настоящая папка данных не изменилась.
+        if (-not (Test-Path -LiteralPath $isolatedDb)) { Fail "$Label did not create the test database $isolatedDb" }
+        if ((Get-RealDataSnapshot) -ne $realBefore) { Fail "$Label changed the real user data folder $RealDataDir (was PC Doctor Ultimate running during the build?)" }
+        Write-Host ("OK: {0} started in {1:N1} s without system .NET, modules from app folder: {2}; isolated data, real data unchanged; exit code 0" -f $Label, $startup, $loaded)
     }
     finally {
+        # Исходные значения возвращаются и при ошибке.
         $env:DOTNET_ROOT = $saved.DOTNET_ROOT
         $env:DOTNET_MULTILEVEL_LOOKUP = $saved.DOTNET_MULTILEVEL_LOOKUP
         $env:PATH = $saved.PATH
+        $env:PCDOCTOR_DATA_DIR = $saved.PCDOCTOR_DATA_DIR
     }
+
+    # Успешная проверка: временная папка данных больше не нужна (при ошибке остаётся для разбора).
+    Remove-Item -LiteralPath $dataDir -Recurse -Force
 }
 
 if (-not $SkipLaunchTest) {
     Write-Step 'Launch test (publish folder)'
-    Test-Launch $PublishDir 'Published app'
+    Test-Launch $PublishDir 'Published app' 'publish'
 }
 
 # --- 5. ZIP ---------------------------------------------------------------------------------------------------------
 Write-Step 'ZIP archive'
-if (-not (Test-Path $DistDir)) { New-Item -ItemType Directory -Force -Path $DistDir | Out-Null }
-foreach ($old in @($ZipPath, $SumsPath)) { if (Test-Path $old) { Remove-Item -LiteralPath $old -Force } }
+# Папка выпуска создаётся только сейчас и только новой: существующие файлы не удаляются и не заменяются.
+# Если сборка прервётся после этого места, папку нужно проверить и удалить вручную перед повторным запуском.
+if (Test-Path -LiteralPath $DistDir) { Fail "Release folder appeared during the build: $DistDir" }
+New-Item -ItemType Directory -Path $DistDir | Out-Null
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
 # Архив содержит одну папку PcDoctorUltimate-<версия>-win-x64 — распаковка не смешивает файлы с чужими.
 # Записи создаются вручную: ZipFile.CreateFromDirectory в Windows PowerShell 5.1 пишет пути с «\»,
@@ -219,7 +288,7 @@ if (-not $SkipLaunchTest) {
     $extractRoot = Join-Path $Artifacts 'zip-test'
     Reset-Folder $extractRoot
     [System.IO.Compression.ZipFile]::ExtractToDirectory($ZipPath, $extractRoot)
-    Test-Launch (Join-Path $extractRoot $Name) 'App from ZIP'
+    Test-Launch (Join-Path $extractRoot $Name) 'App from ZIP' 'zip'
     Remove-Item -LiteralPath $extractRoot -Recurse -Force
 }
 
@@ -241,7 +310,9 @@ else {
 
 # --- 7. SHA256SUMS.txt ------------------------------------------------------------------------------------------------
 Write-Step 'SHA256 checksums'
-$distFiles = @(Get-ChildItem $DistDir -File | Where-Object { $_.Name -ne 'SHA256SUMS.txt' } | Sort-Object Name)
+# Только файлы этой версии (папка dist\<версия>); файл сумм создаётся новым, существующий не заменяется.
+if (Test-Path -LiteralPath $SumsPath) { Fail "Checksum file already exists: $SumsPath" }
+$distFiles = @(Get-ChildItem -LiteralPath $DistDir -File | Where-Object { $_.Name -ne 'SHA256SUMS.txt' } | Sort-Object Name)
 $lines = foreach ($file in $distFiles) { '{0}  {1}' -f (Get-FileHash $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant(), $file.Name }
 [System.IO.File]::WriteAllLines($SumsPath, [string[]]$lines, (New-Object System.Text.UTF8Encoding $false))
 
