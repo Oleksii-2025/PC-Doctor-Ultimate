@@ -154,12 +154,20 @@ public sealed partial class StartupViewModel : ObservableObject, INavigationAwar
     {
         if (_scan is null)
         {
-            await RefreshAsync().ConfigureAwait(true);
+            await LoadAsync().ConfigureAwait(true);
         }
     }
 
+    /// <summary>Кнопка «Обновить список»: сообщение о прошлой операции устарело — убираем его и перечитываем данные.</summary>
     [RelayCommand(CanExecute = nameof(CanUseCommands))]
-    private async Task RefreshAsync()
+    private Task RefreshAsync()
+    {
+        MessageText = string.Empty;
+        return LoadAsync();
+    }
+
+    /// <summary>Перечитывание данных; вызывается и после операций — их сообщение о результате сохраняется.</summary>
+    private async Task LoadAsync()
     {
         IsBusy = true;
         EmptyText = _localizer["Startup_Scanning"];
@@ -232,7 +240,7 @@ public sealed partial class StartupViewModel : ObservableObject, INavigationAwar
         }
 
         // После любого исхода — актуальный список.
-        await RefreshAsync().ConfigureAwait(true);
+        await LoadAsync().ConfigureAwait(true);
     }
 
     private bool CanUseCommands() => !IsBusy;

@@ -78,7 +78,7 @@ public sealed partial class HistoryViewModel : ObservableObject, INavigationAwar
         {
             if (report is not null && _loaded)
             {
-                ui.Post(() => _ = RefreshAsync());
+                ui.Post(() => _ = LoadAsync());
             }
         };
 
@@ -192,12 +192,20 @@ public sealed partial class HistoryViewModel : ObservableObject, INavigationAwar
     {
         if (!_loaded)
         {
-            await RefreshAsync().ConfigureAwait(true);
+            await LoadAsync().ConfigureAwait(true);
         }
     }
 
+    /// <summary>Кнопка «Обновить список»: сообщение о прошлой операции устарело — убираем его и перечитываем данные.</summary>
     [RelayCommand(CanExecute = nameof(CanUseCommands))]
-    private async Task RefreshAsync()
+    private Task RefreshAsync()
+    {
+        MessageText = string.Empty;
+        return LoadAsync();
+    }
+
+    /// <summary>Перечитывание данных; вызывается и после операций — их сообщение о результате сохраняется.</summary>
+    private async Task LoadAsync()
     {
         IsBusy = true;
         try
@@ -296,7 +304,7 @@ public sealed partial class HistoryViewModel : ObservableObject, INavigationAwar
             IsBusy = false;
         }
 
-        await RefreshAsync().ConfigureAwait(true);
+        await LoadAsync().ConfigureAwait(true);
     }
 
     [RelayCommand(CanExecute = nameof(CanUseCommands))]
@@ -336,7 +344,7 @@ public sealed partial class HistoryViewModel : ObservableObject, INavigationAwar
             IsBusy = false;
         }
 
-        await RefreshAsync().ConfigureAwait(true);
+        await LoadAsync().ConfigureAwait(true);
     }
 
     [RelayCommand]

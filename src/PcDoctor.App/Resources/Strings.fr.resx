@@ -48,7 +48,10 @@
     <value>Vue d&apos;ensemble du système et indicateurs clés</value>
   </data>
   <data name="Dashboard_Refresh" xml:space="preserve">
-    <value>Actualiser</value>
+    <value>Actualiser les infos</value>
+  </data>
+  <data name="Dashboard_Refresh_Hint" xml:space="preserve">
+    <value>Relire les informations du PC : Windows, processeur, mémoire, durée de fonctionnement et espace du disque système. Aucune vérification n&apos;est lancée.</value>
   </data>
   <data name="Dashboard_Score_Title" xml:space="preserve">
     <value>Indice de santé</value>
@@ -834,7 +837,10 @@
     <value>Programmes qui démarrent à l&apos;ouverture de session Windows. La désactivation est réversible : l&apos;entrée n&apos;est pas supprimée — Windows cesse simplement de la lancer.</value>
   </data>
   <data name="Startup_Refresh" xml:space="preserve">
-    <value>Actualiser</value>
+    <value>Actualiser la liste</value>
+  </data>
+  <data name="Startup_Refresh_Hint" xml:space="preserve">
+    <value>Relire la liste des programmes depuis le registre et les dossiers de démarrage. Rien n&apos;est modifié.</value>
   </data>
   <data name="Startup_Search" xml:space="preserve">
     <value>Rechercher par nom, éditeur ou chemin</value>
@@ -1044,7 +1050,10 @@
     <value>Toutes les vérifications enregistrées — avec les données au moment de chaque vérification, sans recalcul.</value>
   </data>
   <data name="History_Refresh" xml:space="preserve">
-    <value>Actualiser</value>
+    <value>Actualiser la liste</value>
+  </data>
+  <data name="History_Refresh_Hint" xml:space="preserve">
+    <value>Relire les vérifications enregistrées. Aucune vérification n&apos;est relancée.</value>
   </data>
   <data name="History_Search" xml:space="preserve">
     <value>Rechercher par date ou problème</value>
@@ -1236,7 +1245,10 @@
     <value>Ce que l&apos;application a modifié sur ce PC : nettoyage, programmes au démarrage, vérifications supprimées et rapports. Les résultats des vérifications se trouvent dans la section Historique.</value>
   </data>
   <data name="ActionLog_Refresh" xml:space="preserve">
-    <value>Actualiser</value>
+    <value>Actualiser le journal</value>
+  </data>
+  <data name="ActionLog_Refresh_Hint" xml:space="preserve">
+    <value>Relire les entrées du journal avec les filtres actuels.</value>
   </data>
   <data name="ActionLog_Export" xml:space="preserve">
     <value>Exporter en CSV</value>

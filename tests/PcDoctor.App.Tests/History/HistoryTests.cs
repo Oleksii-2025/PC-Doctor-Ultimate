@@ -170,6 +170,48 @@ public class HistoryViewModelTests
     }
 
     [Fact]
+    public void DeleteResult_SurvivesTheAutomaticReload_ManualRefreshClearsIt()
+    {
+        UiThread.Run(async () =>
+        {
+            var (vm, history, export, _) = Create(ThreeRuns());
+            await vm.OnNavigatedToAsync();
+            vm.RequestDeleteCommand.Execute(vm.Items.Single(i => i.Id == 2));
+            await vm.ConfirmDeleteCommand.ExecuteAsync(null);
+
+            // После удаления список перечитан автоматически, сообщение о результате осталось.
+            Assert.Equal(2, history.Lists);
+            Assert.True(vm.HasMessage);
+
+            await vm.RefreshCommand.ExecuteAsync(null);
+
+            Assert.False(vm.HasMessage);
+            Assert.Equal(3, history.Lists);
+            Assert.Equal([2L], history.Deleted); // кнопка ничего не удаляет
+            Assert.Empty(export.Calls);          // и не создаёт отчёты
+            Assert.Equal([3L, 1L], VisibleIds(vm));
+        });
+    }
+
+    [Fact]
+    public void PdfResult_SurvivesTheAutomaticReload()
+    {
+        UiThread.Run(async () =>
+        {
+            var (vm, history, _, dialogs) = Create(ThreeRuns());
+            await vm.OnNavigatedToAsync();
+            vm.OpenCommand.Execute(vm.Items.Single(i => i.Id == 1));
+            dialogs.Choice = new SaveFileChoice(@"C:\Temp\r.pdf", false);
+
+            await vm.CreatePdfCommand.ExecuteAsync(null);
+
+            Assert.Equal(2, history.Lists);
+            Assert.True(vm.HasMessage);
+            Assert.True(vm.MessageIsSuccess);
+        });
+    }
+
+    [Fact]
     public void Filtering_ByResult_AndSearch()
     {
         UiThread.Run(async () =>
@@ -322,8 +364,13 @@ public class HistoryViewModelTests
 
         public List<long> Deleted { get; } = [];
 
-        public Task<IReadOnlyList<StoredDiagnosticRun>> ListAsync(CancellationToken cancellationToken = default) =>
-            Task.FromResult<IReadOnlyList<StoredDiagnosticRun>>([.. _runs]);
+        public int Lists { get; private set; }
+
+        public Task<IReadOnlyList<StoredDiagnosticRun>> ListAsync(CancellationToken cancellationToken = default)
+        {
+            Lists++;
+            return Task.FromResult<IReadOnlyList<StoredDiagnosticRun>>([.. _runs]);
+        }
 
         public Task<StoredDiagnosticRun?> GetAsync(long id, CancellationToken cancellationToken = default) =>
             Task.FromResult(_runs.FirstOrDefault(r => r.Id == id));

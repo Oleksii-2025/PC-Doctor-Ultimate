@@ -29,7 +29,7 @@
                 <Button HorizontalAlignment="Right" VerticalAlignment="Center"
                         Padding="12,6"
                         Tag="&#xE72C;"
-                        Content="{l:Loc Dashboard_Refresh}"
+                        Content="{l:Loc Dashboard_Refresh}" ToolTip="{l:Loc Dashboard_Refresh_Hint}"
                         ContentTemplate="{StaticResource IconButtonContentTemplate}"
                         Command="{Binding RefreshCommand}" />
             </Grid>

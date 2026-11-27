@@ -48,7 +48,10 @@
     <value>Обзор системы и ключевые показатели</value>
   </data>
   <data name="Dashboard_Refresh" xml:space="preserve">
-    <value>Обновить</value>
+    <value>Обновить сведения</value>
+  </data>
+  <data name="Dashboard_Refresh_Hint" xml:space="preserve">
+    <value>Перечитать сведения о компьютере: Windows, процессор, память, время работы и место на системном диске. Проверка не запускается.</value>
   </data>
   <data name="Dashboard_Score_Title" xml:space="preserve">
     <value>Оценка состояния</value>
@@ -834,7 +837,10 @@
     <value>Программы, которые запускаются при входе в Windows. Отключение обратимо: запись не удаляется — Windows просто перестаёт её запускать.</value>
   </data>
   <data name="Startup_Refresh" xml:space="preserve">
-    <value>Обновить</value>
+    <value>Обновить список</value>
+  </data>
+  <data name="Startup_Refresh_Hint" xml:space="preserve">
+    <value>Перечитать список программ из реестра и папок автозагрузки. Изменения не вносятся.</value>
   </data>
   <data name="Startup_Search" xml:space="preserve">
     <value>Поиск по названию, издателю или пути</value>
@@ -1044,7 +1050,10 @@
     <value>Все сохранённые проверки — с данными на момент каждой проверки, без пересчёта.</value>
   </data>
   <data name="History_Refresh" xml:space="preserve">
-    <value>Обновить</value>
+    <value>Обновить список</value>
+  </data>
+  <data name="History_Refresh_Hint" xml:space="preserve">
+    <value>Перечитать сохранённые проверки. Проверки не запускаются заново.</value>
   </data>
   <data name="History_Search" xml:space="preserve">
     <value>Поиск по дате или проблеме</value>
@@ -1236,7 +1245,10 @@
     <value>Что приложение изменило на компьютере: очистка, автозагрузка, удаление проверок и отчёты. Результаты проверок — в разделе «История».</value>
   </data>
   <data name="ActionLog_Refresh" xml:space="preserve">
-    <value>Обновить</value>
+    <value>Обновить журнал</value>
+  </data>
+  <data name="ActionLog_Refresh_Hint" xml:space="preserve">
+    <value>Перечитать записи журнала с текущими фильтрами.</value>
   </data>
   <data name="ActionLog_Export" xml:space="preserve">
     <value>Экспорт в CSV</value>

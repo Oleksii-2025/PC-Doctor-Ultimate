@@ -76,7 +76,7 @@
                     </StackPanel>
                     <Button Grid.Column="1" VerticalAlignment="Center" Padding="16,7"
                             Tag="&#xE72C;"
-                            Content="{l:Loc History_Refresh}"
+                            Content="{l:Loc History_Refresh}" ToolTip="{l:Loc History_Refresh_Hint}"
                             ContentTemplate="{StaticResource IconButtonContentTemplate}"
                             Command="{Binding RefreshCommand}" />
                 </Grid>

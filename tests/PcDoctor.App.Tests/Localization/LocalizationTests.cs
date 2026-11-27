@@ -9,6 +9,8 @@ public partial class LocalizationTests
 {
     private static readonly string ResourcesDirectory = Path.Combine(RepositoryFiles.AppProjectDirectory, "Resources");
 
+    private static readonly string[] RefreshKeys = ["Dashboard_Refresh", "Startup_Refresh", "History_Refresh", "ActionLog_Refresh"];
+
     public static TheoryData<string> TranslationFiles => new() { "Strings.en.resx", "Strings.fr.resx" };
 
     [Theory]
@@ -174,6 +176,40 @@ public partial class LocalizationTests
         finally
         {
             localizer.SetLanguage(Localizer.DefaultLanguage);
+        }
+    }
+
+    [Theory]
+    [InlineData("ru-RU", "Обновить сведения", "Обновить список", "Обновить список", "Обновить журнал")]
+    [InlineData("en-US", "Refresh info", "Refresh list", "Refresh list", "Refresh log")]
+    [InlineData("fr-FR", "Actualiser les infos", "Actualiser la liste", "Actualiser la liste", "Actualiser le journal")]
+    public void RefreshButtons_SayWhatTheyReload(string language, string dashboard, string startup, string history, string actionLog)
+    {
+        var localizer = Localizer.Instance;
+        try
+        {
+            localizer.SetLanguage(language);
+            Assert.Equal(
+                [dashboard, startup, history, actionLog],
+                RefreshKeys.Select(k => localizer[k]));
+            foreach (var key in RefreshKeys.Select(k => k + "_Hint"))
+            {
+                Assert.False(localizer[key].StartsWith('['), $"{language}: missing {key}");
+            }
+        }
+        finally
+        {
+            localizer.SetLanguage(Localizer.DefaultLanguage);
+        }
+    }
+
+    [Fact]
+    public void RefreshButtons_HaveTooltips()
+    {
+        foreach (var page in RefreshKeys.Select(k => k[..k.IndexOf('_', StringComparison.Ordinal)]))
+        {
+            var xaml = File.ReadAllText(Path.Combine(RepositoryFiles.AppProjectDirectory, "Views", $"{page}View.xaml"));
+            Assert.Contains($"Content=\"{{l:Loc {page}_Refresh}}\" ToolTip=\"{{l:Loc {page}_Refresh_Hint}}\"", xaml, StringComparison.Ordinal);
         }
     }
 

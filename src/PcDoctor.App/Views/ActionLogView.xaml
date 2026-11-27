@@ -101,7 +101,7 @@
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                     <Button Padding="16,7" Margin="0,0,8,0"
                             Tag="&#xE72C;"
-                            Content="{l:Loc ActionLog_Refresh}"
+                            Content="{l:Loc ActionLog_Refresh}" ToolTip="{l:Loc ActionLog_Refresh_Hint}"
                             ContentTemplate="{StaticResource IconButtonContentTemplate}"
                             Command="{Binding RefreshCommand}" />
                     <Button Padding="16,7" Margin="0,0,8,0"

@@ -48,7 +48,10 @@
     <value>System overview and key indicators</value>
   </data>
   <data name="Dashboard_Refresh" xml:space="preserve">
-    <value>Refresh</value>
+    <value>Refresh info</value>
+  </data>
+  <data name="Dashboard_Refresh_Hint" xml:space="preserve">
+    <value>Re-read PC information: Windows, processor, memory, uptime and system drive space. No check is run.</value>
   </data>
   <data name="Dashboard_Score_Title" xml:space="preserve">
     <value>Health score</value>
@@ -834,7 +837,10 @@
     <value>Programs that start when you sign in to Windows. Disabling is reversible: the entry is not deleted — Windows simply stops starting it.</value>
   </data>
   <data name="Startup_Refresh" xml:space="preserve">
-    <value>Refresh</value>
+    <value>Refresh list</value>
+  </data>
+  <data name="Startup_Refresh_Hint" xml:space="preserve">
+    <value>Re-read the list of programs from the registry and Startup folders. Nothing is changed.</value>
   </data>
   <data name="Startup_Search" xml:space="preserve">
     <value>Search by name, publisher or path</value>
@@ -1044,7 +1050,10 @@
     <value>All saved checks — with the data as it was at the time of each check, not recalculated.</value>
   </data>
   <data name="History_Refresh" xml:space="preserve">
-    <value>Refresh</value>
+    <value>Refresh list</value>
+  </data>
+  <data name="History_Refresh_Hint" xml:space="preserve">
+    <value>Re-read the saved checks. No check is run again.</value>
   </data>
   <data name="History_Search" xml:space="preserve">
     <value>Search by date or problem</value>
@@ -1236,7 +1245,10 @@
     <value>What the app changed on this PC: cleanup, startup apps, deleted checks and reports. Check results are in the History section.</value>
   </data>
   <data name="ActionLog_Refresh" xml:space="preserve">
-    <value>Refresh</value>
+    <value>Refresh log</value>
+  </data>
+  <data name="ActionLog_Refresh_Hint" xml:space="preserve">
+    <value>Re-read the log records with the current filters.</value>
   </data>
   <data name="ActionLog_Export" xml:space="preserve">
     <value>Export to CSV</value>
