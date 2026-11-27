@@ -29,7 +29,7 @@ public sealed partial class MainViewModel : ObservableObject, INavigator
         [
             Page<DashboardViewModel>("Nav_Dashboard", ""),
             Page<DiagnosticsViewModel>("Nav_Diagnostics", ""),
-            Placeholder("Nav_Monitoring", ""),
+            Page<MonitoringViewModel>("Nav_Monitoring", ""),
             Page<CleanupViewModel>("Nav_Cleanup", ""),
             Page<StartupViewModel>("Nav_Startup", ""),
             Page<HistoryViewModel>("Nav_CheckHistory", ""),
@@ -83,6 +83,11 @@ public sealed partial class MainViewModel : ObservableObject, INavigator
         try
         {
             var page = selected.Page;
+            if (!ReferenceEquals(CurrentPage, page) && CurrentPage is INavigationLeaveAware leaving)
+            {
+                leaving.OnNavigatedFrom();
+            }
+
             CurrentPage = page;
             if (page is INavigationAware aware)
             {

@@ -30,6 +30,9 @@ public partial class App
 
     private AppPaths? _paths;
 
+    /// <summary>Защита от каскада окон ошибок при повторяющихся исключениях интерфейса.</summary>
+    private readonly UnhandledErrorGate _errorGate = new(TimeProvider.System);
+
     /// <summary>Признак «программа запущена» для установщика; освобождается при выходе.</summary>
     private Mutex? _runningMutex;
 
@@ -156,6 +159,7 @@ public partial class App
         builder.Services.AddSingleton<DiagnosticsSessionViewModel>();
         builder.Services.AddSingleton<DashboardViewModel>();
         builder.Services.AddSingleton<DiagnosticsViewModel>();
+        builder.Services.AddSingleton<MonitoringViewModel>();
         builder.Services.AddSingleton<CleanupViewModel>();
         builder.Services.AddSingleton<StartupViewModel>();
         builder.Services.AddSingleton<HistoryViewModel>();
@@ -201,9 +205,36 @@ public partial class App
 
     private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
-        Logger.Error(e.Exception, "Unhandled UI exception");
-        ShowError(Localizer.Instance["Error_Unhandled"]);
+        // Помечаем обработанной сразу: даже если окно ниже не будет показано, ошибка не должна уронить приложение.
         e.Handled = true;
+
+        var decision = _errorGate.OnError(e.Exception);
+        if (decision.LogDetails)
+        {
+            Logger.Error(e.Exception, "Unhandled UI exception ({Suppressed} identical errors were not logged since the last entry)", decision.SuppressedSinceLastLog);
+        }
+
+        // Окно ошибки запускает вложенный цикл сообщений; повторные ошибки в нём (например, при отрисовке)
+        // не открывают новые окна — иначе цепочка окон приводит к переполнению стека.
+        if (!decision.ShowDialog)
+        {
+            return;
+        }
+
+        // Ошибка может произойти посреди отрисовки или разметки, когда обработка диспетчера приостановлена:
+        // модальное окно, открытое прямо здесь, не получает сообщения и не закрывается. Поэтому окно показывается
+        // после завершения текущего прохода отрисовки.
+        Dispatcher.BeginInvoke(DispatcherPriority.Background, () =>
+        {
+            try
+            {
+                ShowError(Localizer.Instance["Error_Unhandled"]);
+            }
+            finally
+            {
+                _errorGate.DialogClosed();
+            }
+        });
     }
 
     private void ShowError(string message)

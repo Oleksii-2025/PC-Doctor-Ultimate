@@ -25,6 +25,9 @@ public static class DependencyInjection
         services.AddSingleton<IDiagnosticReportRepository, SqliteDiagnosticReportRepository>();
         services.AddSingleton<ISystemOverviewProvider, BasicSystemOverviewProvider>();
 
+        // Мониторинг в реальном времени (только чтение).
+        services.AddSingleton<ISystemMetricsReader, Monitoring.WindowsSystemMetricsReader>();
+
         // Диагностические проверки (только чтение). Порядок регистрации — порядок выполнения:
         // загрузку процессора меряем первой, пока другие проверки не нагружают систему.
         services.AddSingleton<IDiagnosticCheck, CpuLoadCheck>();

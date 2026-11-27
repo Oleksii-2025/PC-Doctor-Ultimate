@@ -1,8 +1,8 @@
 # PC Doctor Ultimate
 
 **A free, privacy-friendly health check and safe maintenance tool for Windows 11.**
-PC Doctor Ultimate checks your processor, memory, disks and Windows logs, turns the result into a simple
-0–100 health score, and helps you clean temporary files and manage startup apps — always with a preview
+PC Doctor Ultimate checks your processor, memory, disks and Windows logs, shows their usage live, turns
+the result into a simple 0–100 health score, and helps you clean temporary files and manage startup apps — always with a preview
 and your confirmation, never behind your back.
 
 [Русская версия](README.ru.md) · [Download](#download) · [Screenshots](#screenshots) · [Privacy](#privacy-and-safety) · [License](#license)
@@ -16,6 +16,10 @@ and your confirmation, never behind your back.
 - **Read-only diagnostics.** Processor load, memory usage, free space on every local drive, drive health
   reported by Windows, and errors from the Windows *System* and *Application* logs for the last 7 days.
   Each finding comes with a plain-language explanation and a recommendation.
+- **Live monitoring.** Real-time processor and memory usage with charts, and used/free space on every
+  local and removable drive. Start and stop it at any time and choose a 1, 2 or 5 second interval; the
+  charts keep the most recent 120 measurements (2 to 10 minutes). Collection stops when you leave the
+  page, and nothing is saved or sent anywhere.
 - **Safe cleanup of temporary files.** User temp files, GPU shader cache, Windows error reports, browser
   caches and crash dumps — only from an allow-list of known folders and only files older than 24 hours.
   You see every category and file before anything happens. Files go to the **Recycle Bin** by default,
@@ -38,13 +42,13 @@ not apply hidden "speed-up tweaks", and it does not replace professional diagnos
 | | |
 |---|---|
 | ![Home](docs/screenshots/dashboard-ru.png) **Home** — health score, cleanup summary and problems that need attention | ![Diagnostics](docs/screenshots/diagnostics-ru.png) **Diagnostics** — processor, memory, disks, drive health and Windows logs |
-| ![Cleanup](docs/screenshots/cleanup-ru.png) **Cleanup** — categories, file counts and sizes before anything is touched | ![Cleanup confirmation](docs/screenshots/cleanup-confirm-ru.png) **Cleanup confirmation** — summary and Recycle Bin by default |
-| ![Startup apps](docs/screenshots/startup-ru.png) **Startup apps** — publisher, verified signature, path and source | ![Turning off a startup app](docs/screenshots/startup-confirm-ru.png) **Confirmation** before a startup app is turned off |
-| ![Protected security component](docs/screenshots/startup-protected-ru.png) **Protected** — Windows Security cannot be turned off | ![History](docs/screenshots/history-ru.png) **Check history** with search, filter and sorting |
-| ![Check details](docs/screenshots/history-detail-ru.png) **Check details** exactly as measured, with PDF export | ![Delete confirmation](docs/screenshots/history-delete-confirm-ru.png) **Deleting a history entry** always asks first |
-| ![Settings](docs/screenshots/settings-ru.png) **Settings** — language, theme, data folder, About | ![Dark theme](docs/screenshots/dashboard-dark-ru.png) **Dark theme** |
-| ![Diagnostics in English](docs/screenshots/diagnostics-en.png) **Diagnostics** in English | ![History in English](docs/screenshots/history-en.png) **History** in English |
-| ![Home in French](docs/screenshots/dashboard-fr.png) **Home** in French | ![Monitoring](docs/screenshots/monitoring-ru.png) **Monitoring** — planned for a future version |
+| ![Monitoring](docs/screenshots/monitoring-ru.png) **Live monitoring** — processor and memory charts, drive usage, start/stop and interval | ![Cleanup](docs/screenshots/cleanup-ru.png) **Cleanup** — categories, file counts and sizes before anything is touched |
+| ![Cleanup confirmation](docs/screenshots/cleanup-confirm-ru.png) **Cleanup confirmation** — summary and Recycle Bin by default | ![Startup apps](docs/screenshots/startup-ru.png) **Startup apps** — publisher, verified signature, path and source |
+| ![Turning off a startup app](docs/screenshots/startup-confirm-ru.png) **Confirmation** before a startup app is turned off | ![Protected security component](docs/screenshots/startup-protected-ru.png) **Protected** — Windows Security cannot be turned off |
+| ![History](docs/screenshots/history-ru.png) **Check history** with search, filter and sorting | ![Check details](docs/screenshots/history-detail-ru.png) **Check details** exactly as measured, with PDF export |
+| ![Delete confirmation](docs/screenshots/history-delete-confirm-ru.png) **Deleting a history entry** always asks first | ![Settings](docs/screenshots/settings-ru.png) **Settings** — language, theme, data folder, About |
+| ![Dark theme](docs/screenshots/dashboard-dark-ru.png) **Dark theme** | ![Diagnostics in English](docs/screenshots/diagnostics-en.png) **Diagnostics** in English |
+| ![History in English](docs/screenshots/history-en.png) **History** in English | ![Home in French](docs/screenshots/dashboard-fr.png) **Home** in French |
 | ![Activity log](docs/screenshots/action-log-ru.png) **Activity log** — planned for a future version | |
 
 The screenshots were taken from the real application running with a separate demo data folder, so they
@@ -137,8 +141,10 @@ as `pcdoctor.db.corrupt-<date>` and a new database is created.
 
 ## Limitations
 
-- **Monitoring** (real-time charts) and the **Activity log** screen are planned for future versions and
-  are shown as “coming soon”.
+- The **Activity log** screen is planned for a future version and is shown as “coming soon”.
+- Live monitoring runs only while the Monitoring page is open — there is no background monitoring.
+  It shows processor, memory and drive usage only: temperatures, fan speeds, voltages and GPU load are
+  not monitored. Network drives are not shown (they can hang when the connection is lost).
 - Drive temperature and wear are often available only with administrator rights; the program reports
   this instead of asking for elevation.
 - `C:\Windows\Temp` and startup entries for all users (HKLM, common Startup folder) are view-only

@@ -203,6 +203,99 @@
   <data name="Error_DatabaseTooNew" xml:space="preserve">
     <value>The database was created by a newer version of PC Doctor Ultimate (schema version {1}, this version supports up to {2}).{0}{0}To protect your data, the program will not change the database and will close. Please install the latest version of PC Doctor Ultimate.</value>
   </data>
+  <data name="Monitoring_Title" xml:space="preserve">
+    <value>System monitoring</value>
+  </data>
+  <data name="Monitoring_Subtitle" xml:space="preserve">
+    <value>Real-time processor, memory and disk usage. Data stays on this computer: it is not saved or sent anywhere.</value>
+  </data>
+  <data name="Monitoring_Start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Monitoring_Stop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="Monitoring_Interval" xml:space="preserve">
+    <value>Interval</value>
+  </data>
+  <data name="Monitoring_Interval_Seconds" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="Monitoring_Status_Running" xml:space="preserve">
+    <value>Monitoring is running</value>
+  </data>
+  <data name="Monitoring_Status_Stopped" xml:space="preserve">
+    <value>Monitoring stopped — showing the latest data</value>
+  </data>
+  <data name="Monitoring_Status_NotStarted" xml:space="preserve">
+    <value>Monitoring is not running</value>
+  </data>
+  <data name="Monitoring_Duration" xml:space="preserve">
+    <value>Duration: {0}</value>
+  </data>
+  <data name="Monitoring_Empty_Title" xml:space="preserve">
+    <value>Press Start to begin</value>
+  </data>
+  <data name="Monitoring_Empty_Text" xml:space="preserve">
+    <value>You will see processor, memory and disk usage in real time. Data collection stops when you leave this page or press Stop.</value>
+  </data>
+  <data name="Monitoring_Cpu" xml:space="preserve">
+    <value>Processor</value>
+  </data>
+  <data name="Monitoring_Memory" xml:space="preserve">
+    <value>Memory</value>
+  </data>
+  <data name="Monitoring_Disks" xml:space="preserve">
+    <value>Drives</value>
+  </data>
+  <data name="Monitoring_Measuring" xml:space="preserve">
+    <value>Measuring…</value>
+  </data>
+  <data name="Monitoring_UpdatedEvery" xml:space="preserve">
+    <value>Updated every {0} s</value>
+  </data>
+  <data name="Monitoring_Memory_Used" xml:space="preserve">
+    <value>{0} of {1} in use</value>
+  </data>
+  <data name="Monitoring_Memory_Available" xml:space="preserve">
+    <value>{0} available</value>
+  </data>
+  <data name="Monitoring_Disk_Usage" xml:space="preserve">
+    <value>{0} used · {1} free · {2} total</value>
+  </data>
+  <data name="Monitoring_Disk_Unavailable" xml:space="preserve">
+    <value>Unavailable — the drive was removed or cannot be accessed</value>
+  </data>
+  <data name="Monitoring_Disk_Removable" xml:space="preserve">
+    <value>Removable</value>
+  </data>
+  <data name="Monitoring_Disks_Empty" xml:space="preserve">
+    <value>No drives found</value>
+  </data>
+  <data name="Monitoring_Error_Cpu" xml:space="preserve">
+    <value>Could not read processor usage. Retrying automatically.</value>
+  </data>
+  <data name="Monitoring_Error_Memory" xml:space="preserve">
+    <value>Could not read memory usage. Retrying automatically.</value>
+  </data>
+  <data name="Monitoring_Error_Disks" xml:space="preserve">
+    <value>Could not read the list of drives. Retrying automatically.</value>
+  </data>
+  <data name="Monitoring_Axis_MinutesAgo" xml:space="preserve">
+    <value>−{0} min</value>
+  </data>
+  <data name="Monitoring_Axis_SecondsAgo" xml:space="preserve">
+    <value>−{0} s</value>
+  </data>
+  <data name="Monitoring_Axis_Now" xml:space="preserve">
+    <value>now</value>
+  </data>
+  <data name="Monitoring_Chart_Cpu" xml:space="preserve">
+    <value>Processor usage chart</value>
+  </data>
+  <data name="Monitoring_Chart_Memory" xml:space="preserve">
+    <value>Memory usage chart</value>
+  </data>
   <data name="Settings_Author" xml:space="preserve">
     <value>Author: {0}</value>
   </data>

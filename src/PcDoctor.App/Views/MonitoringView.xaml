@@ -1,0 +1,260 @@
+<UserControl x:Class="PcDoctor.App.Views.MonitoringView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:l="clr-namespace:PcDoctor.App.Localization"
+             xmlns:vm="clr-namespace:PcDoctor.App.ViewModels"
+             xmlns:conv="clr-namespace:PcDoctor.App.Converters"
+             xmlns:controls="clr-namespace:PcDoctor.App.Controls"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:MonitoringViewModel}"
+             d:DesignWidth="1000" d:DesignHeight="760">
+
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+        <conv:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibility" />
+
+        <!-- Крупное текущее значение метрики -->
+        <Style x:Key="LiveValueStyle" TargetType="TextBlock" BasedOn="{StaticResource MetricValueStyle}">
+            <Setter Property="FontSize" Value="40" />
+        </Style>
+
+        <!-- Пояснение под значением; при ошибке — цветом «критично» -->
+        <Style x:Key="MetricDetailStyle" TargetType="TextBlock" BasedOn="{StaticResource CaptionStyle}">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+
+        <Style x:Key="ChartStyle" TargetType="controls:LiveChart">
+            <Setter Property="Height" Value="150" />
+            <Setter Property="Margin" Value="0,16,0,0" />
+            <Setter Property="LineBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+            <Setter Property="GridBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
+            <Setter Property="LabelBrush" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="36,28,36,36" MaxWidth="1280">
+
+            <!-- Заголовок и управление -->
+            <Grid Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Margin="0,0,24,0">
+                    <TextBlock Style="{StaticResource PageTitleStyle}" Text="{l:Loc Monitoring_Title}" />
+                    <TextBlock Style="{StaticResource PageSubtitleStyle}" TextWrapping="Wrap" Text="{l:Loc Monitoring_Subtitle}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Style="{StaticResource BodyStyle}" VerticalAlignment="Center" Margin="0,0,8,0" Text="{l:Loc Monitoring_Interval}" />
+                    <ComboBox MinWidth="90" Margin="0,0,12,0" VerticalAlignment="Center"
+                              ItemsSource="{Binding Intervals}"
+                              SelectedItem="{Binding SelectedInterval}"
+                              DisplayMemberPath="Title"
+                              IsEnabled="{Binding CanChangeInterval}"
+                              AutomationProperties.Name="{l:Loc Monitoring_Interval}" />
+                    <Button MinWidth="130" Padding="16,7"
+                            Style="{DynamicResource AccentButtonStyle}"
+                            Tag="&#xE768;"
+                            Content="{l:Loc Monitoring_Start}"
+                            ContentTemplate="{StaticResource IconButtonContentTemplate}"
+                            Command="{Binding StartCommand}"
+                            Visibility="{Binding IsRunning, Converter={StaticResource InverseBoolToVisibility}}" />
+                    <Button MinWidth="130" Padding="16,7"
+                            Tag="&#xE71A;"
+                            Content="{l:Loc Monitoring_Stop}"
+                            ContentTemplate="{StaticResource IconButtonContentTemplate}"
+                            Command="{Binding StopCommand}"
+                            Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibility}}" />
+                </StackPanel>
+            </Grid>
+
+            <!-- Состояние сеанса -->
+            <Border Style="{StaticResource CardStyle}" Padding="16,12" Margin="0,0,0,16">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Ellipse Width="10" Height="10" VerticalAlignment="Center" Margin="0,0,10,0">
+                        <Ellipse.Style>
+                            <Style TargetType="Ellipse">
+                                <Setter Property="Fill" Value="{DynamicResource TextFillColorDisabledBrush}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsRunning}" Value="True">
+                                        <Setter Property="Fill" Value="{DynamicResource SystemFillColorSuccessBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Ellipse.Style>
+                    </Ellipse>
+                    <TextBlock Grid.Column="1" Style="{StaticResource BodyStrongStyle}" VerticalAlignment="Center"
+                               Text="{Binding StatusText}" AutomationProperties.LiveSetting="Polite" />
+                    <TextBlock Grid.Column="2" Style="{StaticResource CaptionStyle}" FontSize="13" VerticalAlignment="Center"
+                               Text="{Binding DurationText}"
+                               Visibility="{Binding HasData, Converter={StaticResource BoolToVisibility}}" />
+                </Grid>
+            </Border>
+
+            <!-- Пустое состояние до первого запуска -->
+            <Border Style="{StaticResource CardStyle}" Padding="28,36"
+                    Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibility}}">
+                <StackPanel HorizontalAlignment="Center" MaxWidth="520">
+                    <Border Width="64" Height="64" CornerRadius="16" HorizontalAlignment="Center"
+                            Background="{DynamicResource SubtleFillColorSecondaryBrush}">
+                        <TextBlock Style="{StaticResource IconStyle}" FontSize="28" HorizontalAlignment="Center"
+                                   Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" Text="&#xE9D9;" />
+                    </Border>
+                    <TextBlock Margin="0,16,0,0" HorizontalAlignment="Center" Style="{StaticResource SectionTitleStyle}"
+                               Text="{l:Loc Monitoring_Empty_Title}" />
+                    <TextBlock Margin="0,8,0,0" TextAlignment="Center" TextWrapping="Wrap" Style="{StaticResource CaptionStyle}" FontSize="14"
+                               Text="{l:Loc Monitoring_Empty_Text}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Данные мониторинга -->
+            <StackPanel Visibility="{Binding HasData, Converter={StaticResource BoolToVisibility}}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Процессор -->
+                    <Border Style="{StaticResource CardStyle}" Padding="20,16">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Border Style="{StaticResource IconBadgeStyle}" Width="32" Height="32">
+                                    <TextBlock Style="{StaticResource IconStyle}" HorizontalAlignment="Center" Text="&#xE950;" />
+                                </Border>
+                                <TextBlock Style="{StaticResource BodyStrongStyle}" VerticalAlignment="Center" Margin="10,0,0,0"
+                                           Text="{l:Loc Monitoring_Cpu}" />
+                            </StackPanel>
+                            <TextBlock Style="{StaticResource LiveValueStyle}" Margin="0,12,0,0" Text="{Binding CpuValueText}" />
+                            <!-- Высота текста под значением одинакова в обеих карточках — графики стоят на одном уровне -->
+                            <StackPanel MinHeight="44">
+                            <TextBlock Text="{Binding CpuDetailText}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource MetricDetailStyle}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding CpuHasError}" Value="True">
+                                                <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            </StackPanel>
+                            <controls:LiveChart Style="{StaticResource ChartStyle}"
+                                                Values="{Binding CpuPoints}" Capacity="{x:Static vm:MonitoringViewModel.ChartCapacity}"
+                                                StartLabel="{Binding AxisStartLabel}" MiddleLabel="{Binding AxisMiddleLabel}" EndLabel="{Binding AxisEndLabel}"
+                                                AutomationProperties.Name="{l:Loc Monitoring_Chart_Cpu}" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Память -->
+                    <Border Grid.Column="2" Style="{StaticResource CardStyle}" Padding="20,16">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Border Style="{StaticResource IconBadgeStyle}" Width="32" Height="32">
+                                    <TextBlock Style="{StaticResource IconStyle}" HorizontalAlignment="Center" Text="&#xEEA0;" />
+                                </Border>
+                                <TextBlock Style="{StaticResource BodyStrongStyle}" VerticalAlignment="Center" Margin="10,0,0,0"
+                                           Text="{l:Loc Monitoring_Memory}" />
+                            </StackPanel>
+                            <TextBlock Style="{StaticResource LiveValueStyle}" Margin="0,12,0,0" Text="{Binding MemoryValueText}" />
+                            <StackPanel MinHeight="44">
+                            <TextBlock Text="{Binding MemoryDetailText}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource MetricDetailStyle}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding MemoryHasError}" Value="True">
+                                                <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <TextBlock Style="{StaticResource MetricDetailStyle}" Text="{Binding MemoryAvailableText}" />
+                            </StackPanel>
+                            <controls:LiveChart Style="{StaticResource ChartStyle}"
+                                                Values="{Binding MemoryPoints}" Capacity="{x:Static vm:MonitoringViewModel.ChartCapacity}"
+                                                StartLabel="{Binding AxisStartLabel}" MiddleLabel="{Binding AxisMiddleLabel}" EndLabel="{Binding AxisEndLabel}"
+                                                AutomationProperties.Name="{l:Loc Monitoring_Chart_Memory}" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Диски -->
+                <Border Style="{StaticResource CardStyle}" Padding="20,16" Margin="0,16,0,0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Style="{StaticResource IconBadgeStyle}" Width="32" Height="32">
+                                <TextBlock Style="{StaticResource IconStyle}" HorizontalAlignment="Center" Text="&#xEDA2;" />
+                            </Border>
+                            <TextBlock Style="{StaticResource BodyStrongStyle}" VerticalAlignment="Center" Margin="10,0,0,0"
+                                       Text="{l:Loc Monitoring_Disks}" />
+                        </StackPanel>
+                        <TextBlock Margin="0,10,0,0" Text="{Binding DisksStateText}">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock" BasedOn="{StaticResource MetricDetailStyle}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding DisksStateText}" Value="">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding DisksHasError}" Value="True">
+                                            <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <ItemsControl ItemsSource="{Binding Disks}" Margin="0,4,0,0" Focusable="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type vm:DiskItemViewModel}">
+                                    <Grid Margin="0,12,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Style="{StaticResource BodyStrongStyle}" Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Style="{StaticResource CaptionStyle}" FontSize="13" Margin="8,0,0,0" VerticalAlignment="Center"
+                                                       Text="{Binding KindText}" />
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="1" Style="{StaticResource BodyStrongStyle}" Text="{Binding PercentText}" />
+                                        <ProgressBar Grid.Row="1" Grid.ColumnSpan="2" Margin="0,6,0,0" Height="6"
+                                                     Minimum="0" Maximum="100" Value="{Binding UsedPercent, Mode=OneWay}"
+                                                     Visibility="{Binding IsAvailable, Converter={StaticResource BoolToVisibility}}"
+                                                     AutomationProperties.Name="{Binding Title}" />
+                                        <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Margin="0,6,0,0" Text="{Binding Detail}">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock" BasedOn="{StaticResource MetricDetailStyle}">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsAvailable}" Value="False">
+                                                            <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

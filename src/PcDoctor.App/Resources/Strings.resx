@@ -203,6 +203,99 @@
   <data name="Error_DatabaseTooNew" xml:space="preserve">
     <value>База данных создана более новой версией PC Doctor Ultimate (версия схемы {1}, эта версия программы поддерживает до {2}).{0}{0}Чтобы не повредить ваши данные, программа не будет изменять базу и закроется. Установите последнюю версию PC Doctor Ultimate.</value>
   </data>
+  <data name="Monitoring_Title" xml:space="preserve">
+    <value>Мониторинг системы</value>
+  </data>
+  <data name="Monitoring_Subtitle" xml:space="preserve">
+    <value>Загрузка процессора, памяти и дисков в реальном времени. Данные остаются на компьютере: не сохраняются и никуда не отправляются.</value>
+  </data>
+  <data name="Monitoring_Start" xml:space="preserve">
+    <value>Запустить</value>
+  </data>
+  <data name="Monitoring_Stop" xml:space="preserve">
+    <value>Остановить</value>
+  </data>
+  <data name="Monitoring_Interval" xml:space="preserve">
+    <value>Интервал</value>
+  </data>
+  <data name="Monitoring_Interval_Seconds" xml:space="preserve">
+    <value>{0} с</value>
+  </data>
+  <data name="Monitoring_Status_Running" xml:space="preserve">
+    <value>Идёт мониторинг</value>
+  </data>
+  <data name="Monitoring_Status_Stopped" xml:space="preserve">
+    <value>Мониторинг остановлен — показаны последние данные</value>
+  </data>
+  <data name="Monitoring_Status_NotStarted" xml:space="preserve">
+    <value>Мониторинг не запущен</value>
+  </data>
+  <data name="Monitoring_Duration" xml:space="preserve">
+    <value>Длительность: {0}</value>
+  </data>
+  <data name="Monitoring_Empty_Title" xml:space="preserve">
+    <value>Нажмите «Запустить», чтобы начать</value>
+  </data>
+  <data name="Monitoring_Empty_Text" xml:space="preserve">
+    <value>Вы увидите загрузку процессора, памяти и дисков в реальном времени. Сбор данных останавливается, когда вы уходите со страницы или нажимаете «Остановить».</value>
+  </data>
+  <data name="Monitoring_Cpu" xml:space="preserve">
+    <value>Процессор</value>
+  </data>
+  <data name="Monitoring_Memory" xml:space="preserve">
+    <value>Оперативная память</value>
+  </data>
+  <data name="Monitoring_Disks" xml:space="preserve">
+    <value>Диски</value>
+  </data>
+  <data name="Monitoring_Measuring" xml:space="preserve">
+    <value>Измерение…</value>
+  </data>
+  <data name="Monitoring_UpdatedEvery" xml:space="preserve">
+    <value>Обновление каждые {0} с</value>
+  </data>
+  <data name="Monitoring_Memory_Used" xml:space="preserve">
+    <value>Занято {0} из {1}</value>
+  </data>
+  <data name="Monitoring_Memory_Available" xml:space="preserve">
+    <value>Доступно {0}</value>
+  </data>
+  <data name="Monitoring_Disk_Usage" xml:space="preserve">
+    <value>Занято {0} · свободно {1} · всего {2}</value>
+  </data>
+  <data name="Monitoring_Disk_Unavailable" xml:space="preserve">
+    <value>Недоступен — диск отключён или нет доступа</value>
+  </data>
+  <data name="Monitoring_Disk_Removable" xml:space="preserve">
+    <value>Съёмный</value>
+  </data>
+  <data name="Monitoring_Disks_Empty" xml:space="preserve">
+    <value>Диски не найдены</value>
+  </data>
+  <data name="Monitoring_Error_Cpu" xml:space="preserve">
+    <value>Не удалось получить загрузку процессора. Попытка повторяется автоматически.</value>
+  </data>
+  <data name="Monitoring_Error_Memory" xml:space="preserve">
+    <value>Не удалось получить данные о памяти. Попытка повторяется автоматически.</value>
+  </data>
+  <data name="Monitoring_Error_Disks" xml:space="preserve">
+    <value>Не удалось получить список дисков. Попытка повторяется автоматически.</value>
+  </data>
+  <data name="Monitoring_Axis_MinutesAgo" xml:space="preserve">
+    <value>−{0} мин</value>
+  </data>
+  <data name="Monitoring_Axis_SecondsAgo" xml:space="preserve">
+    <value>−{0} с</value>
+  </data>
+  <data name="Monitoring_Axis_Now" xml:space="preserve">
+    <value>сейчас</value>
+  </data>
+  <data name="Monitoring_Chart_Cpu" xml:space="preserve">
+    <value>График загрузки процессора</value>
+  </data>
+  <data name="Monitoring_Chart_Memory" xml:space="preserve">
+    <value>График использования памяти</value>
+  </data>
   <data name="Settings_Author" xml:space="preserve">
     <value>Автор: {0}</value>
   </data>

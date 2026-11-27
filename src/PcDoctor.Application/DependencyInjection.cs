@@ -20,6 +20,7 @@ public static class DependencyInjection
         services.AddSingleton<IStartupService, StartupService>();
         services.AddSingleton<IHistoryService, HistoryService>();
         services.AddSingleton<IReportExportService, ReportExportService>();
+        services.AddSingleton<Monitoring.IMonitoringService, Monitoring.MonitoringService>();
         return services;
     }
 }

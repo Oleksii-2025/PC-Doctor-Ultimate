@@ -203,6 +203,99 @@
   <data name="Error_DatabaseTooNew" xml:space="preserve">
     <value>La base de données a été créée par une version plus récente de PC Doctor Ultimate (version du schéma {1}, cette version prend en charge jusqu&apos;à {2}).{0}{0}Pour protéger vos données, le programme ne modifiera pas la base et va se fermer. Installez la dernière version de PC Doctor Ultimate.</value>
   </data>
+  <data name="Monitoring_Title" xml:space="preserve">
+    <value>Surveillance du système</value>
+  </data>
+  <data name="Monitoring_Subtitle" xml:space="preserve">
+    <value>Utilisation du processeur, de la mémoire et des disques en temps réel. Les données restent sur cet ordinateur : elles ne sont ni enregistrées ni envoyées.</value>
+  </data>
+  <data name="Monitoring_Start" xml:space="preserve">
+    <value>Démarrer</value>
+  </data>
+  <data name="Monitoring_Stop" xml:space="preserve">
+    <value>Arrêter</value>
+  </data>
+  <data name="Monitoring_Interval" xml:space="preserve">
+    <value>Intervalle</value>
+  </data>
+  <data name="Monitoring_Interval_Seconds" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="Monitoring_Status_Running" xml:space="preserve">
+    <value>Surveillance en cours</value>
+  </data>
+  <data name="Monitoring_Status_Stopped" xml:space="preserve">
+    <value>Surveillance arrêtée — dernières données affichées</value>
+  </data>
+  <data name="Monitoring_Status_NotStarted" xml:space="preserve">
+    <value>La surveillance n&apos;est pas démarrée</value>
+  </data>
+  <data name="Monitoring_Duration" xml:space="preserve">
+    <value>Durée : {0}</value>
+  </data>
+  <data name="Monitoring_Empty_Title" xml:space="preserve">
+    <value>Cliquez sur Démarrer pour commencer</value>
+  </data>
+  <data name="Monitoring_Empty_Text" xml:space="preserve">
+    <value>Vous verrez l&apos;utilisation du processeur, de la mémoire et des disques en temps réel. La collecte s&apos;arrête lorsque vous quittez cette page ou cliquez sur Arrêter.</value>
+  </data>
+  <data name="Monitoring_Cpu" xml:space="preserve">
+    <value>Processeur</value>
+  </data>
+  <data name="Monitoring_Memory" xml:space="preserve">
+    <value>Mémoire</value>
+  </data>
+  <data name="Monitoring_Disks" xml:space="preserve">
+    <value>Disques</value>
+  </data>
+  <data name="Monitoring_Measuring" xml:space="preserve">
+    <value>Mesure…</value>
+  </data>
+  <data name="Monitoring_UpdatedEvery" xml:space="preserve">
+    <value>Mise à jour toutes les {0} s</value>
+  </data>
+  <data name="Monitoring_Memory_Used" xml:space="preserve">
+    <value>{0} utilisés sur {1}</value>
+  </data>
+  <data name="Monitoring_Memory_Available" xml:space="preserve">
+    <value>{0} disponibles</value>
+  </data>
+  <data name="Monitoring_Disk_Usage" xml:space="preserve">
+    <value>{0} utilisés · {1} libres · {2} au total</value>
+  </data>
+  <data name="Monitoring_Disk_Unavailable" xml:space="preserve">
+    <value>Indisponible — le disque a été retiré ou n&apos;est pas accessible</value>
+  </data>
+  <data name="Monitoring_Disk_Removable" xml:space="preserve">
+    <value>Amovible</value>
+  </data>
+  <data name="Monitoring_Disks_Empty" xml:space="preserve">
+    <value>Aucun disque trouvé</value>
+  </data>
+  <data name="Monitoring_Error_Cpu" xml:space="preserve">
+    <value>Impossible de lire l&apos;utilisation du processeur. Nouvel essai automatique.</value>
+  </data>
+  <data name="Monitoring_Error_Memory" xml:space="preserve">
+    <value>Impossible de lire l&apos;utilisation de la mémoire. Nouvel essai automatique.</value>
+  </data>
+  <data name="Monitoring_Error_Disks" xml:space="preserve">
+    <value>Impossible de lire la liste des disques. Nouvel essai automatique.</value>
+  </data>
+  <data name="Monitoring_Axis_MinutesAgo" xml:space="preserve">
+    <value>−{0} min</value>
+  </data>
+  <data name="Monitoring_Axis_SecondsAgo" xml:space="preserve">
+    <value>−{0} s</value>
+  </data>
+  <data name="Monitoring_Axis_Now" xml:space="preserve">
+    <value>maintenant</value>
+  </data>
+  <data name="Monitoring_Chart_Cpu" xml:space="preserve">
+    <value>Graphique d&apos;utilisation du processeur</value>
+  </data>
+  <data name="Monitoring_Chart_Memory" xml:space="preserve">
+    <value>Graphique d&apos;utilisation de la mémoire</value>
+  </data>
   <data name="Settings_Author" xml:space="preserve">
     <value>Auteur : {0}</value>
   </data>
