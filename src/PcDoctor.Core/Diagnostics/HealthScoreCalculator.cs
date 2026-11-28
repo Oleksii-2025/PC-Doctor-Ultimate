@@ -9,7 +9,9 @@ namespace PcDoctor.Core.Diagnostics;
 /// записей в журнале не «перевесит» исправное железо.</item>
 /// <item>Есть хотя бы одна критическая проблема — оценка не выше <see cref="MaxScoreWithCritical"/>
 /// (никогда не «Хорошее состояние»).</item>
-/// <item>Информационные результаты и результаты «в норме» оценку не меняют.</item>
+/// <item>Хотя бы одна проверка не выполнена (ошибка или тайм-аут) — оценка не выше <see cref="MaxScoreWhenIncomplete"/>:
+/// без полных данных нельзя утверждать «хорошее состояние».</item>
+/// <item>Информационные результаты (в том числе «данные недоступны» без ошибки) и результаты «в норме» оценку не меняют.</item>
 /// </list>
 /// </summary>
 public static class HealthScoreCalculator
@@ -18,6 +20,9 @@ public static class HealthScoreCalculator
     public const int CriticalPenalty = 20;
     public const int MaxPenaltyPerCategory = 30;
     public const int MaxScoreWithCritical = 69;
+
+    /// <summary>Наибольшая оценка, если какая-то проверка не выполнена: ниже границы «хорошего состояния».</summary>
+    public const int MaxScoreWhenIncomplete = HealthScore.GoodThreshold - 1;
 
     public static HealthScore Calculate(IEnumerable<CheckResult> results)
     {
@@ -32,6 +37,11 @@ public static class HealthScoreCalculator
         if (list.Any(r => r.Severity == Severity.Critical))
         {
             score = Math.Min(score, MaxScoreWithCritical);
+        }
+
+        if (list.Any(CheckResult.IsFailed))
+        {
+            score = Math.Min(score, MaxScoreWhenIncomplete);
         }
 
         return new HealthScore(score);

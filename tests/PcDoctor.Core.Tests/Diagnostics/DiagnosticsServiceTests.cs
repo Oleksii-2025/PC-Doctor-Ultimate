@@ -28,7 +28,7 @@ public class DiagnosticsServiceTests
     }
 
     [Fact]
-    public async Task FailingCheck_IsIsolated_AndReportedAsInfo()
+    public async Task FailingCheck_IsIsolated_AndReportedAsNotCompleted()
     {
         var service = Create(new InMemoryReportRepository(),
             new FakeCheck(CheckCategory.Cpu, error: new InvalidOperationException("boom")),
@@ -36,11 +36,30 @@ public class DiagnosticsServiceTests
 
         var report = await service.RunAsync();
 
+        // Сбой одной проверки не прерывает остальные, но и не даёт «хорошего состояния»:
+        // «не выполнена» — предупреждение, оценка не выше 79.
         var failed = Assert.Single(report.Results, r => r.Category == CheckCategory.Cpu);
         Assert.Equal("Check_Failed_Title", failed.TitleKey);
-        Assert.Equal(Severity.Info, failed.Severity);
+        Assert.Equal(Severity.Warning, failed.Severity);
         Assert.Contains(report.Results, r => r.Category == CheckCategory.Memory && r.Severity == Severity.Ok);
-        Assert.Equal(100, report.Score.Value);
+        Assert.Equal(HealthScoreCalculator.MaxScoreWhenIncomplete, report.Score.Value);
+        Assert.Contains(failed, report.Issues);
+    }
+
+    [Fact]
+    public async Task AllFiveChecksNotCompleted_ReportIsNotGood_AndListsEveryCheck()
+    {
+        var service = Create(new InMemoryReportRepository(),
+            [.. Enum.GetValues<CheckCategory>().Select(c => new FakeCheck(c, error: new TimeoutException()))]);
+
+        var report = await service.RunAsync();
+
+        Assert.Equal(5, report.Results.Count);
+        Assert.All(report.Results, r => Assert.True(CheckResult.IsFailed(r)));
+        Assert.Equal(60, report.Score.Value);
+        Assert.NotEqual(Severity.Ok, report.Score.Severity);
+        Assert.Equal(5, report.Issues.Count()); // главный экран покажет их в «Требует внимания»
+        Assert.Equal(0, report.OkCount);
     }
 
     [Fact]

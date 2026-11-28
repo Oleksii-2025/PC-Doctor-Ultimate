@@ -11,10 +11,22 @@ namespace PcDoctor.Infrastructure.Diagnostics;
 /// Основные данные (HealthStatus, OperationalStatus) доступны обычному пользователю;
 /// температура и износ (MSFT_StorageReliabilityCounter) — обычно только администратору.
 /// Только чтение: используются исключительно запросы SELECT.
+/// <para>
+/// Перебор результатов каждого запроса ограничен по времени (<see cref="QueryTimeout"/> на шаг): если WMI не ответила
+/// в срок, проверка считается невыполненной (<see cref="CheckResult.Failed"/>), а не «в норме» и не «данные недоступны».
+/// Подключение к WMI собственного срока не имеет — его ограничивает тайм-аут проверки в службе диагностики.
+/// </para>
 /// </summary>
 public sealed partial class DriveHealthCheck(ILogger<DriveHealthCheck> logger) : IDiagnosticCheck
 {
+    /// <summary>Срок одного шага перебора результатов запроса WMI.</summary>
+    public static readonly TimeSpan QueryTimeout = TimeSpan.FromSeconds(15);
+
     private const string StorageScope = @"\\.\root\Microsoft\Windows\Storage";
+
+    // Коды отказа в доступе: E_ACCESSDENIED и WBEM_E_ACCESS_DENIED.
+    private const int AccessDeniedHResult = unchecked((int)0x80070005);
+    private const int WbemAccessDeniedHResult = unchecked((int)0x80041003);
 
     // MSFT_PhysicalDisk.OperationalStatus: 3 Degraded, 5 Predictive Failure, 6 Error, 7 Non-Recoverable Error
     private static readonly ushort[] FailureStatuses = [5, 6, 7];
@@ -29,15 +41,16 @@ public sealed partial class DriveHealthCheck(ILogger<DriveHealthCheck> logger) :
 
     private List<CheckResult> Run(CancellationToken cancellationToken)
     {
+        cancellationToken.ThrowIfCancellationRequested();
         List<(string DeviceId, PhysicalDriveInfo Drive)> drives;
         try
         {
-            drives = ReadPhysicalDisks();
+            drives = ReadPhysicalDisks(cancellationToken);
         }
-        catch (Exception ex) when (IsAccessProblem(ex))
+        catch (Exception ex) when (IsAccessProblem(ex) || IsTimeout(ex))
         {
             LogStorageUnavailable(logger, ex);
-            return [DriveHealthRules.Unavailable()];
+            return [StorageFailureResult(ex)];
         }
 
         if (drives.Count == 0)
@@ -46,7 +59,7 @@ public sealed partial class DriveHealthCheck(ILogger<DriveHealthCheck> logger) :
         }
 
         cancellationToken.ThrowIfCancellationRequested();
-        var counters = TryReadReliabilityCounters();
+        var (countersStatus, counters) = TryReadReliabilityCounters(cancellationToken);
 
         var results = new List<CheckResult>();
         foreach (var (deviceId, drive) in drives)
@@ -57,19 +70,50 @@ public sealed partial class DriveHealthCheck(ILogger<DriveHealthCheck> logger) :
             results.AddRange(DriveHealthRules.Evaluate(withCounters));
         }
 
-        if (counters is null)
+        if (CountersNote(countersStatus) is { } note)
         {
-            results.Add(DriveHealthRules.CountersRequireElevation());
+            results.Add(note);
         }
 
         return results;
     }
 
-    private static List<(string, PhysicalDriveInfo)> ReadPhysicalDisks()
+    /// <summary>
+    /// Основной запрос о накопителях не удался: тайм-аут — проверка не выполнена (данных нет из-за сбоя, а не потому,
+    /// что Windows их не предоставляет); иначе — сведения недоступны (информационно, без штрафа).
+    /// </summary>
+    internal CheckResult StorageFailureResult(Exception exception) =>
+        IsTimeout(exception) ? CheckResult.Failed(Id, Category) : DriveHealthRules.Unavailable();
+
+    /// <summary>
+    /// Пояснение к температуре и износу:
+    /// нет доступа — «нужны права администратора»; тайм-аут — проверка выполнена не полностью;
+    /// другой сбой — без пояснения (запись в журнале); данные получены — без пояснения.
+    /// </summary>
+    internal CheckResult? CountersNote(CountersStatus status) => status switch
+    {
+        CountersStatus.NoAccess => DriveHealthRules.CountersRequireElevation(),
+        CountersStatus.TimedOut => CheckResult.Failed(Id, Category),
+        _ => null,
+    };
+
+    /// <summary>
+    /// Параметры запросов WMI: результаты перебираются по мере поступления (полусинхронно), каждый шаг — не дольше
+    /// <see cref="QueryTimeout"/>; перебор однократный.
+    /// </summary>
+    internal static System.Management.EnumerationOptions CreateQueryOptions() => new()
+    {
+        Timeout = QueryTimeout,
+        ReturnImmediately = true,
+        Rewindable = false,
+    };
+
+    private static List<(string, PhysicalDriveInfo)> ReadPhysicalDisks(CancellationToken cancellationToken)
     {
         using var searcher = new ManagementObjectSearcher(
             StorageScope,
-            "SELECT DeviceId, FriendlyName, MediaType, BusType, HealthStatus, OperationalStatus, Size FROM MSFT_PhysicalDisk");
+            "SELECT DeviceId, FriendlyName, MediaType, BusType, HealthStatus, OperationalStatus, Size FROM MSFT_PhysicalDisk",
+            CreateQueryOptions());
         using var collection = searcher.Get();
 
         var drives = new List<(string, PhysicalDriveInfo)>();
@@ -77,6 +121,7 @@ public sealed partial class DriveHealthCheck(ILogger<DriveHealthCheck> logger) :
         {
             using (item)
             {
+                cancellationToken.ThrowIfCancellationRequested();
                 var operational = item["OperationalStatus"] as ushort[] ?? [];
                 var health = ToHealth(item["HealthStatus"]);
                 if (health == DriveHealthStatus.Healthy && operational.Any(DegradedStatuses.Contains))
@@ -99,13 +144,29 @@ public sealed partial class DriveHealthCheck(ILogger<DriveHealthCheck> logger) :
         return drives;
     }
 
-    /// <summary>Температура и износ. <c>null</c> — нет доступа или не поддерживается.</summary>
-    private Dictionary<string, (double? Temperature, double? Wear)>? TryReadReliabilityCounters()
+    /// <summary>Чем закончилось чтение температуры и износа.</summary>
+    internal enum CountersStatus
+    {
+        Available,
+
+        /// <summary>Доступ не дан: отказ в доступе или пустой ответ (так WMI отвечает без прав администратора).</summary>
+        NoAccess,
+
+        /// <summary>WMI не ответила в срок.</summary>
+        TimedOut,
+
+        /// <summary>Другой сбой WMI — не связан с правами и не тайм-аут.</summary>
+        Failed,
+    }
+
+    /// <summary>Температура и износ.</summary>
+    private (CountersStatus Status, Dictionary<string, (double? Temperature, double? Wear)>? Counters) TryReadReliabilityCounters(
+        CancellationToken cancellationToken)
     {
         try
         {
             using var searcher = new ManagementObjectSearcher(
-                StorageScope, "SELECT DeviceId, Temperature, Wear FROM MSFT_StorageReliabilityCounter");
+                StorageScope, "SELECT DeviceId, Temperature, Wear FROM MSFT_StorageReliabilityCounter", CreateQueryOptions());
             using var collection = searcher.Get();
 
             var counters = new Dictionary<string, (double?, double?)>();
@@ -113,6 +174,7 @@ public sealed partial class DriveHealthCheck(ILogger<DriveHealthCheck> logger) :
             {
                 using (item)
                 {
+                    cancellationToken.ThrowIfCancellationRequested();
                     var id = item["DeviceId"]?.ToString();
                     if (id is null)
                     {
@@ -126,15 +188,47 @@ public sealed partial class DriveHealthCheck(ILogger<DriveHealthCheck> logger) :
                 }
             }
 
-            return counters.Count > 0 ? counters : null;
+            return counters.Count > 0 ? (CountersStatus.Available, counters) : (CountersStatus.NoAccess, null);
         }
-        catch (Exception ex) when (IsAccessProblem(ex))
+        catch (Exception ex) when (IsAccessProblem(ex) || IsTimeout(ex))
         {
-            LogCountersUnavailable(logger, ex.Message);
-            return null;
+            var status = ClassifyCountersFailure(ex);
+            LogCountersUnavailable(logger, status, ex.Message);
+            return (status, null);
         }
     }
 
+    /// <summary>Сбой чтения счётчиков: подтверждённый отказ в доступе, тайм-аут или другой сбой.</summary>
+    internal static CountersStatus ClassifyCountersFailure(Exception exception) =>
+        IsAccessDenied(exception) ? CountersStatus.NoAccess
+        : IsTimeout(exception) ? CountersStatus.TimedOut
+        : CountersStatus.Failed;
+
+    // Коды тайм-аута: WBEM_E_TIMED_OUT и HRESULT_FROM_WIN32(ERROR_TIMEOUT).
+    private const int WbemTimedOutHResult = unchecked((int)0x80043001);
+    private const int Win32TimeoutHResult = unchecked((int)0x800705B4);
+
+    /// <summary>WMI не ответила в срок (перебор с <see cref="QueryTimeout"/> или тайм-аут вызова COM).</summary>
+    internal static bool IsTimeout(Exception exception) => exception switch
+    {
+        TimeoutException => true,
+        ManagementException management => IsTimeoutStatus(management.ErrorCode),
+        COMException { HResult: WbemTimedOutHResult or Win32TimeoutHResult } => true,
+        _ => false,
+    };
+
+    /// <summary>Код результата WMI означает истечение срока (WBEM_S_TIMEDOUT).</summary>
+    internal static bool IsTimeoutStatus(ManagementStatus status) => status == ManagementStatus.Timedout;
+
+    internal static bool IsAccessDenied(Exception exception) => exception switch
+    {
+        UnauthorizedAccessException => true,
+        ManagementException { ErrorCode: ManagementStatus.AccessDenied } => true,
+        COMException { HResult: AccessDeniedHResult or WbemAccessDeniedHResult } => true,
+        _ => false,
+    };
+
+    /// <summary>Ошибки WMI, которые обрабатываются проверкой (тайм-аут из них выделяется отдельно — <see cref="IsTimeout"/>).</summary>
     private static bool IsAccessProblem(Exception ex) =>
         ex is ManagementException or UnauthorizedAccessException or COMException;
 
@@ -181,6 +275,6 @@ public sealed partial class DriveHealthCheck(ILogger<DriveHealthCheck> logger) :
     [LoggerMessage(Level = LogLevel.Warning, Message = "Storage management (MSFT_PhysicalDisk) is unavailable")]
     private static partial void LogStorageUnavailable(ILogger logger, Exception exception);
 
-    [LoggerMessage(Level = LogLevel.Information, Message = "Drive reliability counters are unavailable: {Reason}")]
-    private static partial void LogCountersUnavailable(ILogger logger, string reason);
+    [LoggerMessage(Level = LogLevel.Information, Message = "Drive reliability counters are unavailable ({Status}): {Reason}")]
+    private static partial void LogCountersUnavailable(ILogger logger, CountersStatus status, string reason);
 }
