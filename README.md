@@ -76,19 +76,20 @@ Get the latest version from **[GitHub Releases](https://github.com/Oleksii-2025/
 
 | File | What it is |
 |---|---|
-| `PcDoctorUltimate-1.0.0-win-x64.zip` | The program — unzip and run, no installation needed |
+| `PcDoctorUltimate-1.1.0-win-x64.zip` | The program — unzip and run, no installation needed |
 | `SHA256SUMS.txt` | Checksums to verify the download |
 
 ### Install and run the ZIP version
 
-1. Download `PcDoctorUltimate-1.0.0-win-x64.zip` (and `SHA256SUMS.txt`) from the Releases page.
+1. Download `PcDoctorUltimate-1.1.0-win-x64.zip` (and `SHA256SUMS.txt`) from the Releases page.
 2. *(Recommended)* Verify the download in PowerShell and compare the result with the value in `SHA256SUMS.txt`:
    ```powershell
-   Get-FileHash .\PcDoctorUltimate-1.0.0-win-x64.zip -Algorithm SHA256
+   Get-FileHash .\PcDoctorUltimate-1.1.0-win-x64.zip -Algorithm SHA256
    ```
+   For version 1.1.0 the SHA256 is `b5f685821dcc84dd505520eb50d84151dbd99abe7b84584282a62459e0ca1d60`.
 3. Right-click the ZIP → **Extract All…** and choose a folder, for example
    `%LocalAppData%\Programs\PC Doctor Ultimate`.
-4. Open the extracted folder `PcDoctorUltimate-1.0.0-win-x64` and run **`PcDoctorUltimate.exe`**.
+4. Open the extracted folder `PcDoctorUltimate-1.1.0-win-x64` and run **`PcDoctorUltimate.exe`**.
 5. The program is not code-signed yet, so Windows SmartScreen may show *“Windows protected your PC”*.
    Click **More info → Run anyway** if you downloaded the file from the official Releases page.
 6. *(Optional)* Right-click `PcDoctorUltimate.exe` → **Show more options → Send to → Desktop (create shortcut)**.
@@ -163,7 +164,7 @@ as `pcdoctor.db.corrupt-<date>` and a new database is created.
   without administrator rights.
 - Browser caches can be cleaned only while the browser is closed.
 - Moving thousands of files to the Recycle Bin can take a while (files are moved one by one, each re-checked).
-- Version 1.0.0 is distributed as a ZIP archive. An installer script (Inno Setup) is prepared in
+- Version 1.1.0 is distributed as a ZIP archive. An installer script (Inno Setup) is prepared in
   `installer/` but the installer is not published yet.
 - The program is not code-signed yet, so SmartScreen may warn on first launch.
 - Only x64 builds are provided. Windows 10 Home/Pro is not officially supported by .NET 10 (see above).
@@ -181,14 +182,16 @@ dotnet run --project src/PcDoctor.App -c Release
 ```
 
 Release build (tests, self-contained publish, launch test without a system .NET, ZIP and SHA256 —
-results go to `artifacts\`):
+results go to `artifacts\dist\<version>\`; an existing release is never overwritten):
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File build\release.ps1
 ```
 
 To try the program with a separate, empty data folder (for example for testing or demos), set
-`PCDOCTOR_DATA_DIR` to a full path before starting it; your normal data is not touched.
+`PCDOCTOR_DATA_DIR` to a full path before starting it; your normal data is not touched. Do not put this
+folder inside `%TEMP%`: the program never cleans a folder that contains its own data, so the
+*User temporary files* category would then be skipped as unsafe.
 
 ```
 src/
