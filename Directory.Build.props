@@ -18,11 +18,18 @@
     <Authors>Oleksii Ovchynnykov</Authors>
     <Company>Oleksii Ovchynnykov</Company>
     <Copyright>Copyright © 2026 Oleksii Ovchynnykov</Copyright>
-    <Version>1.0.0</Version>
-    <!-- Версия без хеша коммита: «1.0.0», а не «1.0.0+a89d0a2…» -->
+    <!-- Единый источник версии: AssemblyVersion и FileVersion (1.1.0.0), InformationalVersion (1.1.0). -->
+    <Version>1.1.0</Version>
+    <!-- Версия без хеша коммита: «1.1.0», а не «1.1.0+a89d0a2…» -->
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <RepositoryUrl>https://github.com/Oleksii-2025/PC-Doctor-Ultimate</RepositoryUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+  </PropertyGroup>
+
+  <!-- Описание файла программы (FileDescription): так она называется в Диспетчере задач и свойствах EXE.
+       Только для приложения — у библиотек и тестов остаётся описание по имени сборки. -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'PcDoctor.App'">
+    <AssemblyTitle>PC Doctor Ultimate</AssemblyTitle>
   </PropertyGroup>
 
   <!-- Release-сборка программы — без отладочных файлов (.pdb) в дистрибутиве. Тесты сохраняют символы для понятных ошибок. -->

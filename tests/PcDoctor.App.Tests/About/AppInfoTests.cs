@@ -4,9 +4,9 @@
 public class AppInfoTests
 {
     [Fact]
-    public void Version_Is_1_0_0_WithoutCommitHash()
+    public void Version_Is_1_1_0_WithoutCommitHash()
     {
-        Assert.Equal("1.0.0", AppInfo.Version);
+        Assert.Equal("1.1.0", AppInfo.Version);
     }
 
     [Fact]

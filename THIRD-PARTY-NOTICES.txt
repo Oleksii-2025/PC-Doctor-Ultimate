@@ -24,6 +24,9 @@ Microsoft.Data.Sqlite                       10.0.15   MIT          (c) Microsoft
   https://github.com/dotnet/efcore
 System.Management                           10.0.15   MIT          (c) Microsoft Corporation
   https://github.com/dotnet/runtime
+System.Diagnostics.EventLog                 10.0.15   MIT          (c) Microsoft Corporation
+System.Security.Cryptography.Pkcs           10.0.15   MIT          (c) Microsoft Corporation
+  https://github.com/dotnet/dotnet
 CommunityToolkit.Mvvm                       8.4.2     MIT          (c) .NET Foundation and Contributors
   https://github.com/CommunityToolkit/dotnet
 PDFsharp, MigraDoc (PDFsharp-MigraDoc)      6.2.4     MIT          (c) empira Software GmbH

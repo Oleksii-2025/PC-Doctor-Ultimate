@@ -1,7 +1,7 @@
 ﻿; PC Doctor Ultimate — сценарий установщика Inno Setup 6.
 ;
 ; Сборка (вызывается из build\release.ps1 -BuildInstaller):
-;   ISCC.exe /DAppVersion=1.0.0 /DPublishDir=<папка публикации> installer\PcDoctorUltimate.iss
+;   ISCC.exe /DAppVersion=1.1.0 /DPublishDir=<папка публикации> installer\PcDoctorUltimate.iss
 ;
 ; Принципы:
 ;   * установка для текущего пользователя без прав администратора: %LocalAppData%\Programs\PC Doctor Ultimate;
@@ -11,7 +11,7 @@
 ;   * перед обновлением и удалением запущенная программа должна быть закрыта (AppMutex).
 
 #ifndef AppVersion
-  #define AppVersion "1.0.0"
+  #define AppVersion "1.1.0"
 #endif
 #ifndef PublishDir
   #define PublishDir "..\artifacts\publish\PcDoctorUltimate-" + AppVersion + "-win-x64"
@@ -69,7 +69,8 @@ LicenseFile=..\LICENSE
 ShowLanguageDialog=auto
 
 ; Результат.
-OutputDir=..\artifacts\dist
+; Папка выпуска своей версии (как у build\release.ps1): установщики разных версий не смешиваются.
+OutputDir=..\artifacts\dist\{#AppVersion}
 OutputBaseFilename=PcDoctorUltimate-{#AppVersion}-Setup-win-x64
 Compression=lzma2/ultra64
 SolidCompression=yes
