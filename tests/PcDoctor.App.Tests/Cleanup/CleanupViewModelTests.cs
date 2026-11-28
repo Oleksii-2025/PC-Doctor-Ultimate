@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using Microsoft.Extensions.Logging.Abstractions;
 using PcDoctor.App.Localization;
 using PcDoctor.App.Tests.Monitoring;
@@ -278,6 +279,45 @@ public sealed class CleanupViewModelTests : IDisposable
         // Кнопка действия подписана по снимку, а не по флажку на странице.
         Assert.Contains("Content=\"{Binding ConfirmButtonText}\"", overlay, StringComparison.Ordinal);
         Assert.DoesNotContain("ActionButtonText", overlay, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void V1_UnavailableCategoryCheckBox_IsDimmed_AndExplainsWhyEvenWhenDisabled()
+    {
+        var page = File.ReadAllText(Path.Combine(RepositoryFiles.AppProjectDirectory, "Views", "CleanupView.xaml"));
+
+        // Флажок категории: доступность — по IsSelectable; подсказка — причина недоступности, показывается и у отключённого флажка,
+        // и только когда причина есть (иначе у доступной категории всплывал бы пустой прямоугольник).
+        var checkBox = Regex.Match(page, @"<CheckBox[^>]*IsChecked=""\{Binding IsSelected\}""[^>]*/>", RegexOptions.Singleline).Value;
+        Assert.NotEmpty(checkBox);
+        Assert.Contains("IsEnabled=\"{Binding IsSelectable}\"", checkBox, StringComparison.Ordinal);
+        Assert.Contains("ToolTip=\"{Binding StatusNote}\"", checkBox, StringComparison.Ordinal);
+        Assert.Contains("ToolTipService.ShowOnDisabled=\"True\"", checkBox, StringComparison.Ordinal);
+        Assert.Contains("ToolTipService.IsEnabled=\"{Binding HasStatusNote}\"", checkBox, StringComparison.Ordinal);
+
+        // Недоступная категория заметно бледнее; стиль самого CheckBox (Fluent-тема) не переопределяется.
+        Assert.Matches(
+            @"<DataTrigger Binding=""\{Binding IsSelectable\}"" Value=""False"">\s*<Setter Property=""Opacity"" Value=""0\.4"" />",
+            page);
+        Assert.DoesNotContain("TargetType=\"CheckBox\"", page, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task V2_CategoryAvailability_AndReason_ComeFromTheScan()
+    {
+        await AnalyzeAsync();
+
+        // Доступная категория с файлами: флажок активен, пояснения нет — подсказка не показывается.
+        var available = Category(CleanupCategory.UserTemp);
+        Assert.True(available.IsSelectable);
+        Assert.False(available.HasStatusNote);
+
+        // Не найденная категория: флажок неактивен и не отмечен, причина есть — она и будет подсказкой.
+        var missing = Category(CleanupCategory.CrashDumps);
+        Assert.False(missing.IsSelectable);
+        Assert.False(missing.IsSelected);
+        Assert.True(missing.HasStatusNote);
+        Assert.Equal(_loc["Cleanup_Status_NotFound"], missing.StatusNote);
     }
 
     // ---------------- E: устаревший и изменившийся план ----------------

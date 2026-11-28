@@ -194,10 +194,27 @@
                                             <ColumnDefinition Width="*" />
                                             <ColumnDefinition Width="Auto" />
                                         </Grid.ColumnDefinitions>
-                                        <CheckBox VerticalAlignment="Top" Margin="0,2,4,0" MinWidth="0"
-                                                  IsChecked="{Binding IsSelected}"
-                                                  IsEnabled="{Binding IsSelectable}"
-                                                  AutomationProperties.Name="{Binding Title}" />
+                                        <!-- Недоступная категория: флажок заметно бледнее (не путается со снятым),
+                                             при наведении — причина, даже у отключённого флажка. Стиль самого CheckBox
+                                             (Fluent-тема) не переопределяется. -->
+                                        <Grid VerticalAlignment="Top">
+                                            <Grid.Style>
+                                                <Style TargetType="Grid">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsSelectable}" Value="False">
+                                                            <Setter Property="Opacity" Value="0.4" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Grid.Style>
+                                            <CheckBox Margin="0,2,4,0" MinWidth="0"
+                                                      IsChecked="{Binding IsSelected}"
+                                                      IsEnabled="{Binding IsSelectable}"
+                                                      AutomationProperties.Name="{Binding Title}"
+                                                      ToolTip="{Binding StatusNote}"
+                                                      ToolTipService.ShowOnDisabled="True"
+                                                      ToolTipService.IsEnabled="{Binding HasStatusNote}" />
+                                        </Grid>
                                         <TextBlock Grid.Column="1" Style="{StaticResource IconStyle}" FontSize="18" VerticalAlignment="Top" Margin="4,4,14,0" Text="{Binding Glyph}" />
                                         <StackPanel Grid.Column="2" Margin="0,0,16,0">
                                             <WrapPanel>
