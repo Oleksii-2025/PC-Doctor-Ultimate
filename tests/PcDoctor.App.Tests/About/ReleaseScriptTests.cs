@@ -10,10 +10,17 @@ namespace PcDoctor.App.Tests.About;
 /// </summary>
 public class ReleaseScriptTests
 {
+    /// <summary>
+    /// Текст скрипта с окончаниями строк LF. В рабочей копии файл может быть и с CRLF (core.autocrlf=true при клонировании
+    /// на Windows), а проверки ниже ищут фрагменты с «\n» — поэтому окончания строк приводятся к одному виду.
+    /// </summary>
     private static readonly Lazy<string> ScriptText = new(() =>
-        File.ReadAllText(Path.Combine(RepositoryFiles.Root, "build", "release.ps1")));
+        NormalizeLineEndings(File.ReadAllText(Path.Combine(RepositoryFiles.Root, "build", "release.ps1"))));
 
     private static string Script => ScriptText.Value;
+
+    /// <summary>CRLF, CR и другие переводы строк → LF.</summary>
+    internal static string NormalizeLineEndings(string text) => text.ReplaceLineEndings("\n");
 
     /// <summary>Тело функции Test-Launch: от её объявления до первого вызова проверки запуска.</summary>
     private static string TestLaunchBody
@@ -55,17 +62,22 @@ public class ReleaseScriptTests
         Assert.DoesNotContain("Join-Path $Artifacts 'dist'", Script, StringComparison.Ordinal);
     }
 
-    [Fact]
-    public void ExistingRelease_StopsTheScript_BeforeBuildAndAnyCleanup()
+    [Theory]
+    [InlineData("LF")]
+    [InlineData("CRLF")]
+    public void ExistingRelease_StopsTheScript_BeforeBuildAndAnyCleanup(string lineEndings)
     {
-        // Выпуск новой схемы (dist\<версия>) и прежней (архив прямо в dist, как у 1.0.0) считаются готовыми.
-        Assert.Contains("$LegacyZipPath = Join-Path $Artifacts \"dist\\$Name.zip\"", Script, StringComparison.Ordinal);
-        var newLayoutCheck = IndexOf(Script, "if (Test-Path -LiteralPath $DistDir) {\n    Fail ");
-        var legacyCheck = IndexOf(Script, "if (Test-Path -LiteralPath $LegacyZipPath) {\n    Fail ");
+        // Скрипт в том виде, в каком он может оказаться в рабочей копии (LF или CRLF), читается так же, как в тестах.
+        var script = NormalizeLineEndings(lineEndings == "CRLF" ? Script.Replace("\n", "\r\n", StringComparison.Ordinal) : Script);
 
-        var firstBuild = IndexOf(Script, "Invoke-Checked 'dotnet'");
-        var firstCleanup = IndexOf(Script, "Reset-Folder $PublishDir");
-        var cleanupFunction = IndexOf(Script, "function Reset-Folder(");
+        // Выпуск новой схемы (dist\<версия>) и прежней (архив прямо в dist, как у 1.0.0) считаются готовыми.
+        Assert.Contains("$LegacyZipPath = Join-Path $Artifacts \"dist\\$Name.zip\"", script, StringComparison.Ordinal);
+        var newLayoutCheck = IndexOf(script, "if (Test-Path -LiteralPath $DistDir) {\n    Fail ");
+        var legacyCheck = IndexOf(script, "if (Test-Path -LiteralPath $LegacyZipPath) {\n    Fail ");
+
+        var firstBuild = IndexOf(script, "Invoke-Checked 'dotnet'");
+        var firstCleanup = IndexOf(script, "Reset-Folder $PublishDir");
+        var cleanupFunction = IndexOf(script, "function Reset-Folder(");
 
         foreach (var check in new[] { newLayoutCheck, legacyCheck })
         {
@@ -73,6 +85,16 @@ public class ReleaseScriptTests
             Assert.True(check < firstCleanup, "The existing-release check must run before any cleanup.");
             Assert.True(check < cleanupFunction, "The existing-release check must run before cleanup helpers are defined.");
         }
+    }
+
+    [Theory]
+    [InlineData("a {\n    Fail x\n")]
+    [InlineData("a {\r\n    Fail x\r\n")]
+    [InlineData("a {\r    Fail x\r")]
+    [InlineData("a {\r\n    Fail x\n")]
+    public void ScriptText_LineEndings_AreNormalizedToLf(string text)
+    {
+        Assert.Equal("a {\n    Fail x\n", NormalizeLineEndings(text));
     }
 
     [Fact]
